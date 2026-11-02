@@ -12,10 +12,24 @@ import { EducationSection } from './components/EducationSection'
 import { ContactSection } from './components/ContactSection'
 import { CommandPalette } from './components/CommandPalette'
 import { ScrollHUD } from './components/ScrollHUD'
+import { RealmGateway } from './components/RealmGateway'
+import { RealmHubView, RealmId } from './realms/RealmHubView'
+import { TrebirthRealm } from './realms/TrebirthRealm'
+import { MeetmuxRealm } from './realms/MeetmuxRealm'
+import { NorthgateRealm } from './realms/NorthgateRealm'
+import { PlaceMuxRealm } from './realms/PlaceMuxRealm'
+import { SkillsGrimoireRealm } from './realms/SkillsGrimoireRealm'
+import { CitadelRealm } from './realms/CitadelRealm'
+import { ContactRealm } from './realms/ContactRealm'
 import { sound } from './utils/audio'
 import { ArrowUp } from 'lucide-react'
 
 export const App: React.FC = () => {
+  // Activity Realm Entry State
+  const [hasEntered, setHasEntered] = useState<boolean>(false)
+  const [activeRealm, setActiveRealm] = useState<RealmId>('hub')
+  const [viewMode, setViewMode] = useState<'realm' | 'classic'>('realm')
+
   const [isCommandOpen, setIsCommandOpen] = useState(false)
   const [copiedEmail, setCopiedEmail] = useState(false)
   const [showScrollTop, setShowScrollTop] = useState(false)
@@ -68,12 +82,37 @@ export const App: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
+  const navigateToRealm = (realm: RealmId) => {
+    setActiveRealm(realm)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
   return (
     <div className="min-h-screen bg-[#060309] bg-halloween-grid text-[#d1d5db] selection:bg-orange-500/30 selection:text-white relative">
-      {/* Top Navbar */}
-      <Navbar onOpenCommand={() => setIsCommandOpen(true)} />
+      {/* 1. Welcome Gateway: First user is welcomed to enter the world of Sahil Agarwal */}
+      <AnimatePresence>
+        {!hasEntered && (
+          <RealmGateway
+            onEnter={() => {
+              setHasEntered(true)
+            }}
+          />
+        )}
+      </AnimatePresence>
 
-      {/* Floating Scroll HUD for Desktop */}
+      {/* Top Floating Navbar with Realm Breadcrumbs & Mode Switcher */}
+      <Navbar
+        onOpenCommand={() => setIsCommandOpen(true)}
+        currentRealm={activeRealm}
+        onSelectRealm={navigateToRealm}
+        viewMode={viewMode}
+        onToggleViewMode={() => {
+          setViewMode((prev) => (prev === 'realm' ? 'classic' : 'realm'))
+          window.scrollTo({ top: 0, behavior: 'smooth' })
+        }}
+      />
+
+      {/* Floating Scroll HUD */}
       <ScrollHUD />
 
       {/* Command Palette Modal */}
@@ -84,33 +123,76 @@ export const App: React.FC = () => {
       />
 
       {/* Main Container */}
-      <main className="max-w-3xl mx-auto px-5 sm:px-8 space-y-24 pb-24">
-        {/* Hero Section */}
-        <HeroSection onCopyEmail={copyEmailWithConfetti} copiedEmail={copiedEmail} />
+      <main className="max-w-4xl mx-auto px-5 sm:px-8 pt-20 pb-24">
+        {viewMode === 'realm' ? (
+          // 2. Interactive Activity-Based World Expedition
+          <div className="min-h-[80vh]">
+            {activeRealm === 'hub' && (
+              <RealmHubView onSelectRealm={navigateToRealm} />
+            )}
 
-        {/* About Section */}
-        <AboutSection />
+            {activeRealm === 'trebirth' && (
+              <TrebirthRealm
+                onBack={() => navigateToRealm('hub')}
+                onNext={() => navigateToRealm('meetmux')}
+              />
+            )}
 
-        {/* Work Experience Timeline */}
-        <TimelineSection />
+            {activeRealm === 'meetmux' && (
+              <MeetmuxRealm
+                onBack={() => navigateToRealm('hub')}
+                onNext={() => navigateToRealm('northgate')}
+              />
+            )}
 
-        {/* Engineering Principles */}
-        <SpotlightPrinciples />
+            {activeRealm === 'northgate' && (
+              <NorthgateRealm
+                onBack={() => navigateToRealm('hub')}
+                onNext={() => navigateToRealm('placemux')}
+              />
+            )}
 
-        {/* Selected Projects */}
-        <ProjectsSection />
+            {activeRealm === 'placemux' && (
+              <PlaceMuxRealm
+                onBack={() => navigateToRealm('hub')}
+                onNext={() => navigateToRealm('skills')}
+              />
+            )}
 
-        {/* Technical Skills Matrix */}
-        <SkillMatrix />
+            {activeRealm === 'skills' && (
+              <SkillsGrimoireRealm
+                onBack={() => navigateToRealm('hub')}
+                onNext={() => navigateToRealm('citadel')}
+              />
+            )}
 
-        {/* Education & Credentials */}
-        <EducationSection />
+            {activeRealm === 'citadel' && (
+              <CitadelRealm
+                onBack={() => navigateToRealm('hub')}
+                onNext={() => navigateToRealm('contact')}
+              />
+            )}
 
-        {/* Contact Section */}
-        <ContactSection onCopyEmail={copyEmailWithConfetti} copiedEmail={copiedEmail} />
+            {activeRealm === 'contact' && (
+              <ContactRealm onBack={() => navigateToRealm('hub')} />
+            )}
+          </div>
+        ) : (
+          // 3. Classic Linear Dossier Scroll View
+          <div className="space-y-24">
+            <HeroSection onCopyEmail={copyEmailWithConfetti} copiedEmail={copiedEmail} />
+            <AboutSection />
+            <TimelineSection />
+            <SpotlightPrinciples />
+            <ProjectsSection />
+            <SkillMatrix />
+            <EducationSection />
+            <ContactSection onCopyEmail={copyEmailWithConfetti} copiedEmail={copiedEmail} />
+          </div>
+        )}
 
-        {/* Footer */}
-        <footer className="pt-8 border-t border-zinc-900 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-zinc-500 font-mono">
+        {/* Unified Bottom Footer */}
+        <footer className="pt-12 mt-16 border-t border-zinc-900 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-zinc-500 font-mono">
           <div>Sahil Agarwal · VIT-AP '27 · Kolkata, West Bengal</div>
           <div className="flex items-center gap-4">
             <a

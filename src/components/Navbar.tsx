@@ -5,9 +5,19 @@ import { sound } from '../utils/audio'
 
 interface NavbarProps {
   onOpenCommand: () => void
+  currentRealm?: string
+  onSelectRealm?: (realm: any) => void
+  viewMode?: 'realm' | 'classic'
+  onToggleViewMode?: () => void
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenCommand }) => {
+export const Navbar: React.FC<NavbarProps> = ({
+  onOpenCommand,
+  currentRealm = 'hub',
+  onSelectRealm,
+  viewMode = 'realm',
+  onToggleViewMode,
+}) => {
   const [audioEnabled, setAudioEnabled] = useState(sound.isEnabled())
   const [activeSection, setActiveSection] = useState('about')
   const [scrolled, setScrolled] = useState(false)
@@ -79,49 +89,126 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommand }) => {
             <button
               onClick={() => {
                 sound.playClick()
-                window.scrollTo({ top: 0, behavior: 'smooth' })
+                if (viewMode === 'realm' && onSelectRealm) {
+                  onSelectRealm('hub')
+                } else {
+                  window.scrollTo({ top: 0, behavior: 'smooth' })
+                }
               }}
               className="text-sm font-extrabold text-white hover:text-orange-400 tracking-tight transition-colors text-left flex items-center gap-2 cursor-pointer"
             >
-              <Flame className="w-4 h-4 text-orange-500" />
+              <Flame className="w-4 h-4 text-orange-500 animate-pulse" />
               <span>Sahil Agarwal</span>
             </button>
             <span className="hidden sm:inline-block text-[10px] font-mono font-bold uppercase tracking-wider text-orange-400 bg-orange-950/60 border border-orange-500/40 px-2 py-0.5 rounded-full">
-              AI/ML Engineer
+              Final-Year AI/ML ('27)
             </span>
           </div>
 
-          {/* Section Links */}
-          <nav className="hidden md:flex items-center gap-6 text-xs font-mono text-zinc-400">
-            {[
-              { id: 'about', label: 'About' },
-              { id: 'experience', label: 'Experience' },
-              { id: 'principles', label: 'Ethics' },
-              { id: 'projects', label: 'Projects' },
-              { id: 'skills', label: 'Skills' },
-              { id: 'contact', label: 'Contact' },
-            ].map((link) => {
-              const isActive = activeSection === link.id
-              return (
-                <button
-                  key={link.id}
-                  onClick={() => scrollTo(link.id)}
-                  className={`hover:text-orange-400 transition-colors relative py-1 cursor-pointer ${
-                    isActive ? 'text-orange-300 font-bold' : 'text-zinc-400'
-                  }`}
-                >
-                  {link.label}
-                  {isActive && (
-                    <motion.div
-                      layoutId="activeNavUnderline"
-                      className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-orange-500 to-purple-500 rounded-full shadow-[0_0_8px_#f97316]"
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                    />
-                  )}
-                </button>
-              )
-            })}
-          </nav>
+          {/* Navigation Links — Mode-Dependent */}
+          {viewMode === 'realm' ? (
+            <nav className="hidden lg:flex items-center gap-4 text-xs font-mono text-zinc-400">
+              <button
+                onClick={() => {
+                  sound.playClick()
+                  onSelectRealm?.('hub')
+                }}
+                className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer ${
+                  currentRealm === 'hub'
+                    ? 'bg-orange-500/20 text-orange-300 border border-orange-500/40 font-bold'
+                    : 'hover:text-white'
+                }`}
+              >
+                🗺️ World Map
+              </button>
+              <button
+                onClick={() => {
+                  sound.playClick()
+                  onSelectRealm?.('trebirth')
+                }}
+                className={`hover:text-emerald-300 transition-colors cursor-pointer ${
+                  currentRealm === 'trebirth' ? 'text-emerald-400 font-bold' : ''
+                }`}
+              >
+                Zone I: Shed
+              </button>
+              <button
+                onClick={() => {
+                  sound.playClick()
+                  onSelectRealm?.('meetmux')
+                }}
+                className={`hover:text-purple-300 transition-colors cursor-pointer ${
+                  currentRealm === 'meetmux' ? 'text-purple-400 font-bold' : ''
+                }`}
+              >
+                Zone II: Crypt
+              </button>
+              <button
+                onClick={() => {
+                  sound.playClick()
+                  onSelectRealm?.('northgate')
+                }}
+                className={`hover:text-orange-300 transition-colors cursor-pointer ${
+                  currentRealm === 'northgate' ? 'text-orange-400 font-bold' : ''
+                }`}
+              >
+                Zone III: Quant
+              </button>
+              <button
+                onClick={() => {
+                  sound.playClick()
+                  onSelectRealm?.('skills')
+                }}
+                className={`hover:text-amber-300 transition-colors cursor-pointer ${
+                  currentRealm === 'skills' ? 'text-amber-400 font-bold' : ''
+                }`}
+              >
+                Zone V: Grimoire
+              </button>
+              <button
+                onClick={() => {
+                  sound.playClick()
+                  onSelectRealm?.('contact')
+                }}
+                className={`hover:text-rose-300 transition-colors cursor-pointer ${
+                  currentRealm === 'contact' ? 'text-rose-400 font-bold' : ''
+                }`}
+              >
+                Zone VII: Summon
+              </button>
+            </nav>
+          ) : (
+            <nav className="hidden md:flex items-center gap-6 text-xs font-mono text-zinc-400">
+              {[
+                { id: 'about', label: 'About' },
+                { id: 'experience', label: 'Experience' },
+                { id: 'principles', label: 'Ethics' },
+                { id: 'projects', label: 'Projects' },
+                { id: 'skills', label: 'Skills' },
+                { id: 'contact', label: 'Contact' },
+              ].map((link) => {
+                const isActive = activeSection === link.id
+                return (
+                  <button
+                    key={link.id}
+                    onClick={() => scrollTo(link.id)}
+                    className={`hover:text-orange-400 transition-colors relative py-1 cursor-pointer ${
+                      isActive ? 'text-orange-300 font-bold' : 'text-zinc-400'
+                    }`}
+                  >
+                    {link.label}
+                    {isActive && (
+                      <motion.div
+                        layoutId="activeNavUnderline"
+                        className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-orange-500 to-purple-500 rounded-full shadow-[0_0_8px_#f97316]"
+                        transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                      />
+                    )}
+                  </button>
+                )
+              })}
+            </nav>
+          )}
 
           {/* Action Tools */}
           <div className="flex items-center gap-2">
@@ -137,6 +224,20 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommand }) => {
               <Command className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">⌘K</span>
             </button>
+
+            {/* Mode Switcher Button */}
+            {onToggleViewMode && (
+              <button
+                onClick={() => {
+                  sound.playClick()
+                  onToggleViewMode()
+                }}
+                className="px-2.5 py-1.5 rounded-lg bg-zinc-950/80 hover:bg-zinc-900 border border-zinc-800 hover:border-orange-500/50 text-zinc-300 hover:text-white text-xs font-mono transition-all cursor-pointer flex items-center gap-1.5"
+                title={viewMode === 'realm' ? 'Switch to Linear Scroll View' : 'Switch to Interactive World Map'}
+              >
+                <span>{viewMode === 'realm' ? '📜 Dossier' : '🗺️ Map'}</span>
+              </button>
+            )}
 
             {/* Audio Toggle */}
             <button

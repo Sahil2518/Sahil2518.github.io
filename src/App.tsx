@@ -11,6 +11,7 @@ import { SkillMatrix } from './components/SkillMatrix'
 import { EducationSection } from './components/EducationSection'
 import { ContactSection } from './components/ContactSection'
 import { CommandPalette } from './components/CommandPalette'
+import { ScrollHUD } from './components/ScrollHUD'
 import { sound } from './utils/audio'
 import { ArrowUp } from 'lucide-react'
 
@@ -68,9 +69,12 @@ export const App: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#0a0b0e] text-[#b8bcc6] selection:bg-zinc-800 selection:text-white">
+    <div className="min-h-screen bg-[#07080b] bg-grid-pattern text-[#cbd0dc] selection:bg-white/20 selection:text-white relative">
       {/* Top Navbar */}
       <Navbar onOpenCommand={() => setIsCommandOpen(true)} />
+
+      {/* Floating Scroll HUD for Desktop */}
+      <ScrollHUD />
 
       {/* Command Palette Modal */}
       <CommandPalette

@@ -21,6 +21,7 @@ import { PlaceMuxRealm } from './realms/PlaceMuxRealm'
 import { SkillsGrimoireRealm } from './realms/SkillsGrimoireRealm'
 import { CitadelRealm } from './realms/CitadelRealm'
 import { ContactRealm } from './realms/ContactRealm'
+import { HorrificEnvironmentBackground, EnvironmentType } from './components/HorrificEnvironmentBackground'
 import { sound } from './utils/audio'
 import { ArrowUp } from 'lucide-react'
 
@@ -29,6 +30,7 @@ export const App: React.FC = () => {
   const [hasEntered, setHasEntered] = useState<boolean>(false)
   const [activeRealm, setActiveRealm] = useState<RealmId>('hub')
   const [viewMode, setViewMode] = useState<'realm' | 'classic'>('realm')
+  const [environment, setEnvironment] = useState<EnvironmentType>('graveyard')
 
   const [isCommandOpen, setIsCommandOpen] = useState(false)
   const [copiedEmail, setCopiedEmail] = useState(false)
@@ -84,11 +86,24 @@ export const App: React.FC = () => {
 
   const navigateToRealm = (realm: RealmId) => {
     setActiveRealm(realm)
+    if (realm === 'placemux') {
+      setEnvironment('forest')
+    } else if (realm === 'trebirth' || realm === 'meetmux' || realm === 'northgate') {
+      setEnvironment('mansion')
+    } else {
+      setEnvironment('graveyard')
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   return (
-    <div className="min-h-screen bg-[#060309] bg-halloween-grid text-[#d1d5db] selection:bg-orange-500/30 selection:text-white relative">
+    <div className="min-h-screen bg-[#060309] text-[#d1d5db] selection:bg-orange-500/30 selection:text-white relative overflow-x-hidden">
+      {/* Real Atmospheric Horrific Environment (Night Graveyard / Haunted House / Horrific Forest) */}
+      <HorrificEnvironmentBackground
+        environment={environment}
+        onEnvironmentChange={setEnvironment}
+      />
+
       {/* 1. Welcome Gateway: First user is welcomed to enter the world of Sahil Agarwal */}
       <AnimatePresence>
         {!hasEntered && (

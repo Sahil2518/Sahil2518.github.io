@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import confetti from 'canvas-confetti'
 import { Navbar } from './components/Navbar'
 import { HeroSection } from './components/HeroSection'
+import { AboutSection } from './components/AboutSection'
 import { TimelineSection } from './components/TimelineSection'
 import { SpotlightPrinciples } from './components/SpotlightPrinciples'
 import { ProjectsSection } from './components/ProjectsSection'
@@ -82,6 +83,9 @@ export const App: React.FC = () => {
       <main className="max-w-3xl mx-auto px-5 sm:px-8 space-y-24 pb-24">
         {/* Hero Section */}
         <HeroSection onCopyEmail={copyEmailWithConfetti} copiedEmail={copiedEmail} />
+
+        {/* About Section */}
+        <AboutSection />
 
         {/* Work Experience Timeline */}
         <TimelineSection />

@@ -65,7 +65,7 @@ export const PERSONAL_INFO = {
   githubUsername: "Sahil2518",
   linkedin: "https://linkedin.com/in/sahil-agarwal-733347273",
   resumePath: "/Sahil_Agarwal_AI_Engineer_Resume.pdf",
-  bio: "B.Tech Computer Science student specializing in AI & Machine Learning at VIT-AP ('27). Proven track record delivering production computer vision pipelines (96.20% F1-score, edge-quantized to ONNX/TFLite with official LOR commendation), institutional quantitative terminal architectures, and adaptive testing engines backed by Item Response Theory and Thompson Sampling Bandits.",
+  bio: "Final-year B.Tech Computer Science student specializing in AI & Machine Learning at VIT-AP ('27). Proven track record delivering production computer vision pipelines (96.20% F1-score, edge-quantized to ONNX/TFLite with official LOR commendation), institutional quantitative terminal architectures, and adaptive testing engines backed by Item Response Theory and Thompson Sampling Bandits.",
   availability: "Available for Summer / Fall 2026 AI/ML Engineering Internships & High-Impact Projects",
   statusBadge: "Active Builder & Researcher",
   stats: [

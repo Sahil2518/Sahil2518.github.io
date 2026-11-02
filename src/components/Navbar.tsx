@@ -93,6 +93,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommand }) => {
           {/* Section Links */}
           <nav className="hidden md:flex items-center gap-6 text-xs font-mono text-zinc-400">
             {[
+              { id: 'about', label: 'About' },
               { id: 'experience', label: 'Experience' },
               { id: 'principles', label: 'Ethics' },
               { id: 'projects', label: 'Projects' },

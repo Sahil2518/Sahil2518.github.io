@@ -1,172 +1,217 @@
 import React, { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 import { PROJECTS, Project } from '../data/portfolioData'
-import { ArrowUpRight, Cpu, ExternalLink, Code2 } from 'lucide-react'
-import { sound } from '../utils/audio'
+import { ArrowUpRight, ExternalLink, Workflow, CheckCircle, ChevronDown, ChevronUp } from 'lucide-react'
 import { GithubIcon } from './SocialIcons'
-import { InteractiveQuantLab } from './InteractiveQuantLab'
+import { sound } from '../utils/audio'
 
 type CategoryFilter = 'All' | 'Edge AI & Vision' | 'Quant & Time-Series' | 'LLM & NLP' | 'Full-Stack & Web'
 
 export const ProjectsSection: React.FC = () => {
-  const [selectedCategory, setSelectedCategory] = useState<CategoryFilter>('All')
+  const [activeCategory, setActiveCategory] = useState<CategoryFilter>('All')
+  const [expandedPipelineId, setExpandedPipelineId] = useState<string | null>(null)
 
   const categories: CategoryFilter[] = [
     'All',
     'Edge AI & Vision',
     'Quant & Time-Series',
     'LLM & NLP',
-    'Full-Stack & Web'
+    'Full-Stack & Web',
   ]
 
-  const filteredProjects = selectedCategory === 'All'
-    ? PROJECTS
-    : PROJECTS.filter(p => p.category === selectedCategory)
+  const filteredProjects =
+    activeCategory === 'All'
+      ? PROJECTS
+      : PROJECTS.filter((p) => p.category === activeCategory)
+
+  const togglePipeline = (id: string) => {
+    sound.playClick()
+    setExpandedPipelineId((prev) => (prev === id ? null : id))
+  }
 
   return (
-    <section id="projects" className="py-24 border-b border-white/[0.06]">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="mb-14">
-          <span className="text-xs font-mono uppercase tracking-wider text-zinc-500 block mb-2">
-            Selected Work
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-zinc-100 tracking-tight">
-            Systems I've built &amp; open-sourced.
+    <section id="projects" className="space-y-6">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <div className="flex items-center gap-2 mb-2">
+            <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-zinc-500 font-semibold">
+              Code &amp; Systems Architecture
+            </span>
+          </div>
+          <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+            Selected Projects
           </h2>
-          <p className="text-sm text-zinc-400 mt-2 max-w-2xl leading-relaxed">
-            Real implementations solving edge computer vision constraints, quantitative time-series forecasting, and semantic ontology matching.
+          <p className="text-xs text-zinc-400 mt-1 max-w-xl">
+            Real implementations solving edge deployment bottlenecks, quantitative execution budgets, and ontology-aligned semantic extraction.
           </p>
         </div>
 
-        {/* Interactive Quant Terminal Studio Simulator */}
-        <div className="mb-14">
-          <InteractiveQuantLab />
-        </div>
+        <a
+          href="https://github.com/Sahil2518?tab=repositories"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-xs font-mono text-zinc-400 hover:text-white inline-flex items-center gap-1 transition-colors self-start sm:self-auto"
+        >
+          <span>All 18+ repos on GitHub</span>
+          <ArrowUpRight className="w-3.5 h-3.5 text-zinc-500" />
+        </a>
+      </div>
 
-        {/* Category Filters */}
-        <div className="flex flex-wrap gap-2 mb-8">
-          {categories.map((cat) => (
+      {/* Filter Tabs with Shared Layout Pill */}
+      <div className="flex flex-wrap gap-2 pt-2 pb-1 border-b border-zinc-800/80">
+        {categories.map((cat) => {
+          const isActive = activeCategory === cat
+          return (
             <button
               key={cat}
               onClick={() => {
-                sound.playClick()
-                setSelectedCategory(cat)
+                sound.playClick(700, 0.02)
+                setActiveCategory(cat)
               }}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-mono transition-all ${
-                selectedCategory === cat
-                  ? 'bg-zinc-100 text-zinc-950 font-bold'
-                  : 'bg-zinc-900 text-zinc-400 border border-white/5 hover:text-zinc-200'
+              className={`relative px-3 py-1.5 rounded-lg text-xs font-mono transition-colors ${
+                isActive ? 'text-white font-semibold' : 'text-zinc-400 hover:text-zinc-200'
               }`}
             >
-              {cat}
+              {isActive && (
+                <motion.div
+                  layoutId="activeProjectPill"
+                  className="absolute inset-0 bg-zinc-800 rounded-lg -z-10"
+                  transition={{ type: 'spring', stiffness: 350, damping: 30 }}
+                />
+              )}
+              <span>{cat}</span>
+              {cat === 'All' && <span className="text-[10px] text-zinc-500 ml-1">({PROJECTS.length})</span>}
             </button>
-          ))}
-        </div>
+          )
+        })}
+      </div>
 
-        {/* Project Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {filteredProjects.map((project) => (
-            <div
-              key={project.id}
-              className="surface-card surface-hover rounded-2xl p-6 sm:p-7 border border-white/[0.08] flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between text-xs font-mono mb-3">
-                  <span className="text-zinc-500">{project.category}</span>
-                  <span className="text-zinc-500">{project.year}</span>
+      {/* Projects List */}
+      <motion.div layout className="divide-y divide-zinc-800/60 border-b border-zinc-800/60">
+        <AnimatePresence mode="popLayout">
+          {filteredProjects.map((project, idx) => {
+            const isPipelineExpanded = expandedPipelineId === project.id
+
+            return (
+              <motion.div
+                key={project.id}
+                layout
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.98 }}
+                transition={{ duration: 0.35, delay: idx * 0.04 }}
+                className="py-6 space-y-3 group"
+              >
+                {/* Meta Row */}
+                <div className="flex items-start justify-between gap-4">
+                  <div className="space-y-1.5 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-[10px] font-mono text-zinc-400 bg-zinc-900 border border-zinc-800 px-2 py-0.5 rounded">
+                        {project.category}
+                      </span>
+                      {project.badge && (
+                        <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950/40 border border-emerald-800/40 px-2 py-0.5 rounded">
+                          {project.badge}
+                        </span>
+                      )}
+                      <span className="text-[11px] font-mono text-zinc-500">{project.year}</span>
+                    </div>
+
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-base sm:text-lg font-bold text-white hover:text-zinc-200 inline-flex items-center gap-1.5 group/link"
+                    >
+                      <span className="underline-link">{project.title}</span>
+                      <ArrowUpRight className="w-4 h-4 text-zinc-500 group-hover/link:text-zinc-200 transition-colors" />
+                    </a>
+
+                    <p className="text-xs text-zinc-300 leading-relaxed font-normal">
+                      {project.tagline}
+                    </p>
+                  </div>
+
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2 rounded-lg bg-zinc-900/80 hover:bg-zinc-800 text-zinc-400 hover:text-white transition-colors border border-zinc-800 shrink-0"
+                    title="View GitHub Repository"
+                  >
+                    <GithubIcon className="w-4 h-4" />
+                  </a>
                 </div>
 
-                <h3 className="text-lg font-bold text-zinc-100 leading-snug">
-                  {project.title}
-                </h3>
-
-                <p className="text-xs text-zinc-400 mt-2 mb-4 leading-relaxed font-normal">
-                  {project.tagline}
-                </p>
-
-                <div className="space-y-1.5 mb-5 text-xs text-zinc-300">
-                  {project.highlights.slice(0, 3).map((hl, i) => (
-                    <div key={i} className="flex items-start gap-2">
-                      <span className="text-zinc-500 font-mono">›</span>
-                      <span className="leading-relaxed">{hl}</span>
+                {/* Highlights List */}
+                <div className="space-y-1 pl-1">
+                  {project.highlights.map((h, hIdx) => (
+                    <div key={hIdx} className="text-xs text-zinc-400 flex items-start gap-2">
+                      <span className="text-zinc-600 font-mono select-none pt-0.5">•</span>
+                      <span>{h}</span>
                     </div>
                   ))}
                 </div>
 
-                {project.architectureNotes && (
-                  <div className="p-3 rounded-lg bg-black/40 border border-white/5 text-[11px] font-mono text-zinc-400 mb-5 leading-relaxed">
-                    <span className="text-zinc-500 block text-[10px] uppercase">Pipeline:</span>
-                    {project.architectureNotes}
-                  </div>
-                )}
-              </div>
-
-              <div className="pt-4 border-t border-white/[0.06] mt-2">
-                <div className="flex flex-wrap gap-1.5 mb-4">
-                  {project.techStack.map((tech, i) => (
+                {/* Tech Stack Pills */}
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {project.techStack.map((tech) => (
                     <span
-                      key={i}
-                      className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-900 text-zinc-400 border border-white/5"
+                      key={tech}
+                      className="text-[11px] font-mono text-zinc-400 bg-zinc-900/60 border border-zinc-800 px-2 py-0.5 rounded"
                     >
                       {tech}
                     </span>
                   ))}
                 </div>
 
-                <div className="flex items-center justify-between">
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => sound.playClick(900)}
-                    className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-200 hover:text-white transition-colors"
-                  >
-                    <GithubIcon className="w-3.5 h-3.5" />
-                    <span>View on GitHub</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
+                {/* Interactive Pipeline Drawer Trigger (if architecture notes exist) */}
+                {project.architectureNotes && (
+                  <div className="pt-2">
+                    <button
+                      onClick={() => togglePipeline(project.id)}
+                      className="inline-flex items-center gap-1.5 text-[11px] font-mono text-zinc-400 hover:text-zinc-200 transition-colors bg-zinc-900/40 hover:bg-zinc-900 border border-zinc-800 px-2.5 py-1 rounded-md"
+                    >
+                      <Workflow className="w-3.5 h-3.5 text-zinc-400" />
+                      <span>{isPipelineExpanded ? 'Hide Architecture Flow' : 'Inspect Pipeline Flow'}</span>
+                      {isPipelineExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+                    </button>
 
-                  {project.badge && (
-                    <span className="text-[10px] font-mono text-zinc-400 bg-white/[0.03] px-2 py-0.5 rounded border border-white/5">
-                      {project.badge}
-                    </span>
-                  )}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* GitHub Total Callout */}
-        <div className="mt-12 p-5 rounded-2xl bg-zinc-900/60 border border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-zinc-800 flex items-center justify-center text-zinc-300 shrink-0">
-              <GithubIcon className="w-5 h-5" />
-            </div>
-            <div>
-              <div className="text-sm font-semibold text-zinc-100">
-                18+ Public Repositories on GitHub
-              </div>
-              <div className="text-xs text-zinc-400 font-mono">
-                Inspect other projects: poetic text generators, news summarizers, exam portals, and sentiment analyzers.
-              </div>
-            </div>
-          </div>
-
-          <a
-            href="https://github.com/Sahil2518?tab=repositories"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => sound.playClick()}
-            className="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-mono transition-all shrink-0 flex items-center gap-1.5"
-          >
-            <span>Browse Repositories</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </a>
-        </div>
-
-      </div>
+                    <AnimatePresence>
+                      {isPipelineExpanded && (
+                        <motion.div
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: 'auto' }}
+                          exit={{ opacity: 0, height: 0 }}
+                          transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                          className="mt-3 p-4 rounded-lg bg-zinc-950 border border-zinc-800 text-xs text-zinc-300 font-mono space-y-2 overflow-x-auto"
+                        >
+                          <div className="text-[10px] text-zinc-500 uppercase tracking-wider">
+                            End-to-End System Pipeline
+                          </div>
+                          <div className="flex items-center gap-2 text-zinc-200 whitespace-nowrap overflow-x-auto py-1">
+                            {project.architectureNotes.split('->').map((step, sIdx, arr) => (
+                              <React.Fragment key={sIdx}>
+                                <div className="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800 text-[11px] text-zinc-200">
+                                  {step.trim()}
+                                </div>
+                                {sIdx < arr.length - 1 && (
+                                  <span className="text-zinc-600 font-bold select-none">➔</span>
+                                )}
+                              </React.Fragment>
+                            ))}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                )}
+              </motion.div>
+            )
+          })}
+        </AnimatePresence>
+      </motion.div>
     </section>
   )
 }

@@ -58,7 +58,7 @@ export const PERSONAL_INFO = {
   name: "Sahil Agarwal",
   role: "AI & Machine Learning Systems Engineer",
   subRole: "Edge Computer Vision • Quantitative Systems • Adaptive ML Microservices",
-  location: "Amaravati, Andhra Pradesh, India",
+  location: "Kolkata, West Bengal, India",
   email: "sahilagarwal1691@gmail.com",
   phone: "+91 9123918729",
   github: "https://github.com/Sahil2518",
@@ -370,6 +370,6 @@ export const INTERACTIVE_TERMINAL_COMMANDS: Record<string, string> = {
   deadchick: "DeadChickDetector:\n• Tech: YOLOv8s, Roboflow, ONNX Runtime, TFLite, OpenCV, AdamW\n• Solves poultry mortality detection under harsh lighting, manure dust, and camera vibration\n• Precision: 95.76% | Recall: 96.65% | F1: 96.20%\n• Edge deployed without cloud GPU overhead",
   placemux: "PlaceMux:\n• 7-layer semantic candidate matching engine avoiding naive keyword rejection\n• Extracts LLM entities standardized against European ESCO Skill Taxonomy\n• Produces explainable gap matrix for hiring drives",
   lor: "Letter of Recommendation (LOR) for Engineering Impact:\n• Issued: March 2026 by Trebirth Pvt. Ltd\n• Commended by Executive Directors Mukund Choudhary & Maitree Dedhia\n• Recognized for exceptional technical execution, high model accuracy (96.20% F1), and robust edge deployment.",
-  contact: "Email: sahilagarwal1691@gmail.com\nPhone: +91 9123918729\nLinkedIn: https://linkedin.com/in/sahil-agarwal-733347273\nGitHub: https://github.com/Sahil2518\nLocation: Amaravati, Andhra Pradesh, India",
+  contact: "Email: sahilagarwal1691@gmail.com\nPhone: +91 9123918729\nLinkedIn: https://linkedin.com/in/sahil-agarwal-733347273\nGitHub: https://github.com/Sahil2518\nLocation: Kolkata, West Bengal, India",
   resume: "Resume download available directly at /Sahil_Agarwal_AI_Engineer_Resume.pdf"
 }

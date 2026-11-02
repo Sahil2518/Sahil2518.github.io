@@ -68,7 +68,7 @@ export const Footer: React.FC = () => {
             © {new Date().getFullYear()} Sahil Agarwal. Built with verified data from actual production models.
           </div>
           <div>
-            Amaravati, Andhra Pradesh, India
+            Kolkata, West Bengal, India
           </div>
         </div>
 

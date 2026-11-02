@@ -133,7 +133,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onCopyEmail, copiedEma
       >
         <span className="flex items-center gap-1.5 text-zinc-400">
           <MapPin className="w-3.5 h-3.5 text-zinc-500" />
-          Amaravati, India
+          Kolkata, West Bengal, India
         </span>
         <a
           href="https://github.com/Sahil2518"

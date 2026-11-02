@@ -103,7 +103,7 @@ export const App: React.FC = () => {
 
         {/* Footer */}
         <footer className="pt-8 border-t border-zinc-900 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-zinc-500 font-mono">
-          <div>Sahil Agarwal · VIT-AP '27 · Amaravati, India</div>
+          <div>Sahil Agarwal · VIT-AP '27 · Kolkata, West Bengal</div>
           <div className="flex items-center gap-4">
             <a
               href="https://github.com/Sahil2518"

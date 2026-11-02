@@ -22,7 +22,7 @@ export const Hero: React.FC = () => {
 
         {/* Candid, Humanized Introduction */}
         <p className="text-lg sm:text-xl text-zinc-400 leading-relaxed font-normal max-w-3xl mb-10">
-          Hi, I'm <span className="text-zinc-100 font-semibold">Sahil Agarwal</span>. I'm a 3rd-year B.Tech CSE student at <span className="text-zinc-200">VIT-AP</span>. While most AI projects stay inside clean Jupyter notebooks, I specialize in the uncooperative side of engineering: deploying <span className="text-zinc-200 font-medium">quantized computer vision to dust-blown poultry sheds</span>, building <span className="text-zinc-200 font-medium">adaptive testing microservices</span> on psychometric bandit theory, and architecting <span className="text-zinc-200 font-medium">quantitative time-series terminals</span> executing in <span className="text-emerald-400 font-mono font-medium">&lt;45ms</span>.
+          Hi, I'm <span className="text-zinc-100 font-semibold">Sahil Agarwal</span>. I'm a final-year B.Tech CSE student at <span className="text-zinc-200">VIT-AP</span>. While most AI projects stay inside clean Jupyter notebooks, I specialize in the uncooperative side of engineering: deploying <span className="text-zinc-200 font-medium">quantized computer vision to dust-blown poultry sheds</span>, building <span className="text-zinc-200 font-medium">adaptive testing microservices</span> on psychometric bandit theory, and architecting <span className="text-zinc-200 font-medium">quantitative time-series terminals</span> executing in <span className="text-emerald-400 font-mono font-medium">&lt;45ms</span>.
         </p>
 
         {/* Clean Action Buttons */}

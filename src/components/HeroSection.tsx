@@ -121,7 +121,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onCopyEmail, copiedEma
         transition={{ duration: 0.55, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
         className="text-xs sm:text-sm text-zinc-400 leading-relaxed max-w-2xl"
       >
-        Third-year Computer Science undergrad at VIT-AP ('27). Delivering production YOLOv8s computer vision pipelines quantized to INT8 ONNX/TFLite (96.20% F1, formal LOR commendation), adaptive testing systems backed by Thompson Sampling and 2PL IRT, and quantitative forecast backends serving &lt;45ms predictions in FastAPI.
+        Final-year Computer Science undergrad at VIT-AP ('27). Delivering production YOLOv8s computer vision pipelines quantized to INT8 ONNX/TFLite (96.20% F1, formal LOR commendation), adaptive testing systems backed by Thompson Sampling and 2PL IRT, and quantitative forecast backends serving &lt;45ms predictions in FastAPI.
       </motion.p>
 
       {/* Meta Location & Links */}

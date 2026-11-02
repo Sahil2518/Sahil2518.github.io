@@ -195,40 +195,40 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
             className="fixed inset-0 bg-black/70 backdrop-blur-sm"
           />
 
-          {/* Modal Card */}
+          {/* Modal Card with Cyber-Gothic Border */}
           <motion.div
             initial={{ opacity: 0, scale: 0.96, y: -12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: -12 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full max-w-xl bg-[#0f1115] border border-zinc-800 rounded-xl shadow-2xl overflow-hidden z-10 flex flex-col max-h-[75vh]"
+            className="relative w-full max-w-xl bg-[#0a0510] border border-orange-500/40 rounded-2xl shadow-[0_0_50px_rgba(249,115,22,0.25)] overflow-hidden z-10 flex flex-col max-h-[75vh]"
           >
             {/* Input Header */}
-            <div className="flex items-center gap-3 px-4 py-3.5 border-b border-zinc-800/80">
-              <Search className="w-4 h-4 text-zinc-400 shrink-0" />
+            <div className="flex items-center gap-3 px-4 py-3.5 border-b border-orange-500/20 bg-orange-950/20">
+              <Search className="w-4 h-4 text-orange-400 shrink-0" />
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Type a command or jump to section..."
                 autoFocus
-                className="w-full bg-transparent text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none"
+                className="w-full bg-transparent text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none font-mono"
               />
               {query && (
                 <button
                   onClick={() => setQuery('')}
-                  className="text-zinc-500 hover:text-zinc-300 p-1 rounded"
+                  className="text-zinc-500 hover:text-orange-400 p-1 rounded cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
               )}
-              <span className="text-[10px] font-mono text-zinc-500 border border-zinc-800 px-1.5 py-0.5 rounded shrink-0">
+              <span className="text-[10px] font-mono text-orange-400 border border-orange-500/40 px-2 py-0.5 rounded shrink-0 bg-orange-950/40 font-bold">
                 ESC
               </span>
             </div>
 
             {/* List */}
-            <div className="overflow-y-auto p-2 divide-y divide-zinc-900">
+            <div className="overflow-y-auto p-2.5 divide-y divide-zinc-900/60">
               {filteredItems.length === 0 ? (
                 <div className="py-12 text-center text-xs text-zinc-500 font-mono">
                   No matching commands found.
@@ -244,22 +244,22 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
                         sound.playSuccess()
                         item.action()
                       }}
-                      className={`flex items-center justify-between px-3.5 py-2.5 rounded-lg cursor-pointer transition-colors ${
+                      className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl cursor-pointer transition-all ${
                         isSelected
-                          ? 'bg-zinc-800/90 text-white'
-                          : 'text-zinc-300 hover:bg-zinc-800/40'
+                          ? 'bg-gradient-to-r from-orange-950/80 via-purple-950/60 to-zinc-950 text-white border border-orange-500/40 shadow-[0_0_15px_rgba(249,115,22,0.2)]'
+                          : 'text-zinc-300 hover:bg-zinc-900/40'
                       }`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className="p-1.5 rounded-md bg-zinc-900 border border-zinc-800 shrink-0">
+                        <div className="p-2 rounded-lg bg-zinc-950 border border-zinc-800 shrink-0 shadow-sm">
                           {item.icon}
                         </div>
                         <div className="min-w-0">
-                          <div className="text-xs font-medium truncate">{item.title}</div>
-                          <div className="text-[11px] text-zinc-500 truncate">{item.subtitle}</div>
+                          <div className="text-xs font-bold truncate">{item.title}</div>
+                          <div className="text-[11px] text-zinc-400 truncate">{item.subtitle}</div>
                         </div>
                       </div>
-                      <span className="text-[10px] font-mono text-zinc-500 ml-3 shrink-0">
+                      <span className="text-[10px] font-mono text-orange-400/90 ml-3 shrink-0 font-semibold bg-orange-950/40 px-2 py-0.5 rounded border border-orange-500/30">
                         {item.category}
                       </span>
                     </div>
@@ -269,13 +269,13 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
             </div>
 
             {/* Footer */}
-            <div className="px-4 py-2 bg-zinc-950 border-t border-zinc-800/80 flex items-center justify-between text-[11px] text-zinc-500 font-mono">
+            <div className="px-4 py-2.5 bg-black/80 border-t border-orange-500/20 flex items-center justify-between text-[11px] text-zinc-400 font-mono">
               <div className="flex items-center gap-3">
-                <span>↑↓ Navigate</span>
-                <span>↵ Select</span>
-                <span>ESC Close</span>
+                <span className="text-orange-400 font-semibold">↑↓ Navigate</span>
+                <span className="text-purple-400 font-semibold">↵ Select</span>
+                <span className="text-zinc-500">ESC Close</span>
               </div>
-              <div className="text-zinc-400">Sahil Agarwal · Portfolio</div>
+              <div className="text-orange-400/80 font-bold">Sahil Agarwal · Portfolio</div>
             </div>
           </motion.div>
         </div>

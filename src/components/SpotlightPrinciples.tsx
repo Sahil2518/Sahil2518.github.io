@@ -1,10 +1,39 @@
 import React, { useState, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { WORK_ETHICS_PRINCIPLES } from '../data/portfolioData'
-import { ChevronDown, ChevronUp, Code2, ShieldCheck, Zap, Database } from 'lucide-react'
+import { ChevronDown, ChevronUp, Code2, ShieldCheck, Zap, Database, Flame, Swords } from 'lucide-react'
 import { sound } from '../utils/audio'
 
-const ICONS = [Database, Zap, ShieldCheck, Code2]
+const PRINCIPLE_THEMES = [
+  {
+    icon: Database,
+    color: 'text-orange-400',
+    border: 'border-orange-500/30 hover:border-orange-500/70',
+    badge: 'bg-orange-950/60 border-orange-500/40 text-orange-400',
+    glow: 'rgba(249, 115, 22, 0.15)',
+  },
+  {
+    icon: Zap,
+    color: 'text-purple-400',
+    border: 'border-purple-500/30 hover:border-purple-500/70',
+    badge: 'bg-purple-950/60 border-purple-500/40 text-purple-400',
+    glow: 'rgba(168, 85, 247, 0.15)',
+  },
+  {
+    icon: ShieldCheck,
+    color: 'text-emerald-400',
+    border: 'border-emerald-500/30 hover:border-emerald-500/70',
+    badge: 'bg-emerald-950/60 border-emerald-500/40 text-emerald-400',
+    glow: 'rgba(16, 185, 129, 0.15)',
+  },
+  {
+    icon: Code2,
+    color: 'text-cyan-400',
+    border: 'border-cyan-500/30 hover:border-cyan-500/70',
+    badge: 'bg-cyan-950/60 border-cyan-500/40 text-cyan-400',
+    glow: 'rgba(6, 182, 212, 0.15)',
+  },
+]
 
 export const SpotlightPrinciples: React.FC = () => {
   const [expandedId, setExpandedId] = useState<string | null>(null)
@@ -16,33 +45,34 @@ export const SpotlightPrinciples: React.FC = () => {
 
   return (
     <section id="principles" className="space-y-8 overflow-hidden">
-      {/* Section Header — Sweeps in from Left */}
+      {/* Section Header */}
       <motion.div
-        initial={{ opacity: 0, x: -60, filter: 'blur(6px)' }}
+        initial={{ opacity: 0, x: -70, filter: 'blur(8px)' }}
         whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
         viewport={{ once: true, margin: '-60px' }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       >
         <div className="flex items-center gap-2 mb-2">
-          <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-500 font-semibold">
-            03 // Operating Principles
+          <span className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.22em] text-orange-400 font-bold bg-orange-950/40 border border-orange-500/40 px-2.5 py-0.5 rounded-full shadow-[0_0_15px_rgba(249,115,22,0.25)]">
+            <Flame className="w-3 h-3 text-orange-400" />
+            03 // Battle-Hardened Operating Rules
           </span>
         </div>
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+        <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
           How I Think About Engineering
         </h2>
-        <p className="text-xs sm:text-sm text-zinc-400 mt-1 max-w-xl">
+        <p className="text-xs sm:text-sm text-zinc-300 mt-1.5 max-w-xl">
           Four battle-tested operating rules forged across edge CV deployments and high-concurrency microservices.
         </p>
       </motion.div>
 
       {/* Grid of Spotlight Cards with Alternating Side Entrances */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4.5">
         {WORK_ETHICS_PRINCIPLES.map((principle, index) => {
-          const IconComponent = ICONS[index % ICONS.length]
+          const theme = PRINCIPLE_THEMES[index % PRINCIPLE_THEMES.length]
           const isExpanded = expandedId === principle.id
-          // Alternating side entry: Even index from LEFT, Odd index from RIGHT
           const fromLeft = index % 2 === 0
+          const IconComponent = theme.icon
 
           return (
             <SpotlightCard
@@ -52,7 +82,8 @@ export const SpotlightPrinciples: React.FC = () => {
               fromLeft={fromLeft}
               isExpanded={isExpanded}
               onToggle={() => toggleExpand(principle.id)}
-              icon={<IconComponent className="w-4 h-4 text-zinc-300" />}
+              theme={theme}
+              icon={<IconComponent className={`w-4 h-4 ${theme.color}`} />}
             />
           )
         })}
@@ -67,6 +98,7 @@ interface SpotlightCardProps {
   fromLeft: boolean
   isExpanded: boolean
   onToggle: () => void
+  theme: (typeof PRINCIPLE_THEMES)[0]
   icon: React.ReactNode
 }
 
@@ -76,6 +108,7 @@ const SpotlightCard: React.FC<SpotlightCardProps> = ({
   fromLeft,
   isExpanded,
   onToggle,
+  theme,
   icon,
 }) => {
   const cardRef = useRef<HTMLDivElement>(null)
@@ -101,14 +134,14 @@ const SpotlightCard: React.FC<SpotlightCardProps> = ({
       whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.7, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
-      className="glass-card relative rounded-2xl p-6 overflow-hidden flex flex-col justify-between"
+      className={`glass-panel-dark relative rounded-2xl p-6 overflow-hidden flex flex-col justify-between border ${theme.border}`}
     >
       {/* Dynamic Cursor Spotlight Radial Glow */}
       <div
         className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 transition-opacity duration-300"
         style={{
           opacity: isHovered ? 1 : 0,
-          background: `radial-gradient(350px circle at ${mousePos.x}px ${mousePos.y}px, rgba(255, 255, 255, 0.08), transparent 70%)`,
+          background: `radial-gradient(350px circle at ${mousePos.x}px ${mousePos.y}px, ${theme.glow}, transparent 70%)`,
         }}
       />
 
@@ -116,18 +149,18 @@ const SpotlightCard: React.FC<SpotlightCardProps> = ({
         {/* Card Header */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <span className="text-xs font-mono text-white font-bold bg-zinc-800/80 px-2 py-0.5 rounded border border-zinc-700">
+            <span className={`text-xs font-mono font-extrabold px-2 py-0.5 rounded border ${theme.badge}`}>
               {principle.number}
             </span>
-            <div className="p-1.5 rounded-lg bg-zinc-900 border border-zinc-800">{icon}</div>
+            <div className="p-1.5 rounded-lg bg-zinc-950 border border-zinc-800">{icon}</div>
           </div>
-          <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest font-semibold">
+          <span className={`text-[10px] font-mono uppercase tracking-widest font-bold ${theme.color}`}>
             Rule {principle.number}
           </span>
         </div>
 
         {/* Title */}
-        <h3 className="text-sm sm:text-base font-bold text-white tracking-tight leading-snug">
+        <h3 className="text-base sm:text-lg font-bold text-white tracking-tight leading-snug">
           {principle.title}
         </h3>
 
@@ -147,13 +180,13 @@ const SpotlightCard: React.FC<SpotlightCardProps> = ({
               className="space-y-3 pt-3 border-t border-zinc-800/80 text-xs text-zinc-300 leading-relaxed font-sans"
             >
               <div>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 font-semibold block mb-1">
+                <span className={`text-[10px] font-mono uppercase tracking-wider font-semibold block mb-1 ${theme.color}`}>
                   Architectural Rationale
                 </span>
                 <p className="text-zinc-300">{principle.deepDive}</p>
               </div>
 
-              <div className="bg-zinc-950/70 p-3.5 rounded-xl border border-zinc-800">
+              <div className="bg-zinc-950/80 p-3.5 rounded-xl border border-zinc-800">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-semibold block mb-1">
                   Verified Production Evidence
                 </span>

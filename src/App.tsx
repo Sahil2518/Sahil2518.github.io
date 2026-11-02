@@ -47,13 +47,13 @@ export const App: React.FC = () => {
     setCopiedEmail(true)
     sound.playSuccess()
 
-    // Elegant monochrome & emerald celebratory burst
+    // Aggressive Halloween & Cyber Spooky confetti burst
     try {
       confetti({
-        particleCount: 45,
-        spread: 60,
+        particleCount: 65,
+        spread: 75,
         origin: { y: 0.8 },
-        colors: ['#ffffff', '#e4e4e7', '#a1a1aa', '#34d399'],
+        colors: ['#ff7a00', '#f97316', '#a855f7', '#10b981', '#ffffff'],
         disableForReducedMotion: true,
       })
     } catch {
@@ -69,7 +69,7 @@ export const App: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#07080b] bg-grid-pattern text-[#cbd0dc] selection:bg-white/20 selection:text-white relative">
+    <div className="min-h-screen bg-[#060309] bg-halloween-grid text-[#d1d5db] selection:bg-orange-500/30 selection:text-white relative">
       {/* Top Navbar */}
       <Navbar onOpenCommand={() => setIsCommandOpen(true)} />
 
@@ -117,7 +117,7 @@ export const App: React.FC = () => {
               href="https://github.com/Sahil2518"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-zinc-300 transition-colors"
+              className="hover:text-orange-400 transition-colors"
             >
               GitHub (18+ repos)
             </a>
@@ -126,7 +126,7 @@ export const App: React.FC = () => {
               href="https://linkedin.com/in/sahil-agarwal-733347273"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-zinc-300 transition-colors"
+              className="hover:text-purple-400 transition-colors"
             >
               LinkedIn
             </a>
@@ -134,7 +134,7 @@ export const App: React.FC = () => {
             <a
               href="/Sahil_Agarwal_AI_Engineer_Resume.pdf"
               download
-              className="hover:text-zinc-300 transition-colors"
+              className="hover:text-emerald-400 transition-colors"
             >
               Resume PDF
             </a>
@@ -151,7 +151,7 @@ export const App: React.FC = () => {
             exit={{ opacity: 0, scale: 0.8, y: 10 }}
             transition={{ duration: 0.2 }}
             onClick={scrollToTop}
-            className="fixed bottom-6 right-6 z-40 p-2.5 rounded-full bg-zinc-900/90 hover:bg-zinc-800 text-zinc-400 hover:text-white border border-zinc-800 shadow-xl backdrop-blur-sm transition-colors active:scale-90"
+            className="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-zinc-950/90 hover:bg-orange-950/60 text-orange-400 hover:text-white border border-orange-500/40 shadow-[0_0_20px_rgba(249,115,22,0.3)] backdrop-blur-sm transition-all active:scale-90 cursor-pointer"
             title="Scroll back to top"
           >
             <ArrowUp className="w-4 h-4" />

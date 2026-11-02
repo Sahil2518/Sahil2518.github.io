@@ -60,26 +60,26 @@ export const ScrollHUD: React.FC = () => {
             {/* Hover Tooltip Label */}
             <span
               className={`text-[10px] font-mono tracking-wider uppercase transition-all duration-200 opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 ${
-                isActive ? 'text-white font-semibold' : 'text-zinc-500'
+                isActive ? 'text-orange-400 font-bold' : 'text-zinc-500'
               }`}
             >
               {sec.label}
             </span>
 
-            {/* Indicator Dot / Pill */}
+            {/* Indicator Dot / Pill with Fiery Orange Glow */}
             <div className="relative flex items-center justify-center w-3 h-3">
               {isActive && (
                 <motion.div
                   layoutId="activeHUDIndicator"
-                  className="absolute inset-0 rounded-full bg-white/20 border border-white/60 animate-ping"
+                  className="absolute inset-0 rounded-full bg-orange-500/30 border border-orange-500 animate-ping"
                   transition={{ duration: 1.5, repeat: Infinity }}
                 />
               )}
               <div
                 className={`transition-all duration-300 rounded-full ${
                   isActive
-                    ? 'w-2.5 h-2.5 bg-white shadow-[0_0_10px_rgba(255,255,255,0.8)]'
-                    : 'w-1.5 h-1.5 bg-zinc-700 group-hover:bg-zinc-400'
+                    ? 'w-2.5 h-2.5 bg-orange-400 shadow-[0_0_12px_#f97316]'
+                    : 'w-1.5 h-1.5 bg-zinc-800 group-hover:bg-zinc-400'
                 }`}
               />
             </div>

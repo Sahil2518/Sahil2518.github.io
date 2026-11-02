@@ -1,6 +1,6 @@
 import React, { useRef, useState, useEffect } from 'react'
 import { motion, useScroll, useTransform, useInView } from 'framer-motion'
-import { ArrowUpRight, Download, Mail, MapPin, ChevronDown, Check, Sparkles } from 'lucide-react'
+import { ArrowUpRight, Download, Mail, MapPin, ChevronDown, Check, Sparkles, Flame, Zap, Award, GitBranch, Target, Eye } from 'lucide-react'
 import { PERSONAL_INFO } from '../data/portfolioData'
 import { sound } from '../utils/audio'
 
@@ -80,24 +80,25 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onCopyEmail, copiedEma
       style={{ y: heroY, opacity: heroOpacity }}
       className="relative pt-24 sm:pt-36 pb-16 space-y-9"
     >
-      {/* Ambient Top Glow Effect */}
-      <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-gradient-to-b from-blue-500/10 via-purple-500/5 to-transparent blur-3xl -z-10 rounded-full" />
+      {/* Aggressive Halloween Ambient Glow: Fiery Orange + Phantom Violet */}
+      <div className="pointer-events-none absolute -top-32 left-1/4 w-[500px] h-[350px] bg-gradient-to-br from-orange-600/20 via-amber-500/10 to-transparent blur-3xl -z-10 rounded-full animate-pulse" />
+      <div className="pointer-events-none absolute -top-24 right-1/4 w-[450px] h-[320px] bg-gradient-to-bl from-purple-600/20 via-violet-500/10 to-transparent blur-3xl -z-10 rounded-full" />
 
-      {/* Availability Status Badge — Flies in from Top */}
+      {/* Aggressive Glowing Status Pill */}
       <motion.div
         initial={{ opacity: 0, y: -20, filter: 'blur(8px)' }}
         animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-950/40 border border-emerald-500/30 text-[11px] font-mono text-emerald-300 shadow-[0_0_20px_rgba(16,185,129,0.15)] backdrop-blur-md"
+        className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-orange-950/60 via-purple-950/50 to-zinc-950/80 border border-orange-500/40 text-[11px] font-mono text-orange-300 shadow-[0_0_25px_rgba(249,115,22,0.25)] backdrop-blur-md"
       >
-        <span className="relative flex h-2 w-2">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-          <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+        <span className="relative flex h-2.5 w-2.5">
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
+          <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-orange-500 shadow-[0_0_8px_#f97316]"></span>
         </span>
-        <span className="font-medium tracking-wide">Available for Summer / Fall 2026 AI &amp; ML Roles</span>
+        <span className="font-semibold tracking-wide">Final-Year AI/ML Engineer · Available for Summer/Fall '26</span>
       </motion.div>
 
-      {/* Main Title with Mask Reveal */}
+      {/* Main Title with Fiery Shimmer Mask */}
       <div className="space-y-4">
         <div className="overflow-hidden">
           <motion.h1
@@ -106,11 +107,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onCopyEmail, copiedEma
             animate={{ y: '0%', opacity: 1 }}
             transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
           >
-            Sahil Agarwal
+            <span className="bg-gradient-to-r from-white via-zinc-100 to-zinc-300 bg-clip-text text-transparent">Sahil </span>
+            <span className="bg-gradient-to-r from-orange-400 via-amber-300 to-purple-400 bg-clip-text text-transparent drop-shadow-[0_0_35px_rgba(249,115,22,0.4)]">
+              Agarwal
+            </span>
           </motion.h1>
         </div>
 
-        <div className="text-base sm:text-xl md:text-2xl text-zinc-300 font-light leading-snug max-w-2xl">
+        <div className="text-base sm:text-xl md:text-2xl text-zinc-200 font-light leading-snug max-w-2xl">
           <AnimatedWords
             text="AI & Machine Learning Systems Engineer · Edge Computer Vision · Quantitative Backend Microservices"
             delay={0.25}
@@ -123,7 +127,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onCopyEmail, copiedEma
         initial={{ opacity: 0, x: -30, filter: 'blur(6px)' }}
         animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
         transition={{ duration: 0.6, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
-        className="text-xs sm:text-sm text-zinc-400 leading-relaxed max-w-2xl"
+        className="text-xs sm:text-sm text-zinc-300 leading-relaxed max-w-2xl"
       >
         Final-year Computer Science undergrad at VIT-AP ('27). Delivering production YOLOv8s computer vision pipelines quantized to INT8 ONNX/TFLite (96.20% F1, formal LOR commendation), adaptive testing systems backed by Thompson Sampling and 2PL IRT, and quantitative forecast backends serving &lt;45ms predictions in FastAPI.
       </motion.p>
@@ -135,15 +139,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onCopyEmail, copiedEma
         transition={{ delay: 0.6, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
         className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-zinc-400 pt-1"
       >
-        <span className="flex items-center gap-1.5 text-zinc-300 font-medium">
-          <MapPin className="w-3.5 h-3.5 text-zinc-400" />
+        <span className="flex items-center gap-1.5 text-orange-300 font-medium">
+          <MapPin className="w-3.5 h-3.5 text-orange-400" />
           Kolkata, West Bengal, India
         </span>
         <a
           href="https://github.com/Sahil2518"
           target="_blank"
           rel="noopener noreferrer"
-          className="hover-link text-zinc-300 inline-flex items-center gap-0.5"
+          className="hover-link text-zinc-300 hover:text-orange-400 inline-flex items-center gap-0.5 transition-colors"
         >
           GitHub <ArrowUpRight className="w-3 h-3 text-zinc-500" />
         </a>
@@ -151,20 +155,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onCopyEmail, copiedEma
           href="https://linkedin.com/in/sahil-agarwal-733347273"
           target="_blank"
           rel="noopener noreferrer"
-          className="hover-link text-zinc-300 inline-flex items-center gap-0.5"
+          className="hover-link text-zinc-300 hover:text-purple-400 inline-flex items-center gap-0.5 transition-colors"
         >
           LinkedIn <ArrowUpRight className="w-3 h-3 text-zinc-500" />
         </a>
         <button
           onClick={onCopyEmail}
-          className="hover-link text-zinc-300 inline-flex items-center gap-1 cursor-pointer"
+          className="hover-link text-zinc-300 hover:text-emerald-400 inline-flex items-center gap-1 cursor-pointer transition-colors"
         >
           {copiedEmail ? <Check className="w-3 h-3 text-emerald-400" /> : null}
           <span>sahilagarwal1691@gmail.com</span>
         </button>
       </motion.div>
 
-      {/* CTA Buttons */}
+      {/* CTA Buttons with Aggressive Neon Shadow */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -174,54 +178,102 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onCopyEmail, copiedEma
         <a
           href="/Sahil_Agarwal_AI_Engineer_Resume.pdf"
           download="Sahil_Agarwal_AI_Engineer_Resume.pdf"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white hover:bg-zinc-100 text-zinc-950 font-semibold text-xs tracking-wide transition-all shadow-[0_0_25px_rgba(255,255,255,0.2)] active:scale-95"
+          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 hover:from-orange-400 hover:to-orange-500 text-zinc-950 font-bold text-xs tracking-wider uppercase transition-all shadow-[0_0_30px_rgba(249,115,22,0.4)] active:scale-95"
         >
-          <Download className="w-4 h-4" />
+          <Download className="w-4 h-4 text-zinc-950" />
           <span>Download Verified Resume (PDF)</span>
         </a>
 
         <a
           href="mailto:sahilagarwal1691@gmail.com"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-zinc-900/90 hover:bg-zinc-800 text-zinc-200 font-medium text-xs tracking-wide transition-all border border-zinc-700/80 active:scale-95 backdrop-blur-sm"
+          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-purple-950/40 hover:bg-purple-900/50 text-purple-200 font-semibold text-xs tracking-wide transition-all border border-purple-500/40 shadow-[0_0_20px_rgba(168,85,247,0.2)] active:scale-95 backdrop-blur-sm"
         >
-          <Mail className="w-4 h-4 text-zinc-400" />
+          <Mail className="w-4 h-4 text-purple-400" />
           <span>Get in Touch</span>
         </a>
       </motion.div>
 
-      {/* Verified Stats HUD Grid — Enters from Blank to Visible with Alternating Side Stagger */}
+      {/* Verified Stats HUD Grid — Aggressive, Glowing Neon Color Codings */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 pt-6">
         {[
-          { label: 'YOLOv8s F1-Score', num: 96, suffix: '%', detail: 'Edge CV mortality pipeline', fromX: -50 },
-          { label: 'P95 API Latency', raw: '<45ms', detail: 'FastAPI quant terminal', fromX: -25 },
-          { label: 'Production Impact', raw: 'Official LOR', detail: 'Trebirth Executive Directors', fromX: 25 },
-          { label: 'Public Repositories', num: 18, suffix: '+', detail: 'Real code on GitHub', fromX: 50 },
-        ].map((stat, i) => (
-          <motion.div
-            key={stat.label}
-            initial={{ opacity: 0, x: stat.fromX, filter: 'blur(8px)' }}
-            animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
-            transition={{ delay: 0.8 + i * 0.08, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="glass-card p-4 rounded-xl space-y-1.5"
-          >
-            <div className="text-2xl sm:text-3xl font-bold text-white font-mono tracking-tight">
-              {stat.raw ? stat.raw : <CountUp to={stat.num!} suffix={stat.suffix} />}
-            </div>
-            <div className="text-xs font-semibold text-zinc-200">{stat.label}</div>
-            <div className="text-[10px] text-zinc-400 font-mono truncate">{stat.detail}</div>
-          </motion.div>
-        ))}
+          {
+            label: 'YOLOv8s F1-Score',
+            num: 96,
+            suffix: '%',
+            detail: 'Edge CV mortality pipeline',
+            icon: Target,
+            color: 'text-emerald-400',
+            border: 'border-emerald-500/30 hover:border-emerald-500/70',
+            glow: 'shadow-[0_0_20px_rgba(16,185,129,0.15)]',
+            fromX: -50,
+          },
+          {
+            label: 'P95 API Latency',
+            raw: '<45ms',
+            detail: 'FastAPI quant terminal',
+            icon: Zap,
+            color: 'text-orange-400',
+            border: 'border-orange-500/30 hover:border-orange-500/70',
+            glow: 'shadow-[0_0_20px_rgba(249,115,22,0.15)]',
+            fromX: -25,
+          },
+          {
+            label: 'Production Impact',
+            raw: 'Official LOR',
+            detail: 'Trebirth Executive Directors',
+            icon: Award,
+            color: 'text-amber-400',
+            border: 'border-amber-500/30 hover:border-amber-500/70',
+            glow: 'shadow-[0_0_20px_rgba(245,158,11,0.15)]',
+            fromX: 25,
+          },
+          {
+            label: 'Public Repositories',
+            num: 18,
+            suffix: '+',
+            detail: 'Real code on GitHub',
+            icon: GitBranch,
+            color: 'text-purple-400',
+            border: 'border-purple-500/30 hover:border-purple-500/70',
+            glow: 'shadow-[0_0_20px_rgba(168,85,247,0.15)]',
+            fromX: 50,
+          },
+        ].map((stat, i) => {
+          const IconComp = stat.icon
+          return (
+            <motion.div
+              key={stat.label}
+              initial={{ opacity: 0, x: stat.fromX, filter: 'blur(8px)' }}
+              animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
+              transition={{ delay: 0.8 + i * 0.08, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+              className={`glass-panel-dark p-4 rounded-xl space-y-2 border ${stat.border} ${stat.glow} transition-all`}
+            >
+              <div className="flex items-center justify-between">
+                <span className={`text-2xl sm:text-3xl font-extrabold font-mono tracking-tight ${stat.color}`}>
+                  {stat.raw ? stat.raw : <CountUp to={stat.num!} suffix={stat.suffix} />}
+                </span>
+                <div className={`p-1.5 rounded-lg bg-zinc-950/80 border border-zinc-800 ${stat.color}`}>
+                  <IconComp className="w-4 h-4" />
+                </div>
+              </div>
+              <div>
+                <div className="text-xs font-bold text-white">{stat.label}</div>
+                <div className="text-[10px] text-zinc-400 font-mono truncate">{stat.detail}</div>
+              </div>
+            </motion.div>
+          )
+        })}
       </div>
 
-      {/* Down Scroll Hint */}
+      {/* Down Scroll Hint with Glowing Indicator */}
       <div className="pt-8 flex justify-center text-zinc-500">
         <motion.div
           animate={{ y: [0, 8, 0] }}
           transition={{ repeat: Infinity, duration: 2.2, ease: 'easeInOut' }}
-          className="flex flex-col items-center gap-1"
+          className="flex flex-col items-center gap-1.5 cursor-pointer"
         >
-          <span className="text-[10px] font-mono tracking-widest uppercase text-zinc-500">Scroll to explore</span>
-          <ChevronDown className="w-4 h-4 text-zinc-400" />
+          <span className="text-[10px] font-mono tracking-widest uppercase text-orange-400/80 font-bold">Scroll to explore</span>
+          <ChevronDown className="w-4 h-4 text-orange-400" />
         </motion.div>
       </div>
     </motion.section>

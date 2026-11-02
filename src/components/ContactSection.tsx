@@ -1,6 +1,6 @@
 import React from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Mail, Phone, Copy, Check, ArrowUpRight, Download, MapPin, Sparkles } from 'lucide-react'
+import { Mail, Phone, Copy, Check, ArrowUpRight, Download, Send, Flame, Sparkles } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from './SocialIcons'
 import { PERSONAL_INFO } from '../data/portfolioData'
 import { sound } from '../utils/audio'
@@ -22,11 +22,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onCopyEmail, cop
     >
       <div>
         <div className="flex items-center gap-2 mb-2">
-          <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-500 font-semibold">
-            07 // Direct Communication
+          <span className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.22em] text-orange-400 font-bold bg-orange-950/40 border border-orange-500/40 px-2.5 py-0.5 rounded-full shadow-[0_0_15px_rgba(249,115,22,0.25)]">
+            <Send className="w-3 h-3 text-orange-400" />
+            07 // Direct Communication &amp; Dispatch
           </span>
         </div>
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+        <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
           Let's Build Something Resilient
         </h2>
         <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed mt-1.5 max-w-xl">
@@ -34,23 +35,23 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onCopyEmail, cop
         </p>
       </div>
 
-      {/* Action Buttons Box */}
-      <div className="glass-card p-6 sm:p-7 rounded-2xl space-y-4">
-        <div className="flex flex-wrap items-center gap-3">
+      {/* Action Buttons Box — Aggressive Glow Panel */}
+      <div className="glass-panel-dark p-6 sm:p-8 rounded-2xl space-y-5 border border-orange-500/30 shadow-[0_0_30px_rgba(249,115,22,0.15)]">
+        <div className="flex flex-wrap items-center gap-3.5">
           {/* Direct Email */}
           <a
             href="mailto:sahilagarwal1691@gmail.com"
             onClick={() => sound.playClick()}
-            className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white hover:bg-zinc-100 text-zinc-950 text-xs font-mono font-semibold transition-all shadow-[0_0_20px_rgba(255,255,255,0.15)] active:scale-95 cursor-pointer"
+            className="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 hover:from-orange-400 hover:to-orange-500 text-zinc-950 text-xs font-mono font-bold uppercase tracking-wider transition-all shadow-[0_0_25px_rgba(249,115,22,0.4)] active:scale-95 cursor-pointer"
           >
-            <Mail className="w-4 h-4 text-zinc-800" />
+            <Mail className="w-4 h-4 text-zinc-950" />
             <span>sahilagarwal1691@gmail.com</span>
           </a>
 
           {/* Copy Email Button with Animated Icon */}
           <button
             onClick={onCopyEmail}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-white text-xs font-mono transition-all border border-zinc-700/80 active:scale-95 cursor-pointer shadow-sm"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-purple-950/40 hover:bg-purple-900/50 text-purple-200 hover:text-white text-xs font-mono font-semibold transition-all border border-purple-500/40 shadow-[0_0_20px_rgba(168,85,247,0.25)] active:scale-95 cursor-pointer"
           >
             <AnimatePresence mode="wait" initial={false}>
               {copiedEmail ? (
@@ -71,18 +72,18 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onCopyEmail, cop
                   exit={{ scale: 0 }}
                   transition={{ duration: 0.18 }}
                 >
-                  <Copy className="w-4 h-4 text-zinc-400" />
+                  <Copy className="w-4 h-4 text-purple-400" />
                 </motion.span>
               )}
             </AnimatePresence>
-            <span>{copiedEmail ? 'Email Copied!' : 'Copy Email'}</span>
+            <span>{copiedEmail ? 'Email Copied!' : 'Copy Email Address'}</span>
           </button>
 
           {/* Phone */}
           <a
             href="tel:+919123918729"
             onClick={() => sound.playClick()}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-zinc-200 text-xs font-mono transition-all border border-zinc-800 active:scale-95 cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-white text-xs font-mono transition-all border border-zinc-800 active:scale-95 cursor-pointer"
           >
             <Phone className="w-4 h-4 text-zinc-400" />
             <span>+91 9123918729</span>
@@ -95,30 +96,30 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onCopyEmail, cop
             href="https://github.com/Sahil2518"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-white inline-flex items-center gap-1.5 transition-colors"
+            className="hover:text-orange-400 inline-flex items-center gap-1.5 transition-colors"
           >
-            <GithubIcon className="w-3.5 h-3.5 text-zinc-500" />
+            <GithubIcon className="w-3.5 h-3.5 text-zinc-400" />
             <span>GitHub (Sahil2518)</span>
-            <ArrowUpRight className="w-3 h-3 text-zinc-600" />
+            <ArrowUpRight className="w-3 h-3 text-zinc-500" />
           </a>
           <span>•</span>
           <a
             href="https://linkedin.com/in/sahil-agarwal-733347273"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-white inline-flex items-center gap-1.5 transition-colors"
+            className="hover:text-purple-400 inline-flex items-center gap-1.5 transition-colors"
           >
-            <LinkedinIcon className="w-3.5 h-3.5 text-zinc-500" />
+            <LinkedinIcon className="w-3.5 h-3.5 text-zinc-400" />
             <span>LinkedIn Profile</span>
-            <ArrowUpRight className="w-3 h-3 text-zinc-600" />
+            <ArrowUpRight className="w-3 h-3 text-zinc-500" />
           </a>
           <span>•</span>
           <a
             href="/Sahil_Agarwal_AI_Engineer_Resume.pdf"
             download
-            className="hover:text-white inline-flex items-center gap-1.5 transition-colors"
+            className="hover:text-emerald-400 inline-flex items-center gap-1.5 transition-colors"
           >
-            <Download className="w-3.5 h-3.5 text-zinc-500" />
+            <Download className="w-3.5 h-3.5 text-zinc-400" />
             <span>Resume (PDF)</span>
           </a>
         </div>

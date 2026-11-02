@@ -17,7 +17,6 @@ import {
   FileCode,
   Layers,
 } from 'lucide-react'
-import { sound } from '../utils/audio'
 
 export type RealmId =
   | 'hub'
@@ -130,7 +129,6 @@ export const RealmHubView: React.FC<RealmHubViewProps> = ({ onSelectRealm }) => 
   ]
 
   const selectRealmWithAudio = (id: RealmId) => {
-    sound.playEerieChime()
     onSelectRealm(id)
   }
 

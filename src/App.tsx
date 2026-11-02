@@ -22,7 +22,6 @@ import { SkillsGrimoireRealm } from './realms/SkillsGrimoireRealm'
 import { CitadelRealm } from './realms/CitadelRealm'
 import { ContactRealm } from './realms/ContactRealm'
 import { HorrificEnvironmentBackground, EnvironmentType } from './components/HorrificEnvironmentBackground'
-import { sound } from './utils/audio'
 import { ArrowUp } from 'lucide-react'
 
 export const App: React.FC = () => {
@@ -41,7 +40,6 @@ export const App: React.FC = () => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
         e.preventDefault()
-        sound.playClick()
         setIsCommandOpen((prev) => !prev)
       }
     }
@@ -61,7 +59,6 @@ export const App: React.FC = () => {
   const copyEmailWithConfetti = () => {
     navigator.clipboard.writeText('sahilagarwal1691@gmail.com')
     setCopiedEmail(true)
-    sound.playSuccess()
 
     // Aggressive Halloween & Cyber Spooky confetti burst
     try {
@@ -80,7 +77,6 @@ export const App: React.FC = () => {
   }
 
   const scrollToTop = () => {
-    sound.playClick()
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 

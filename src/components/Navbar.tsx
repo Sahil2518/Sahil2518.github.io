@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { motion, useScroll, useSpring } from 'framer-motion'
-import { Download, Volume2, VolumeX, Command, Flame, Sparkles } from 'lucide-react'
-import { sound } from '../utils/audio'
+import { Download, Command, Flame, Sparkles } from 'lucide-react'
 
 interface NavbarProps {
   onOpenCommand: () => void
@@ -18,7 +17,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   viewMode = 'realm',
   onToggleViewMode,
 }) => {
-  const [audioEnabled, setAudioEnabled] = useState(sound.isEnabled())
   const [activeSection, setActiveSection] = useState('about')
   const [scrolled, setScrolled] = useState(false)
 
@@ -54,13 +52,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  const toggleSound = () => {
-    const newState = sound.toggle()
-    setAudioEnabled(newState)
-  }
-
   const scrollTo = (id: string) => {
-    sound.playClick()
     const el = document.getElementById(id)
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' })
@@ -88,7 +80,6 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className="flex items-center gap-3">
             <button
               onClick={() => {
-                sound.playClick()
                 if (viewMode === 'realm' && onSelectRealm) {
                   onSelectRealm('hub')
                 } else {
@@ -110,8 +101,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <nav className="hidden lg:flex items-center gap-4 text-xs font-mono text-zinc-400">
               <button
                 onClick={() => {
-                  sound.playClick()
-                  onSelectRealm?.('hub')
+                    onSelectRealm?.('hub')
                 }}
                 className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer ${
                   currentRealm === 'hub'
@@ -123,8 +113,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               </button>
               <button
                 onClick={() => {
-                  sound.playClick()
-                  onSelectRealm?.('trebirth')
+                    onSelectRealm?.('trebirth')
                 }}
                 className={`hover:text-emerald-300 transition-colors cursor-pointer ${
                   currentRealm === 'trebirth' ? 'text-emerald-400 font-bold' : ''
@@ -134,8 +123,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               </button>
               <button
                 onClick={() => {
-                  sound.playClick()
-                  onSelectRealm?.('meetmux')
+                    onSelectRealm?.('meetmux')
                 }}
                 className={`hover:text-purple-300 transition-colors cursor-pointer ${
                   currentRealm === 'meetmux' ? 'text-purple-400 font-bold' : ''
@@ -145,8 +133,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               </button>
               <button
                 onClick={() => {
-                  sound.playClick()
-                  onSelectRealm?.('northgate')
+                    onSelectRealm?.('northgate')
                 }}
                 className={`hover:text-orange-300 transition-colors cursor-pointer ${
                   currentRealm === 'northgate' ? 'text-orange-400 font-bold' : ''
@@ -156,8 +143,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               </button>
               <button
                 onClick={() => {
-                  sound.playClick()
-                  onSelectRealm?.('skills')
+                    onSelectRealm?.('skills')
                 }}
                 className={`hover:text-amber-300 transition-colors cursor-pointer ${
                   currentRealm === 'skills' ? 'text-amber-400 font-bold' : ''
@@ -167,8 +153,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               </button>
               <button
                 onClick={() => {
-                  sound.playClick()
-                  onSelectRealm?.('contact')
+                    onSelectRealm?.('contact')
                 }}
                 className={`hover:text-rose-300 transition-colors cursor-pointer ${
                   currentRealm === 'contact' ? 'text-rose-400 font-bold' : ''
@@ -215,7 +200,6 @@ export const Navbar: React.FC<NavbarProps> = ({
             {/* Command Palette Trigger */}
             <button
               onClick={() => {
-                sound.playClick()
                 onOpenCommand()
               }}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-950/80 hover:bg-zinc-900 border border-orange-500/30 hover:border-orange-500/60 text-orange-300 hover:text-white text-xs font-mono transition-all cursor-pointer shadow-[0_0_12px_rgba(249,115,22,0.15)]"
@@ -229,8 +213,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             {onToggleViewMode && (
               <button
                 onClick={() => {
-                  sound.playClick()
-                  onToggleViewMode()
+                    onToggleViewMode()
                 }}
                 className="px-2.5 py-1.5 rounded-lg bg-zinc-950/80 hover:bg-zinc-900 border border-zinc-800 hover:border-orange-500/50 text-zinc-300 hover:text-white text-xs font-mono transition-all cursor-pointer flex items-center gap-1.5"
                 title={viewMode === 'realm' ? 'Switch to Linear Scroll View' : 'Switch to Interactive World Map'}
@@ -238,19 +221,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <span>{viewMode === 'realm' ? '📜 Dossier' : '🗺️ Map'}</span>
               </button>
             )}
-
-            {/* Audio Toggle */}
-            <button
-              onClick={toggleSound}
-              className={`p-1.5 rounded-lg border transition-all cursor-pointer ${
-                audioEnabled
-                  ? 'bg-orange-950/60 border-orange-500/50 text-orange-300 shadow-[0_0_15px_rgba(249,115,22,0.3)]'
-                  : 'bg-zinc-950/80 border-zinc-800 text-zinc-500 hover:text-zinc-300'
-              }`}
-              title={audioEnabled ? 'Mute synthesized sound effects' : 'Enable synthesized sound effects'}
-            >
-              {audioEnabled ? <Volume2 className="w-3.5 h-3.5 text-orange-400" /> : <VolumeX className="w-3.5 h-3.5" />}
-            </button>
 
             {/* Resume Button */}
             <a

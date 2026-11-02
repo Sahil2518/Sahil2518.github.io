@@ -1,21 +1,17 @@
 import React, { useState, useEffect } from 'react'
-import { FileDown, Terminal, Volume2, VolumeX, Menu, X, Sparkles } from 'lucide-react'
+import { FileDown, Volume2, VolumeX, Menu, X } from 'lucide-react'
 import { PERSONAL_INFO } from '../data/portfolioData'
 import { sound } from '../utils/audio'
 import { GithubIcon, LinkedinIcon } from './SocialIcons'
 
 export const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false)
-  const [scrollProgress, setScrollProgress] = useState(0)
   const [audioActive, setAudioActive] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   useEffect(() => {
     const handleScroll = () => {
-      const totalScroll = document.documentElement.scrollHeight - window.innerHeight
-      const currentScroll = window.scrollY
-      setScrollProgress(totalScroll > 0 ? (currentScroll / totalScroll) * 100 : 0)
-      setScrolled(currentScroll > 40)
+      setScrolled(window.scrollY > 20)
     }
 
     window.addEventListener('scroll', handleScroll, { passive: true })
@@ -28,11 +24,10 @@ export const Navbar: React.FC = () => {
   }
 
   const navLinks = [
-    { label: 'Philosophy & Ethics', href: '#philosophy' },
+    { label: 'Notes', href: '#notes' },
     { label: 'Experience & LOR', href: '#experience' },
     { label: 'Projects', href: '#projects' },
-    { label: 'Skills & Stack', href: '#skills' },
-    { label: 'Terminal', href: '#terminal' },
+    { label: 'Skills', href: '#skills' },
     { label: 'Contact', href: '#contact' },
   ]
 
@@ -42,162 +37,143 @@ export const Navbar: React.FC = () => {
   }
 
   return (
-    <>
-      {/* Top Reading Scroll Progress Bar */}
-      <div className="fixed top-0 left-0 right-0 h-[3px] bg-slate-900/60 z-50">
-        <div 
-          className="h-full bg-gradient-to-r from-cyan-500 via-sky-400 to-emerald-400 transition-all duration-100 ease-out"
-          style={{ width: `${scrollProgress}%` }}
-        />
-      </div>
+    <header 
+      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-200 ${
+        scrolled 
+          ? 'bg-[#0b0c0e]/90 backdrop-blur-md border-b border-white/[0.08] py-3.5 shadow-lg' 
+          : 'bg-transparent py-5'
+      }`}
+    >
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between">
+          
+          {/* Logo / Monogram */}
+          <a 
+            href="#" 
+            onClick={() => sound.playClick(900)}
+            className="flex items-center gap-2.5 group"
+          >
+            <div className="w-8 h-8 rounded-lg bg-zinc-800 border border-white/10 flex items-center justify-center font-mono font-bold text-zinc-200 text-xs tracking-wider group-hover:border-white/30 transition-colors">
+              SA
+            </div>
+            <div>
+              <div className="text-sm font-semibold tracking-tight text-zinc-100 group-hover:text-white transition-colors flex items-center gap-2">
+                <span>Sahil Agarwal</span>
+                <span className="hidden sm:inline-block text-[10px] font-mono text-zinc-500 bg-zinc-900 px-1.5 py-0.5 rounded border border-white/5">
+                  VIT-AP '27
+                </span>
+              </div>
+            </div>
+          </a>
 
-      <header 
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-          scrolled 
-            ? 'bg-[#08090d]/90 backdrop-blur-md border-b border-white/[0.07] py-3.5 shadow-2xl' 
-            : 'bg-transparent py-5'
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between">
-            {/* Logo / Monogram */}
-            <a 
-              href="#" 
-              onClick={() => sound.playClick(900)}
-              className="flex items-center gap-3 group"
+          {/* Desktop Navigation */}
+          <nav className="hidden md:flex items-center gap-1">
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={handleNavClick}
+                className="px-3 py-1.5 text-xs font-medium text-zinc-400 hover:text-zinc-100 transition-colors rounded-lg hover:bg-white/[0.03]"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+
+          {/* Right Quick Controls */}
+          <div className="flex items-center gap-2 sm:gap-2.5">
+            {/* Audio toggle button */}
+            <button
+              onClick={toggleSound}
+              title={audioActive ? "Disable UI clicks" : "Enable UI clicks"}
+              className={`p-2 rounded-lg border transition-all text-xs flex items-center gap-1 ${
+                audioActive 
+                  ? 'bg-zinc-800 text-zinc-100 border-white/20' 
+                  : 'bg-zinc-900/60 text-zinc-500 border-white/5 hover:text-zinc-300'
+              }`}
+              aria-label="Toggle UI Audio"
             >
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500/20 to-sky-500/10 border border-cyan-500/30 flex items-center justify-center font-mono font-bold text-cyan-400 text-sm tracking-wider shadow-inner group-hover:border-cyan-400 transition-colors">
-                SA
-              </div>
-              <div>
-                <div className="text-sm font-semibold tracking-tight text-slate-100 group-hover:text-cyan-300 transition-colors flex items-center gap-2">
-                  <span>Sahil Agarwal</span>
-                  <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
-                    VIT-AP '27
-                  </span>
-                </div>
-                <div className="text-[11px] font-mono text-slate-400 tracking-tight hidden sm:block">
-                  AI & ML Systems Engineer
-                </div>
-              </div>
+              {audioActive ? <Volume2 className="w-3.5 h-3.5 text-emerald-400" /> : <VolumeX className="w-3.5 h-3.5" />}
+            </button>
+
+            {/* GitHub */}
+            <a
+              href={PERSONAL_INFO.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => sound.playClick()}
+              className="p-2 rounded-lg bg-zinc-900/60 text-zinc-400 border border-white/5 hover:text-white hover:border-white/20 transition-all"
+              title="GitHub Profile"
+            >
+              <GithubIcon className="w-3.5 h-3.5" />
             </a>
 
-            {/* Desktop Navigation */}
-            <nav className="hidden lg:flex items-center gap-1 bg-white/[0.03] border border-white/[0.08] px-3 py-1.5 rounded-full backdrop-blur-md">
-              {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={handleNavClick}
-                  className="px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-cyan-300 rounded-full hover:bg-white/[0.06] transition-all"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </nav>
+            {/* LinkedIn */}
+            <a
+              href={PERSONAL_INFO.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => sound.playClick()}
+              className="p-2 rounded-lg bg-zinc-900/60 text-zinc-400 border border-white/5 hover:text-white hover:border-white/20 transition-all hidden sm:flex"
+              title="LinkedIn Profile"
+            >
+              <LinkedinIcon className="w-3.5 h-3.5" />
+            </a>
 
-            {/* Right Quick Controls */}
-            <div className="flex items-center gap-2 sm:gap-3">
-              {/* Audio toggle button */}
-              <button
-                onClick={toggleSound}
-                title={audioActive ? "Mute interactive audio feedback" : "Enable interactive audio feedback (synthesized clicks)"}
-                className={`p-2 rounded-lg border transition-all text-xs flex items-center gap-1.5 ${
-                  audioActive 
-                    ? 'bg-cyan-500/10 text-cyan-400 border-cyan-500/40 shadow-sm shadow-cyan-500/20' 
-                    : 'bg-white/[0.02] text-slate-400 border-white/10 hover:text-slate-200 hover:border-white/20'
-                }`}
-                aria-label="Toggle UI Audio"
-              >
-                {audioActive ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
-                <span className="font-mono text-[10px] hidden sm:inline">
-                  {audioActive ? "SFX ON" : "SFX"}
-                </span>
-              </button>
+            {/* Resume Download */}
+            <a
+              href={PERSONAL_INFO.resumePath}
+              download="Sahil_Agarwal_AI_Engineer_Resume.pdf"
+              onClick={() => sound.playSuccess()}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 font-mono text-xs font-semibold transition-all shadow-sm"
+            >
+              <FileDown className="w-3.5 h-3.5" />
+              <span>Resume</span>
+            </a>
 
-              {/* GitHub Link */}
+            {/* Mobile menu button */}
+            <button
+              onClick={() => {
+                sound.playClick()
+                setMobileMenuOpen(!mobileMenuOpen)
+              }}
+              className="p-2 md:hidden rounded-lg bg-zinc-900 text-zinc-300 border border-white/10"
+              aria-label="Toggle Navigation Menu"
+            >
+              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Dropdown Menu */}
+      {mobileMenuOpen && (
+        <div className="md:hidden mt-3 border-t border-white/10 bg-[#0d0e11] px-4 py-4 shadow-2xl">
+          <div className="flex flex-col gap-1.5">
+            {navLinks.map((link) => (
               <a
-                href={PERSONAL_INFO.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => sound.playClick()}
-                className="p-2 rounded-lg bg-white/[0.02] text-slate-300 border border-white/10 hover:text-white hover:border-white/25 transition-all"
-                title="View GitHub (Sahil2518)"
+                key={link.href}
+                href={link.href}
+                onClick={handleNavClick}
+                className="px-3 py-2 rounded-lg text-sm text-zinc-300 hover:text-white hover:bg-white/[0.04] transition-colors"
               >
-                <GithubIcon className="w-4 h-4" />
+                {link.label}
               </a>
-
-              {/* LinkedIn Link */}
-              <a
-                href={PERSONAL_INFO.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => sound.playClick()}
-                className="p-2 rounded-lg bg-white/[0.02] text-slate-300 border border-white/10 hover:text-sky-400 hover:border-sky-500/40 transition-all hidden sm:flex"
-                title="View LinkedIn Profile"
-              >
-                <LinkedinIcon className="w-4 h-4" />
-              </a>
-
-              {/* Verified Resume Download */}
+            ))}
+            <div className="pt-3 border-t border-white/10 flex items-center justify-between text-xs font-mono text-zinc-400">
+              <span>{PERSONAL_INFO.location}</span>
               <a
                 href={PERSONAL_INFO.resumePath}
                 download="Sahil_Agarwal_AI_Engineer_Resume.pdf"
-                onClick={() => sound.playSuccess()}
-                className="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-cyan-500/15 text-cyan-300 border border-cyan-500/40 hover:bg-cyan-500/25 hover:border-cyan-400 font-mono text-xs font-medium transition-all shadow-sm shadow-cyan-500/10 group"
+                className="text-zinc-200 hover:underline flex items-center gap-1"
               >
-                <FileDown className="w-3.5 h-3.5 group-hover:-translate-y-0.5 transition-transform" />
-                <span className="hidden sm:inline">Resume</span>
-                <span className="sm:hidden">CV</span>
+                <FileDown className="w-3.5 h-3.5" />
+                Resume PDF
               </a>
-
-              {/* Mobile menu button */}
-              <button
-                onClick={() => {
-                  sound.playClick()
-                  setMobileMenuOpen(!mobileMenuOpen)
-                }}
-                className="p-2 lg:hidden rounded-lg bg-white/[0.03] text-slate-300 border border-white/10 hover:text-white"
-                aria-label="Toggle Navigation Menu"
-              >
-                {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-              </button>
             </div>
           </div>
         </div>
-
-        {/* Mobile Dropdown Menu */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden mt-3 border-t border-white/10 bg-[#0a0d14]/95 backdrop-blur-xl px-4 py-5 shadow-2xl">
-            <div className="flex flex-col gap-2">
-              {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={handleNavClick}
-                  className="px-4 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:text-cyan-300 hover:bg-white/[0.05] transition-colors"
-                >
-                  {link.label}
-                </a>
-              ))}
-              <div className="pt-3 border-t border-white/10 flex items-center justify-between">
-                <span className="text-xs font-mono text-slate-400">
-                  {PERSONAL_INFO.location}
-                </span>
-                <a
-                  href={PERSONAL_INFO.resumePath}
-                  download="Sahil_Agarwal_AI_Engineer_Resume.pdf"
-                  className="flex items-center gap-1.5 text-xs font-mono text-cyan-400"
-                >
-                  <FileDown className="w-3.5 h-3.5" />
-                  Download PDF
-                </a>
-              </div>
-            </div>
-          </div>
-        )}
-      </header>
-    </>
+      )}
+    </header>
   )
 }

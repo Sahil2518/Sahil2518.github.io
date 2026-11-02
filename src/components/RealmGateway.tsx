@@ -1,7 +1,7 @@
 import React from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Flame, Sparkles, Skull, Eye, Compass, ArrowRight, ShieldCheck, Zap } from 'lucide-react'
-import { sound } from '../utils/audio'
+import graveyardImg from '../assets/backgrounds/night_graveyard.jpg'
 
 interface RealmGatewayProps {
   onEnter: () => void
@@ -18,30 +18,29 @@ export const RealmGateway: React.FC<RealmGatewayProps> = ({ onEnter }) => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0, scale: 1.05 }}
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#050208] text-white overflow-hidden p-6 select-none"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black text-white overflow-hidden p-6 select-none"
     >
       {/* Real High-Resolution Photographic Night Graveyard Background */}
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat pointer-events-none scale-105"
-        style={{
-          backgroundImage: "url('/backgrounds/night_graveyard.jpg')",
-        }}
+      <img
+        src={graveyardImg}
+        alt="Night Graveyard"
+        className="absolute inset-0 w-full h-full object-cover object-center filter brightness-95 contrast-105 pointer-events-none scale-105"
       />
 
-      {/* Atmospheric Dark Grading & Vignette for Contrast */}
-      <div className="absolute inset-0 bg-[#060309]/80 pointer-events-none" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,#050208_95%)] pointer-events-none" />
+      {/* Atmospheric Dark Tint for Text Legibility while keeping background completely visible */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/25 to-black/55 pointer-events-none" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(6,3,9,0.7)_95%)] pointer-events-none" />
 
       {/* Background Ambient Jack-o-Lantern & Spectral Fog Glows */}
-      <div className="absolute -top-40 -left-40 w-[600px] h-[600px] bg-orange-600/15 blur-[140px] rounded-full pointer-events-none animate-pulse" />
-      <div className="absolute -bottom-40 -right-40 w-[600px] h-[600px] bg-purple-600/15 blur-[140px] rounded-full pointer-events-none" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-emerald-600/10 blur-[160px] rounded-full pointer-events-none" />
+      <div className="absolute -top-40 -left-40 w-[600px] h-[600px] bg-orange-600/20 blur-[140px] rounded-full pointer-events-none animate-pulse" />
+      <div className="absolute -bottom-40 -right-40 w-[600px] h-[600px] bg-purple-600/20 blur-[140px] rounded-full pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-emerald-600/15 blur-[160px] rounded-full pointer-events-none" />
 
       {/* Rolling Ground Fog */}
       <motion.div
         animate={{ x: [-80, 80, -80] }}
         transition={{ repeat: Infinity, duration: 16, ease: 'easeInOut' }}
-        className="absolute bottom-0 inset-x-0 h-48 bg-gradient-to-t from-orange-950/40 via-purple-950/20 to-transparent blur-3xl pointer-events-none z-6"
+        className="absolute bottom-0 inset-x-0 h-48 bg-gradient-to-t from-black/80 via-purple-950/20 to-transparent blur-3xl pointer-events-none z-6"
       />
 
       {/* Atmospheric Foreground Mist Lines */}

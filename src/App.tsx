@@ -134,7 +134,7 @@ export const App: React.FC = () => {
       />
 
       {/* Main Container */}
-      <main className="max-w-4xl mx-auto px-5 sm:px-8 pt-20 pb-24">
+      <main className="max-w-4xl mx-auto px-5 sm:px-8 pt-20 pb-24 relative z-10">
         {viewMode === 'realm' ? (
           // 2. Interactive Activity-Based World Expedition
           <div className="min-h-[80vh]">

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { motion, useScroll, useSpring } from 'framer-motion'
-import { Download, Command, Flame, Sparkles } from 'lucide-react'
+import { Download, Command, Flame } from 'lucide-react'
 
 interface NavbarProps {
   onOpenCommand: () => void
@@ -29,9 +29,9 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50)
+      setScrolled(window.scrollY > 40)
 
-      // Section spy
+      // Section spy for classic mode
       const sections = ['hero', 'about', 'experience', 'principles', 'projects', 'skills', 'education', 'contact']
       const scrollPos = window.scrollY + 200
 
@@ -61,23 +61,23 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <>
-      {/* Top Laser Progress Bar with Fiery Cyber Gradient */}
+      {/* Top Subtle Reading Progress Line (Refined & Desaturated) */}
       <motion.div
         style={{ scaleX, transformOrigin: '0%' }}
-        className="fixed top-0 left-0 right-0 h-[2.5px] z-50 bg-gradient-to-r from-orange-500 via-purple-500 to-emerald-400 shadow-[0_0_15px_rgba(249,115,22,0.8)]"
+        className="fixed top-0 left-0 right-0 h-[2px] z-50 bg-gradient-to-r from-orange-500/80 via-amber-400/80 to-purple-500/60 shadow-sm"
       />
 
-      {/* Floating Header */}
+      {/* Floating Header — Spread Wide with Elegant Breathing Room */}
       <header
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
           scrolled
-            ? 'bg-[#060309]/90 backdrop-blur-md border-b border-orange-500/20 py-3 shadow-2xl shadow-black/80'
-            : 'bg-transparent py-5'
+            ? 'bg-[#060309]/85 backdrop-blur-xl border-b border-white/10 py-3.5 shadow-2xl shadow-black/60'
+            : 'bg-transparent py-5 sm:py-6'
         }`}
       >
-        <div className="max-w-4xl mx-auto px-5 sm:px-8 flex items-center justify-between">
-          {/* Logo / Name with Ember Pulse */}
-          <div className="flex items-center gap-3">
+        <div className="w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 flex items-center justify-between gap-6">
+          {/* Logo / Identity */}
+          <div className="flex items-center gap-3 shrink-0">
             <button
               onClick={() => {
                 if (viewMode === 'realm' && onSelectRealm) {
@@ -86,84 +86,129 @@ export const Navbar: React.FC<NavbarProps> = ({
                   window.scrollTo({ top: 0, behavior: 'smooth' })
                 }
               }}
-              className="text-sm font-extrabold text-white hover:text-orange-400 tracking-tight transition-colors text-left flex items-center gap-2 cursor-pointer"
+              className="text-sm sm:text-base font-extrabold text-white hover:text-orange-300 tracking-tight transition-colors text-left flex items-center gap-2 cursor-pointer group"
             >
-              <Flame className="w-4 h-4 text-orange-500 animate-pulse" />
+              <Flame className="w-4 h-4 text-orange-400 group-hover:scale-110 transition-transform" />
               <span>Sahil Agarwal</span>
             </button>
-            <span className="hidden sm:inline-block text-[10px] font-mono font-bold uppercase tracking-wider text-orange-400 bg-orange-950/60 border border-orange-500/40 px-2 py-0.5 rounded-full">
-              Final-Year AI/ML ('27)
+            <span className="hidden sm:inline-block text-[10px] font-mono tracking-wider text-zinc-400 bg-white/5 border border-white/10 px-2.5 py-0.5 rounded-full">
+              VIT-AP '27 · AI/ML
             </span>
           </div>
 
-          {/* Navigation Links — Mode-Dependent */}
+          {/* Navigation Links — Spread Out & Unified Desaturated Tones */}
           {viewMode === 'realm' ? (
-            <nav className="hidden lg:flex items-center gap-4 text-xs font-mono text-zinc-400">
+            <nav className="hidden md:flex items-center gap-6 lg:gap-8 text-xs font-mono">
               <button
-                onClick={() => {
-                    onSelectRealm?.('hub')
-                }}
-                className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer ${
+                onClick={() => onSelectRealm?.('hub')}
+                className={`py-1 transition-all cursor-pointer relative ${
                   currentRealm === 'hub'
-                    ? 'bg-orange-500/20 text-orange-300 border border-orange-500/40 font-bold'
-                    : 'hover:text-white'
+                    ? 'text-orange-300 font-bold'
+                    : 'text-zinc-400 hover:text-white'
                 }`}
               >
-                🗺️ World Map
+                <span>🗺️ Realm Map</span>
+                {currentRealm === 'hub' && (
+                  <motion.div
+                    layoutId="activeRealmIndicator"
+                    className="absolute -bottom-1 left-0 right-0 h-[2px] bg-orange-400 rounded-full"
+                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                  />
+                )}
               </button>
+
               <button
-                onClick={() => {
-                    onSelectRealm?.('trebirth')
-                }}
-                className={`hover:text-emerald-300 transition-colors cursor-pointer ${
-                  currentRealm === 'trebirth' ? 'text-emerald-400 font-bold' : ''
+                onClick={() => onSelectRealm?.('trebirth')}
+                className={`py-1 transition-all cursor-pointer relative ${
+                  currentRealm === 'trebirth'
+                    ? 'text-orange-300 font-bold'
+                    : 'text-zinc-400 hover:text-white'
                 }`}
               >
-                Zone I: Shed
+                <span>Edge CV</span>
+                {currentRealm === 'trebirth' && (
+                  <motion.div
+                    layoutId="activeRealmIndicator"
+                    className="absolute -bottom-1 left-0 right-0 h-[2px] bg-orange-400 rounded-full"
+                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                  />
+                )}
               </button>
+
               <button
-                onClick={() => {
-                    onSelectRealm?.('meetmux')
-                }}
-                className={`hover:text-purple-300 transition-colors cursor-pointer ${
-                  currentRealm === 'meetmux' ? 'text-purple-400 font-bold' : ''
+                onClick={() => onSelectRealm?.('meetmux')}
+                className={`py-1 transition-all cursor-pointer relative ${
+                  currentRealm === 'meetmux'
+                    ? 'text-orange-300 font-bold'
+                    : 'text-zinc-400 hover:text-white'
                 }`}
               >
-                Zone II: Crypt
+                <span>Adaptive ML</span>
+                {currentRealm === 'meetmux' && (
+                  <motion.div
+                    layoutId="activeRealmIndicator"
+                    className="absolute -bottom-1 left-0 right-0 h-[2px] bg-orange-400 rounded-full"
+                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                  />
+                )}
               </button>
+
               <button
-                onClick={() => {
-                    onSelectRealm?.('northgate')
-                }}
-                className={`hover:text-orange-300 transition-colors cursor-pointer ${
-                  currentRealm === 'northgate' ? 'text-orange-400 font-bold' : ''
+                onClick={() => onSelectRealm?.('northgate')}
+                className={`py-1 transition-all cursor-pointer relative ${
+                  currentRealm === 'northgate'
+                    ? 'text-orange-300 font-bold'
+                    : 'text-zinc-400 hover:text-white'
                 }`}
               >
-                Zone III: Quant
+                <span>Quant Sanctum</span>
+                {currentRealm === 'northgate' && (
+                  <motion.div
+                    layoutId="activeRealmIndicator"
+                    className="absolute -bottom-1 left-0 right-0 h-[2px] bg-orange-400 rounded-full"
+                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                  />
+                )}
               </button>
+
               <button
-                onClick={() => {
-                    onSelectRealm?.('skills')
-                }}
-                className={`hover:text-amber-300 transition-colors cursor-pointer ${
-                  currentRealm === 'skills' ? 'text-amber-400 font-bold' : ''
+                onClick={() => onSelectRealm?.('skills')}
+                className={`py-1 transition-all cursor-pointer relative ${
+                  currentRealm === 'skills'
+                    ? 'text-orange-300 font-bold'
+                    : 'text-zinc-400 hover:text-white'
                 }`}
               >
-                Zone V: Grimoire
+                <span>Skill Matrix</span>
+                {currentRealm === 'skills' && (
+                  <motion.div
+                    layoutId="activeRealmIndicator"
+                    className="absolute -bottom-1 left-0 right-0 h-[2px] bg-orange-400 rounded-full"
+                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                  />
+                )}
               </button>
+
               <button
-                onClick={() => {
-                    onSelectRealm?.('contact')
-                }}
-                className={`hover:text-rose-300 transition-colors cursor-pointer ${
-                  currentRealm === 'contact' ? 'text-rose-400 font-bold' : ''
+                onClick={() => onSelectRealm?.('contact')}
+                className={`py-1 transition-all cursor-pointer relative ${
+                  currentRealm === 'contact'
+                    ? 'text-orange-300 font-bold'
+                    : 'text-zinc-400 hover:text-white'
                 }`}
               >
-                Zone VII: Summon
+                <span>Summon</span>
+                {currentRealm === 'contact' && (
+                  <motion.div
+                    layoutId="activeRealmIndicator"
+                    className="absolute -bottom-1 left-0 right-0 h-[2px] bg-orange-400 rounded-full"
+                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                  />
+                )}
               </button>
             </nav>
           ) : (
-            <nav className="hidden md:flex items-center gap-6 text-xs font-mono text-zinc-400">
+            <nav className="hidden md:flex items-center gap-6 lg:gap-8 text-xs font-mono text-zinc-400">
               {[
                 { id: 'about', label: 'About' },
                 { id: 'experience', label: 'Experience' },
@@ -177,15 +222,15 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <button
                     key={link.id}
                     onClick={() => scrollTo(link.id)}
-                    className={`hover:text-orange-400 transition-colors relative py-1 cursor-pointer ${
-                      isActive ? 'text-orange-300 font-bold' : 'text-zinc-400'
+                    className={`py-1 transition-colors relative cursor-pointer ${
+                      isActive ? 'text-white font-bold' : 'text-zinc-400 hover:text-white'
                     }`}
                   >
                     {link.label}
                     {isActive && (
                       <motion.div
                         layoutId="activeNavUnderline"
-                        className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-orange-500 to-purple-500 rounded-full shadow-[0_0_8px_#f97316]"
+                        className="absolute -bottom-1 left-0 right-0 h-[2px] bg-orange-400 rounded-full"
                         transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                       />
                     )}
@@ -195,40 +240,36 @@ export const Navbar: React.FC<NavbarProps> = ({
             </nav>
           )}
 
-          {/* Action Tools */}
-          <div className="flex items-center gap-2">
+          {/* Action Tools — Clean, Modern, Refined */}
+          <div className="flex items-center gap-2.5 shrink-0">
             {/* Command Palette Trigger */}
             <button
-              onClick={() => {
-                onOpenCommand()
-              }}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-950/80 hover:bg-zinc-900 border border-orange-500/30 hover:border-orange-500/60 text-orange-300 hover:text-white text-xs font-mono transition-all cursor-pointer shadow-[0_0_12px_rgba(249,115,22,0.15)]"
+              onClick={() => onOpenCommand()}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 text-zinc-300 hover:text-white text-xs font-mono transition-all cursor-pointer"
               title="Quick Command Bar (Ctrl+K or ⌘K)"
             >
-              <Command className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">⌘K</span>
+              <Command className="w-3.5 h-3.5 text-zinc-400" />
+              <span className="hidden sm:inline text-zinc-400">⌘K</span>
             </button>
 
             {/* Mode Switcher Button */}
             {onToggleViewMode && (
               <button
-                onClick={() => {
-                    onToggleViewMode()
-                }}
-                className="px-2.5 py-1.5 rounded-lg bg-zinc-950/80 hover:bg-zinc-900 border border-zinc-800 hover:border-orange-500/50 text-zinc-300 hover:text-white text-xs font-mono transition-all cursor-pointer flex items-center gap-1.5"
+                onClick={() => onToggleViewMode()}
+                className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 text-zinc-300 hover:text-white text-xs font-mono transition-all cursor-pointer"
                 title={viewMode === 'realm' ? 'Switch to Linear Scroll View' : 'Switch to Interactive World Map'}
               >
                 <span>{viewMode === 'realm' ? '📜 Dossier' : '🗺️ Map'}</span>
               </button>
             )}
 
-            {/* Resume Button */}
+            {/* Resume Button — Sleek Minimalist Pill */}
             <a
               href="/Sahil_Agarwal_AI_Engineer_Resume.pdf"
               download="Sahil_Agarwal_AI_Engineer_Resume.pdf"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-orange-500 text-zinc-950 font-bold text-xs uppercase tracking-wider transition-all shadow-[0_0_20px_rgba(249,115,22,0.3)] active:scale-95"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-orange-500/15 hover:bg-orange-500/25 border border-orange-500/30 hover:border-orange-500/50 text-orange-300 hover:text-white font-mono font-medium text-xs tracking-wide transition-all shadow-[0_0_15px_rgba(249,115,22,0.1)] active:scale-95"
             >
-              <Download className="w-3.5 h-3.5 text-zinc-950" />
+              <Download className="w-3.5 h-3.5" />
               <span>Resume</span>
             </a>
           </div>

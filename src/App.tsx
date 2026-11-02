@@ -133,8 +133,8 @@ export const App: React.FC = () => {
         onCopyEmail={copyEmailWithConfetti}
       />
 
-      {/* Main Container */}
-      <main className="max-w-4xl mx-auto px-5 sm:px-8 pt-20 pb-24 relative z-10">
+      {/* Main Container — Generously Spread Across Viewport */}
+      <main className="max-w-6xl mx-auto px-6 sm:px-10 pt-24 pb-24 relative z-10">
         {viewMode === 'realm' ? (
           // 2. Interactive Activity-Based World Expedition
           <div className="min-h-[80vh]">

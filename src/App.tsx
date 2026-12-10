@@ -69,17 +69,19 @@ type TransitionDir = 'enter' | 'exit'
 
 const chamberVariants = {
   initial: (dir: TransitionDir) => ({
-    opacity: dir === 'enter' ? 0.88 : 0,
-    scale: dir === 'enter' ? 0.97 : 1.03,
+    opacity: 0,
+    scale: dir === 'enter' ? 0.96 : 1.03,
+    y: dir === 'enter' ? 14 : 0,
   }),
   animate: {
     opacity: 1,
     scale: 1,
-    transition: { duration: 0.32, ease: [0.22, 1, 0.36, 1] as const },
+    y: 0,
+    transition: { duration: 0.52, delay: 0.08, ease: [0.22, 1, 0.36, 1] as const },
   },
   exit: (dir: TransitionDir) => ({
     opacity: 0,
-    scale: dir === 'enter' ? 1.04 : 0.96,
+    scale: dir === 'enter' ? 1.03 : 0.96,
     transition: { duration: 0.2, ease: [0.22, 1, 0.36, 1] as const },
   }),
 }
@@ -163,32 +165,32 @@ export const App: React.FC = () => {
       title: roomMeta?.title ?? 'Interior',
       subtitle: roomMeta?.subtitle,
       accentHex: roomMeta?.accentHex ?? '#fb923c',
-      initialSwingDeg: options?.fromHall ? 34 : 0,
     }
 
     if (options?.fromHall) {
-      // Stage 1: clicked oak door right in Manor Hall drops handle & swings open in place
+      // Brief tactile handle drop on clicked Manor Hall door before focusing the big hero door walkthrough
       setOpeningRoomId(realm)
 
       overlayTimerRef.current = window.setTimeout(() => {
-        setDoorTarget({ ...nextTarget, initialSwingDeg: 28 })
-      }, 480)
+        setDoorTarget(nextTarget)
+      }, 180)
 
       swapTimerRef.current = window.setTimeout(() => {
         setTransitionDir('enter')
         setActiveRealm(realm)
         window.scrollTo({ top: 0, behavior: 'auto' })
         focusRoomContainer()
-      }, 1050)
+      }, 2420)
 
       endTimerRef.current = window.setTimeout(() => {
         setDoorTarget(null)
         setOpeningRoomId(null)
-      }, 1540)
+      }, 2480)
       return
     }
 
-    // Direct entry from inside another room or Navbar: full 3D closed -> open -> step inside sequence
+    // Direct entry from inside another room or Navbar:
+    // big door closed -> brass handle turns -> slowly swings open -> slowly walks inside -> reveals room details
     setDoorTarget(nextTarget)
 
     swapTimerRef.current = window.setTimeout(() => {
@@ -196,11 +198,11 @@ export const App: React.FC = () => {
       setActiveRealm(realm)
       window.scrollTo({ top: 0, behavior: 'auto' })
       focusRoomContainer()
-    }, 1020)
+    }, 2240)
 
     endTimerRef.current = window.setTimeout(() => {
       setDoorTarget(null)
-    }, 1480)
+    }, 2300)
   }
 
   const room = ROOM_ATMOSPHERE[activeRealm]

@@ -62,7 +62,7 @@ interface InteriorCorridorBackdropProps {
 
 /**
  * Sits at translateZ(1px) inside the preserve-3d doorway cavity so it always renders
- * strictly in front of the outer dark backdrop and directly behind the translateZ(280px) swinging door.
+ * strictly in front of the outer backdrop and directly behind the translateZ(380px) swinging door.
  */
 export const InteriorCorridorBackdrop: React.FC<InteriorCorridorBackdropProps> = ({
   accentHex,
@@ -75,7 +75,7 @@ export const InteriorCorridorBackdrop: React.FC<InteriorCorridorBackdropProps> =
       style={{
         transform: 'translateZ(1px)',
         background: `
-          radial-gradient(ellipse at 50% 42%, ${accentHex}88 0%, rgba(28, 16, 34, 0.98) 56%, #07040b 100%)
+          radial-gradient(ellipse at 50% 42%, ${accentHex}90 0%, rgba(28, 16, 34, 0.98) 54%, #06030a 100%)
         `,
       }}
     >
@@ -83,7 +83,7 @@ export const InteriorCorridorBackdrop: React.FC<InteriorCorridorBackdropProps> =
       <div
         className="absolute inset-y-0 left-0 w-1/4 border-r border-white/15"
         style={{
-          background: `linear-gradient(90deg, rgba(4,2,8,0.92) 0%, ${accentHex}28 100%)`,
+          background: `linear-gradient(90deg, rgba(4,2,8,0.92) 0%, ${accentHex}2a 100%)`,
           transform: 'skewY(14deg)',
           transformOrigin: 'left center',
         }}
@@ -91,36 +91,37 @@ export const InteriorCorridorBackdrop: React.FC<InteriorCorridorBackdropProps> =
       <div
         className="absolute inset-y-0 right-0 w-1/4 border-l border-white/15"
         style={{
-          background: `linear-gradient(270deg, rgba(4,2,8,0.92) 0%, ${accentHex}28 100%)`,
+          background: `linear-gradient(270deg, rgba(4,2,8,0.92) 0%, ${accentHex}2a 100%)`,
           transform: 'skewY(-14deg)',
           transformOrigin: 'right center',
         }}
       />
 
-      {/* Lit Floor Threshold Cone & Steps */}
+      {/* Lit Floor Threshold Cone & Receding Room Steps */}
       <div
         className="absolute bottom-0 inset-x-0 h-2/5 opacity-95"
         style={{
-          background: `linear-gradient(180deg, transparent 0%, ${accentHex}44 55%, rgba(0,0,0,0.94) 100%)`,
+          background: `linear-gradient(180deg, transparent 0%, ${accentHex}48 55%, rgba(0,0,0,0.94) 100%)`,
         }}
       />
       <div className="absolute bottom-4 inset-x-6 h-px bg-white/25" />
       <div className="absolute bottom-8 inset-x-10 h-px bg-white/15" />
+      <div className="absolute bottom-12 inset-x-14 h-px bg-white/10" />
 
       {/* Sanctum Core Beacon */}
       <div
-        className="relative z-10 text-center px-3 space-y-1.5"
-        style={{ textShadow: '0 2px 16px rgba(0,0,0,0.95)' }}
+        className="relative z-10 text-center px-6 sm:px-8 space-y-1.5"
+        style={{ textShadow: '0 2px 18px rgba(0,0,0,0.96)' }}
       >
         <div
           className="mx-auto w-9 h-9 sm:w-11 sm:h-11 rounded-full blur-md opacity-95"
           style={{ backgroundColor: accentHex }}
         />
-        <p className="text-[10px] sm:text-xs font-mono uppercase tracking-[0.24em] text-amber-100 font-semibold">
+        <p className="text-[9px] sm:text-[10px] font-mono uppercase tracking-[0.18em] text-amber-100 font-semibold">
           {label}
         </p>
         {sublabel && (
-          <p className="text-xs sm:text-sm font-medium text-white tracking-tight max-w-[16rem] mx-auto leading-snug">
+          <p className="text-[11px] sm:text-xs font-medium text-white tracking-tight max-w-[10.5rem] sm:max-w-[12.5rem] mx-auto leading-snug">
             {sublabel}
           </p>
         )}
@@ -138,7 +139,7 @@ interface ManorRoomDoorProps {
 
 /**
  * Full-height arched carved oak door inside Manor Hall representing each portfolio room.
- * Hovering/focusing creaks the oak door ajar (+18deg); clicking drops the brass handle and swings it wide open (+74deg).
+ * Hovering/focusing creaks the oak door ajar (+18deg); clicking drops the brass handle cleanly and launches the big door sequence.
  */
 export const ManorRoomDoor: React.FC<ManorRoomDoorProps> = ({
   room,
@@ -148,7 +149,7 @@ export const ManorRoomDoor: React.FC<ManorRoomDoorProps> = ({
 }) => {
   const [hovered, setHovered] = useState(false)
 
-  const targetSwing = isOpening ? 74 : hovered ? 18 : 0
+  const targetSwing = isOpening ? 24 : hovered ? 18 : 0
   const handleTilt = isOpening ? -34 : hovered ? -12 : 0
 
   return (
@@ -176,7 +177,7 @@ export const ManorRoomDoor: React.FC<ManorRoomDoorProps> = ({
         {/* Outer Carved Stone & Timber Doorway Arch */}
         <div
           className="relative w-full h-full min-h-[390px] sm:min-h-[430px] rounded-t-[2.2rem] sm:rounded-t-[2.75rem] rounded-b-lg p-2.5 sm:p-3 bg-gradient-to-b from-[#271e2a] via-[#140e18] to-[#08050b] border border-white/[0.16] group-hover:border-orange-300/50 shadow-[0_26px_65px_rgba(0,0,0,0.9)] transition-colors flex flex-col"
-          style={{ perspective: 1400 }}
+          style={{ perspective: 1600 }}
         >
           {/* Brass Lintel Room Badge Engraved on Top Arch */}
           <div className="relative z-30 flex items-center justify-between gap-2 px-3 py-1.5 mb-2 rounded-full bg-[#09060d]/95 border border-white/15 shadow-lg">
@@ -214,11 +215,11 @@ export const ManorRoomDoor: React.FC<ManorRoomDoorProps> = ({
               }`}
             />
 
-            {/* Positive-Z Door Pivot (translateZ(280px) * scale(0.80) = 1.0x alignment, stays strictly in front of Z=+1px) */}
+            {/* Positive-Z Door Pivot (translateZ(380px) * scale(0.7625) = 1.0x alignment under perspective 1600) */}
             <div
               className="relative w-full h-full"
               style={{
-                transform: 'translateZ(280px) scale(0.80)',
+                transform: 'translateZ(380px) scale(0.7625)',
                 transformStyle: 'preserve-3d',
               }}
             >
@@ -226,7 +227,7 @@ export const ManorRoomDoor: React.FC<ManorRoomDoorProps> = ({
               <motion.div
                 animate={{ rotateY: targetSwing }}
                 transition={{
-                  duration: isOpening ? 0.56 : 0.34,
+                  duration: isOpening ? 0.25 : 0.34,
                   ease: [0.28, 0.06, 0.2, 1],
                 }}
                 style={{
@@ -329,15 +330,14 @@ interface GatewayDoubleDoorsProps {
 }
 
 /**
- * Grand double carved oak entrance doors for the opening Manor Gateway.
- * Hovering/focusing creaks both double doors inward (+14deg / -14deg);
- * clicking unlatches twin brass handles and visibly swings both doors wide open (+78deg / -78deg) into Manor Hall.
+ * Grand double carved oak entrance doors for the opening Manor Gateway:
+ * handle unlatch -> slow 1.15s swing wide open -> camera walks inside Manor Hall.
  */
 export const GatewayDoubleDoors: React.FC<GatewayDoubleDoorsProps> = ({ opening, onOpen }) => {
   const [hovered, setHovered] = useState(false)
 
-  const leftSwing = opening ? 78 : hovered ? 14 : 0
-  const rightSwing = opening ? -78 : hovered ? -14 : 0
+  const leftSwing = opening ? 82 : hovered ? 12 : 0
+  const rightSwing = opening ? -82 : hovered ? -12 : 0
 
   return (
     <button
@@ -352,42 +352,42 @@ export const GatewayDoubleDoors: React.FC<GatewayDoubleDoorsProps> = ({ opening,
     >
       {/* Grand Arched Stone Portal Surround */}
       <div
-        className="portal-door-frame relative w-[min(82vw,16.5rem)] h-[16.5rem] sm:w-80 sm:h-[22rem] rounded-t-[5rem] sm:rounded-t-[7rem] rounded-b-xl p-2.5 sm:p-3 bg-gradient-to-b from-[#2b202e] via-[#150f19] to-[#08050b] border border-orange-300/35 group-hover:border-orange-300/70 shadow-[0_28px_85px_rgba(0,0,0,0.92)] transition-colors flex flex-col"
-        style={{ perspective: 1400 }}
+        className="portal-door-frame relative w-[min(86vw,18.5rem)] h-[18.5rem] sm:w-[22rem] sm:h-[24rem] rounded-t-[5.5rem] sm:rounded-t-[7.5rem] rounded-b-xl p-2.5 sm:p-3.5 bg-gradient-to-b from-[#2b202e] via-[#150f19] to-[#08050b] border border-orange-300/40 group-hover:border-orange-300/75 shadow-[0_28px_85px_rgba(0,0,0,0.92)] transition-colors flex flex-col"
+        style={{ perspective: 1600 }}
       >
         {/* Top Keystone Plaque */}
         <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-40 px-4 py-1 rounded-full bg-[#0a060f] border border-orange-400/45 text-[10px] font-mono uppercase tracking-[0.22em] text-orange-200 whitespace-nowrap shadow-lg">
-          {opening ? 'Doors Opening...' : 'Open Manor Doors'}
+          {opening ? 'Opening Manor Doors...' : 'Open Manor Doors'}
         </div>
 
         {/* Dedicated Preserve-3D Portal Cavity */}
         <div
-          className="relative flex-1 w-full rounded-t-[4.4rem] sm:rounded-t-[6.2rem] rounded-b-lg border border-white/15 shadow-[inset_0_0_40px_rgba(0,0,0,0.98)]"
+          className="relative flex-1 w-full rounded-t-[4.8rem] sm:rounded-t-[6.6rem] rounded-b-lg border border-white/15 shadow-[inset_0_0_40px_rgba(0,0,0,0.98)]"
           style={{ transformStyle: 'preserve-3d' }}
         >
           {/* Illuminated Haunted Manor Interior at Z = +1px */}
           <InteriorCorridorBackdrop
             accentHex="#fb923c"
-            label="Inside Manor Hall"
-            sublabel="9 Rooms · Interactive Projects & Craft"
+            label="Manor Hall"
+            sublabel="9 Rooms Inside"
           />
 
           {/* Center Seam Golden Light Leak */}
           <motion.div
             animate={{
               opacity: opening ? 1 : hovered ? 0.85 : 0.3,
-              scaleX: opening ? 2.4 : hovered ? 1.5 : 1,
+              scaleX: opening ? 2.8 : hovered ? 1.5 : 1,
             }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.35 }}
             style={{ transform: 'translateZ(2px)' }}
-            className="absolute inset-y-4 left-1/2 -translate-x-1/2 w-2 rounded-full blur-sm pointer-events-none bg-orange-300/90"
+            className="absolute inset-y-4 left-1/2 -translate-x-1/2 w-2.5 rounded-full blur-sm pointer-events-none bg-orange-300/90"
           />
 
-          {/* Positive-Z Pivot Container (translateZ(280px) scale(0.80)) */}
+          {/* Positive-Z Pivot Container (translateZ(380px) scale(0.7625)) */}
           <div
             className="relative w-full h-full flex"
             style={{
-              transform: 'translateZ(280px) scale(0.80)',
+              transform: 'translateZ(380px) scale(0.7625)',
               transformStyle: 'preserve-3d',
             }}
           >
@@ -395,9 +395,9 @@ export const GatewayDoubleDoors: React.FC<GatewayDoubleDoorsProps> = ({ opening,
             <motion.div
               animate={{ rotateY: leftSwing }}
               transition={{
-                duration: opening ? 0.92 : 0.34,
-                delay: opening ? 0.14 : 0,
-                ease: [0.28, 0.06, 0.2, 1],
+                duration: opening ? 1.15 : 0.34,
+                delay: opening ? 0.24 : 0,
+                ease: [0.4, 0.04, 0.2, 1],
               }}
               style={{
                 ...OAK_SURFACE_STYLE,
@@ -405,35 +405,35 @@ export const GatewayDoubleDoors: React.FC<GatewayDoubleDoorsProps> = ({ opening,
                 transformStyle: 'preserve-3d',
                 willChange: 'transform',
               }}
-              className="relative w-1/2 h-full rounded-tl-[4.3rem] sm:rounded-tl-[6.1rem] rounded-bl-lg border border-amber-200/25 border-r-black/80 p-2 sm:p-3 flex flex-col justify-between shadow-2xl"
+              className="relative w-1/2 h-full rounded-tl-[4.7rem] sm:rounded-tl-[6.5rem] rounded-bl-lg border border-amber-200/25 border-r-black/80 p-2.5 sm:p-3.5 flex flex-col justify-between shadow-2xl"
             >
               {/* Solid 3D Wood Thickness Slab on Center Edge */}
               <div
                 aria-hidden="true"
-                className="absolute inset-y-2 right-0 w-3 bg-gradient-to-b from-[#553827] via-[#352015] to-[#1a0f0a] border-y border-amber-100/25 pointer-events-none"
+                className="absolute inset-y-2 right-0 w-3.5 bg-gradient-to-b from-[#553827] via-[#352015] to-[#1a0f0a] border-y border-amber-100/25 pointer-events-none"
                 style={{
-                  transform: 'rotateY(-90deg) translateX(6px)',
+                  transform: 'rotateY(-90deg) translateX(7px)',
                   transformOrigin: 'right center',
                 }}
               />
               <IronHinges side="left" compact />
 
-              <div className="mt-5 sm:mt-7 h-2/5 rounded-tl-[3rem] rounded-tr-md rounded-b-md bg-black/45 border border-amber-200/15 shadow-inner flex items-center justify-center pl-2">
-                <span className="w-2 h-2 rounded-full bg-orange-400/85 shadow-[0_0_12px_rgba(251,146,60,0.85)]" />
+              <div className="mt-5 sm:mt-8 h-2/5 rounded-tl-[3.2rem] rounded-tr-md rounded-b-md bg-black/45 border border-amber-200/15 shadow-inner flex items-center justify-center pl-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-orange-400/85 shadow-[0_0_12px_rgba(251,146,60,0.85)]" />
               </div>
 
               {/* Left Door Brass Pull & Ring Handle */}
               <div className="flex items-center justify-end pr-1">
                 <motion.div
-                  animate={{ rotate: opening ? -30 : hovered ? -12 : 0 }}
-                  transition={{ duration: 0.16 }}
+                  animate={{ rotate: opening ? -32 : hovered ? -12 : 0 }}
+                  transition={{ duration: 0.2 }}
                   style={{ ...BRASS_HANDLE_STYLE, transformOrigin: 'top center' }}
-                  className="w-3.5 h-7 sm:h-9 rounded-full border border-amber-100/50 shadow-[0_0_14px_rgba(251,146,60,0.55)]"
+                  className="w-4 h-8 sm:h-10 rounded-full border border-amber-100/50 shadow-[0_0_14px_rgba(251,146,60,0.55)]"
                 />
               </div>
 
               <div className="h-1/3 rounded-md bg-black/45 border border-amber-200/15 shadow-inner flex items-center justify-center pl-2">
-                <span className="text-[9px] font-mono uppercase tracking-[0.2em] text-zinc-300">
+                <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-300">
                   Push
                 </span>
               </div>
@@ -443,9 +443,9 @@ export const GatewayDoubleDoors: React.FC<GatewayDoubleDoorsProps> = ({ opening,
             <motion.div
               animate={{ rotateY: rightSwing }}
               transition={{
-                duration: opening ? 0.92 : 0.34,
-                delay: opening ? 0.14 : 0,
-                ease: [0.28, 0.06, 0.2, 1],
+                duration: opening ? 1.15 : 0.34,
+                delay: opening ? 0.24 : 0,
+                ease: [0.4, 0.04, 0.2, 1],
               }}
               style={{
                 ...OAK_SURFACE_STYLE,
@@ -453,35 +453,35 @@ export const GatewayDoubleDoors: React.FC<GatewayDoubleDoorsProps> = ({ opening,
                 transformStyle: 'preserve-3d',
                 willChange: 'transform',
               }}
-              className="relative w-1/2 h-full rounded-tr-[4.3rem] sm:rounded-tr-[6.1rem] rounded-br-lg border border-amber-200/25 border-l-black/80 p-2 sm:p-3 flex flex-col justify-between shadow-2xl"
+              className="relative w-1/2 h-full rounded-tr-[4.7rem] sm:rounded-tr-[6.5rem] rounded-br-lg border border-amber-200/25 border-l-black/80 p-2.5 sm:p-3.5 flex flex-col justify-between shadow-2xl"
             >
               {/* Solid 3D Wood Thickness Slab on Center Edge */}
               <div
                 aria-hidden="true"
-                className="absolute inset-y-2 left-0 w-3 bg-gradient-to-b from-[#553827] via-[#352015] to-[#1a0f0a] border-y border-amber-100/25 pointer-events-none"
+                className="absolute inset-y-2 left-0 w-3.5 bg-gradient-to-b from-[#553827] via-[#352015] to-[#1a0f0a] border-y border-amber-100/25 pointer-events-none"
                 style={{
-                  transform: 'rotateY(90deg) translateX(-6px)',
+                  transform: 'rotateY(90deg) translateX(-7px)',
                   transformOrigin: 'left center',
                 }}
               />
               <IronHinges side="right" compact />
 
-              <div className="mt-5 sm:mt-7 h-2/5 rounded-tr-[3rem] rounded-tl-md rounded-b-md bg-black/45 border border-amber-200/15 shadow-inner flex items-center justify-center pr-2">
-                <span className="w-2 h-2 rounded-full bg-orange-400/85 shadow-[0_0_12px_rgba(251,146,60,0.85)]" />
+              <div className="mt-5 sm:mt-8 h-2/5 rounded-tr-[3.2rem] rounded-tl-md rounded-b-md bg-black/45 border border-amber-200/15 shadow-inner flex items-center justify-center pr-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-orange-400/85 shadow-[0_0_12px_rgba(251,146,60,0.85)]" />
               </div>
 
               {/* Right Door Brass Pull & Ring Handle */}
               <div className="flex items-center justify-start pl-1">
                 <motion.div
-                  animate={{ rotate: opening ? 30 : hovered ? 12 : 0 }}
-                  transition={{ duration: 0.16 }}
+                  animate={{ rotate: opening ? 32 : hovered ? 12 : 0 }}
+                  transition={{ duration: 0.2 }}
                   style={{ ...BRASS_HANDLE_STYLE, transformOrigin: 'top center' }}
-                  className="w-3.5 h-7 sm:h-9 rounded-full border border-amber-100/50 shadow-[0_0_14px_rgba(251,146,60,0.55)]"
+                  className="w-4 h-8 sm:h-10 rounded-full border border-amber-100/50 shadow-[0_0_14px_rgba(251,146,60,0.55)]"
                 />
               </div>
 
               <div className="h-1/3 rounded-md bg-black/45 border border-amber-200/15 shadow-inner flex items-center justify-center pr-2">
-                <span className="text-[9px] font-mono uppercase tracking-[0.2em] text-orange-200 group-hover:text-orange-100 font-semibold">
+                <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-orange-200 group-hover:text-orange-100 font-semibold">
                   Enter
                 </span>
               </div>
@@ -496,7 +496,7 @@ export const GatewayDoubleDoors: React.FC<GatewayDoubleDoorsProps> = ({ opening,
       {/* Floor Amber Reflection Beneath Gateway Doors */}
       <div
         aria-hidden="true"
-        className="w-56 sm:w-72 h-4 mx-auto -mt-1.5 rounded-full blur-lg bg-orange-400/40 group-hover:bg-orange-400/70 transition-colors pointer-events-none"
+        className="w-60 sm:w-80 h-4 mx-auto -mt-1.5 rounded-full blur-lg bg-orange-400/40 group-hover:bg-orange-400/70 transition-colors pointer-events-none"
       />
     </button>
   )

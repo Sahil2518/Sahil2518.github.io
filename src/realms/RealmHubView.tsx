@@ -78,7 +78,7 @@ export const RealmHubView: React.FC<RealmHubViewProps> = ({ onSelectRealm }) => 
       contextLabel: 'Full-Stack Web · Next.js 16 & Prisma ORM',
       metrics: 'Next.js 16 · PostgreSQL · Razorpay · next-pwa',
       accentDot: 'bg-rose-300',
-      roomType: 'Enter Storefront Lab',
+      roomType: 'Enter Project Details',
     },
     {
       id: 'skills',

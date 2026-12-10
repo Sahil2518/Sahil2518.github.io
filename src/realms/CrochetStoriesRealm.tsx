@@ -1,7 +1,6 @@
 import React from 'react'
 import { motion } from 'framer-motion'
-import { ShoppingBag, Database, CreditCard, ShieldCheck, Calendar, CheckCircle2 } from 'lucide-react'
-import { CrochetStoriesVisual } from '../components/ThemedVisualDioramas'
+import { ShoppingBag, Database, CreditCard, Globe, Calendar } from 'lucide-react'
 import { MaskedReveal, EDITORIAL_EASE } from '../components/EffectsPrimitives'
 import { CardTilt } from '../components/CardTilt'
 
@@ -21,6 +20,8 @@ export const CrochetStoriesRealm: React.FC<CrochetStoriesRealmProps> = ({ onBack
     'bcryptjs',
     'next-pwa',
   ]
+
+  const deploymentUrl = 'https://app-2bm5rh496-sahil2518s-projects.vercel.app/'
 
   return (
     <div className="space-y-8 sm:space-y-12 py-4 sm:py-6">
@@ -81,14 +82,43 @@ export const CrochetStoriesRealm: React.FC<CrochetStoriesRealmProps> = ({ onBack
         </motion.div>
       </div>
 
-      {/* Interactive E-Commerce Storefront Simulator */}
+      {/* Project Description & Key Features */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: false, amount: 0.15 }}
-        transition={{ duration: 0.65, ease: EDITORIAL_EASE }}
+        transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
+        className="glass-panel-dark p-5 sm:p-6 rounded-2xl space-y-4"
       >
-        <CrochetStoriesVisual />
+        <p className="text-xs sm:text-sm text-zinc-200 leading-relaxed">
+          Crochet Stories is a full-stack handmade crochet e-commerce storefront and Progressive Web App (<span className="text-white font-medium">&ldquo;Handmade with Love, Stitched with Stories&rdquo;</span>). It covers catalog browsing across 6 artisan categories, backend product search, customer accounts with saved shipping addresses, wishlists, 1–5 star verified reviews, customizable item requests, and order tracking.
+        </p>
+
+        <ul className="space-y-2.5 text-xs sm:text-sm text-zinc-300 leading-relaxed">
+          <li className="flex items-start gap-2.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-rose-400 shrink-0 mt-2" />
+            <span>
+              <strong className="text-white">Full Storefront &amp; User Flows:</strong> Backend product search, category filters (Poshak, Bags &amp; Pouches, Home Decor, Wearables, Keychains &amp; Accessories, Custom Orders), persistent wishlists, and customer ratings.
+            </span>
+          </li>
+          <li className="flex items-start gap-2.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-rose-400 shrink-0 mt-2" />
+            <span>
+              <strong className="text-white">Installable PWA Architecture:</strong> Configured with <span className="text-white">next-pwa</span>, offline service-worker precaching, and Android Trusted Web Activity (TWA) packaging readiness.
+            </span>
+          </li>
+        </ul>
+
+        <div className="pt-2 flex flex-wrap gap-2">
+          {stack.map((tech) => (
+            <span
+              key={tech}
+              className="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-mono text-zinc-200"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
       </motion.div>
 
       {/* Architecture Deep Dives */}
@@ -102,14 +132,14 @@ export const CrochetStoriesRealm: React.FC<CrochetStoriesRealmProps> = ({ onBack
           <CardTilt className="glass-panel-dark p-5 sm:p-6 rounded-2xl space-y-3 h-full">
             <div className="flex items-center gap-2.5">
               <Database className="w-5 h-5 text-rose-400" />
-              <h3 className="text-base font-semibold text-white">10-Model Prisma Schema &amp; Search</h3>
+              <h3 className="text-base font-semibold text-white">10-Model Prisma PostgreSQL Schema</h3>
             </div>
             <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-              Modeled relational PostgreSQL tables via Prisma ORM across <span className="text-white">Admin</span>,{' '}
+              Modeled relational PostgreSQL tables via Prisma ORM spanning <span className="text-white">Admin</span>,{' '}
               <span className="text-white">User</span>, <span className="text-white">Address</span>,{' '}
               <span className="text-white">Category</span>, <span className="text-white">Product</span>,{' '}
               <span className="text-white">Order</span>, <span className="text-white">Review</span>,{' '}
-              <span className="text-white">Wishlist</span>, and <span className="text-white">SiteSettings</span> with backend category/tag search, customer ratings, and wishlist sync.
+              <span className="text-white">Wishlist</span>, <span className="text-white">SiteSettings</span>, and <span className="text-white">ContactMessage</span>.
             </p>
           </CardTilt>
         </motion.div>
@@ -123,43 +153,39 @@ export const CrochetStoriesRealm: React.FC<CrochetStoriesRealmProps> = ({ onBack
           <CardTilt className="glass-panel-dark p-5 sm:p-6 rounded-2xl space-y-3 h-full">
             <div className="flex items-center gap-2.5">
               <CreditCard className="w-5 h-5 text-amber-400" />
-              <h3 className="text-base font-semibold text-white">Razorpay Checkout, Admin Auth &amp; PWA</h3>
+              <h3 className="text-base font-semibold text-white">Razorpay Checkout &amp; Admin Security</h3>
             </div>
             <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-              Integrated <span className="text-white">Razorpay</span> INR order creation alongside Cash-on-Delivery and dynamic free shipping above INR 999, guarded Admin credential management with JWT role enforcement + <span className="text-white">bcryptjs</span> current-password checks, and <span className="text-white">next-pwa</span> for mobile installability and Android TWA packaging.
+              Built Razorpay UPI/online order creation alongside Cash-on-Delivery and dynamic free shipping above INR 999, plus an Admin CRM with <span className="text-white">role: &apos;admin&apos;</span> JWT authentication and <span className="text-white">bcryptjs</span> current-password verification.
             </p>
           </CardTilt>
         </motion.div>
       </div>
 
-      {/* Verified Capabilities & Stack */}
+      {/* Visiting Info Bar (Consistent with Other Project Chambers) */}
       <motion.div
-        initial={{ opacity: 0, y: 18 }}
+        initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: false, amount: 0.15 }}
         transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
-        className="glass-panel-dark p-5 sm:p-6 rounded-2xl space-y-4"
+        className="glass-panel-dark p-5 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-3">
-          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-zinc-300">
-            <ShieldCheck className="w-4 h-4 text-emerald-400" />
-            <span>Production Architecture Modules</span>
+        <div className="space-y-1 text-xs font-mono text-zinc-300">
+          <div className="text-white font-semibold">Visiting Info · Live Vercel Deployment</div>
+          <div className="text-zinc-400 break-all">
+            URL: <span className="text-zinc-200">{deploymentUrl}</span> (Next.js 16 Storefront · Vercel Access Protected)
           </div>
-          <span className="text-[11px] font-mono text-emerald-400 flex items-center gap-1.5">
-            <CheckCircle2 className="w-3.5 h-3.5" /> Verified Full-Stack Codebase
-          </span>
         </div>
 
-        <div className="flex flex-wrap gap-2">
-          {stack.map((tech) => (
-            <span
-              key={tech}
-              className="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-mono text-zinc-200"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
+        <a
+          href={deploymentUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="px-4 py-2 rounded-full bg-white text-zinc-950 hover:bg-orange-400 font-mono font-semibold text-xs uppercase tracking-wider flex items-center gap-2 cursor-pointer transition-colors shrink-0"
+        >
+          <Globe className="w-4 h-4" />
+          <span>Visit Website</span>
+        </a>
       </motion.div>
     </div>
   )

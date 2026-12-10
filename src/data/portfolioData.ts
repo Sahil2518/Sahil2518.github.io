@@ -219,6 +219,7 @@ export const PROJECTS: Project[] = [
     description: "End-to-end handcrafted crochet storefront supporting global product search, 6 artisan categories, customizable orders, wishlists, 1-5 star verified reviews, multi-address user profiles, Razorpay UPI/COD checkout, and PWA installability.",
     techStack: ["Next.js 16", "React 19", "Prisma ORM", "PostgreSQL", "Razorpay", "JWT & bcryptjs", "next-pwa"],
     githubUrl: "",
+    liveUrl: "https://app-2bm5rh496-sahil2518s-projects.vercel.app/",
     highlights: [
       "Designed a 10-model Prisma PostgreSQL schema (Admin, User, Address, Category, Product, Order, Review, Wishlist, SiteSettings, ContactMessage)",
       "Integrated Razorpay payment order creation (/api/payments/create-order) alongside Cash-on-Delivery and dynamic free-shipping thresholds",

@@ -7,16 +7,16 @@ interface NavbarProps {
 }
 
 const REALM_NAMES: Record<RealmId, string> = {
-  hub: 'World Hub',
-  trebirth: '01 · DeadChickDetector (Trebirth)',
-  meetmux: '02 · Adaptive Exam Engine (Meetmux)',
-  northgate: '03 · Northgate AI Terminal',
-  placemux: '04 · PlaceMux Candidate Matcher',
-  crochet: '05 · Crochet Stories Store & PWA',
-  travel: '06 · WanderLust Travel Platform',
-  skills: '07 · Technical Skills & Stack',
-  citadel: '08 · Education, Certs & LOR',
-  contact: '09 · Contact & Resume',
+  hub: 'Manor Hall',
+  trebirth: 'Room 01 · DeadChickDetector (Trebirth)',
+  meetmux: 'Room 02 · Adaptive Exam Engine (Meetmux)',
+  northgate: 'Room 03 · Northgate AI Terminal',
+  placemux: 'Room 04 · PlaceMux Candidate Matcher',
+  crochet: 'Room 05 · Crochet Stories Store & PWA',
+  travel: 'Room 06 · WanderLust Travel Platform',
+  skills: 'Room 07 · Technical Skills & Stack',
+  citadel: 'Room 08 · Education, Certs & LOR',
+  contact: 'Room 09 · Contact & Resume',
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -69,7 +69,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => onSelectRealm('hub')}
               className="nav-compact-btn px-2.5 sm:px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-zinc-200 hover:text-white text-[11px] sm:text-xs font-mono transition-colors cursor-pointer whitespace-nowrap"
             >
-              World Hub
+              Manor Hall
             </button>
           )}
 

@@ -25,7 +25,7 @@ export const PlaceMuxRealm: React.FC<PlaceMuxRealmProps> = ({ onBack, onNext }) 
           onClick={onBack}
           className="px-3.5 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-xs font-mono text-zinc-300 hover:text-white transition-colors cursor-pointer"
         >
-          Back to World Hub
+          Back to Manor Hall
         </button>
 
         <button
@@ -33,7 +33,7 @@ export const PlaceMuxRealm: React.FC<PlaceMuxRealmProps> = ({ onBack, onNext }) 
           onClick={onNext}
           className="px-3.5 py-1.5 rounded-full bg-orange-500/10 hover:bg-orange-500/20 border border-orange-500/30 text-xs font-mono text-orange-300 hover:text-orange-200 transition-colors cursor-pointer"
         >
-          Next Chamber: 05 · Crochet Stories Store
+          Open Room 05 · Crochet Stories Store
         </button>
       </motion.div>
 

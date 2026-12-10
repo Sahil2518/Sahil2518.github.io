@@ -48,7 +48,6 @@ export const ParticleCanvas: React.FC<ParticleCanvasProps> = ({
 
   useEffect(() => {
     if (!enabled) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     const canvas = canvasRef.current
     if (!canvas) return
@@ -199,8 +198,9 @@ export const ParticleCanvas: React.FC<ParticleCanvasProps> = ({
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 pointer-events-none z-[5]"
-      style={{ willChange: 'transform' }}
+      aria-hidden="true"
+      className="fixed inset-0 w-screen h-screen pointer-events-none z-[5]"
+      style={{ width: '100vw', height: '100vh', willChange: 'transform' }}
     />
   )
 }

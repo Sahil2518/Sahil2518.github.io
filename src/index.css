@@ -109,6 +109,14 @@
   background-size: 20px 20px;
 }
 
+.door-mini-leaf {
+  transform-origin: left center;
+}
+.group:hover .door-mini-leaf,
+.group:focus-visible .door-mini-leaf {
+  transform: rotateY(-32deg);
+}
+
 /* ── Custom Scrollbar ─────────────────────────────────── */
 ::-webkit-scrollbar {
   width: 7px;
@@ -130,6 +138,10 @@
   }
   .text-shimmer {
     animation: none !important;
+  }
+  .group:hover .door-mini-leaf,
+  .group:focus-visible .door-mini-leaf {
+    transform: none !important;
   }
 }
 

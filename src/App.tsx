@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Navbar } from './components/Navbar'
 import { RealmGateway } from './components/RealmGateway'
-import { RealmHubView, RealmId } from './realms/RealmHubView'
+import { RealmHubView, ROOM_DIRECTORY, RealmId } from './realms/RealmHubView'
+import { DoorTransitionOverlay, type DoorTransitionTarget } from './components/DoorTransitionOverlay'
 import { TrebirthRealm } from './realms/TrebirthRealm'
 import { MeetmuxRealm } from './realms/MeetmuxRealm'
 import { NorthgateRealm } from './realms/NorthgateRealm'
@@ -13,6 +14,7 @@ import { SkillsGrimoireRealm } from './realms/SkillsGrimoireRealm'
 import { CitadelRealm } from './realms/CitadelRealm'
 import { ContactRealm } from './realms/ContactRealm'
 import { HorrificEnvironmentBackground, EnvironmentType } from './components/HorrificEnvironmentBackground'
+import type { HauntedIntensity } from './components/HauntedEntitiesCanvas'
 import { ParticleCanvas } from './components/ParticleCanvas'
 
 interface RoomAtmosphere {
@@ -67,18 +69,18 @@ type TransitionDir = 'enter' | 'exit'
 
 const chamberVariants = {
   initial: (dir: TransitionDir) => ({
-    opacity: 0,
-    scale: dir === 'enter' ? 0.94 : 1.04,
+    opacity: dir === 'enter' ? 0.88 : 0,
+    scale: dir === 'enter' ? 0.97 : 1.03,
   }),
   animate: {
     opacity: 1,
     scale: 1,
-    transition: { duration: 0.42, ease: [0.22, 1, 0.36, 1] as const },
+    transition: { duration: 0.32, ease: [0.22, 1, 0.36, 1] as const },
   },
   exit: (dir: TransitionDir) => ({
     opacity: 0,
-    scale: dir === 'enter' ? 1.06 : 0.95,
-    transition: { duration: 0.28, ease: [0.22, 1, 0.36, 1] as const },
+    scale: dir === 'enter' ? 1.04 : 0.96,
+    transition: { duration: 0.2, ease: [0.22, 1, 0.36, 1] as const },
   }),
 }
 
@@ -87,13 +89,22 @@ export const App: React.FC = () => {
   const [activeRealm, setActiveRealm] = useState<RealmId>('hub')
   const [transitionDir, setTransitionDir] = useState<TransitionDir>('enter')
   const [showScrollTop, setShowScrollTop] = useState(false)
+  const [doorTarget, setDoorTarget] = useState<DoorTransitionTarget | null>(null)
+  const [hauntedIntensity, setHauntedIntensity] = useState<HauntedIntensity>('ambient')
+  const [pulseNonce, setPulseNonce] = useState<number>(0)
+  const swapTimerRef = useRef<number | null>(null)
+  const endTimerRef = useRef<number | null>(null)
 
   useEffect(() => {
     const handleScroll = () => {
       setShowScrollTop(window.scrollY > 420)
     }
     window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+      if (swapTimerRef.current) window.clearTimeout(swapTimerRef.current)
+      if (endTimerRef.current) window.clearTimeout(endTimerRef.current)
+    }
   }, [])
 
   const scrollToTop = () => {
@@ -105,9 +116,35 @@ export const App: React.FC = () => {
       window.scrollTo({ top: 0, behavior: 'smooth' })
       return
     }
-    setTransitionDir(realm === 'hub' ? 'exit' : 'enter')
-    setActiveRealm(realm)
-    window.scrollTo({ top: 0, behavior: 'auto' })
+
+    if (swapTimerRef.current) window.clearTimeout(swapTimerRef.current)
+    if (endTimerRef.current) window.clearTimeout(endTimerRef.current)
+
+    if (realm === 'hub') {
+      setDoorTarget(null)
+      setTransitionDir('exit')
+      setActiveRealm(realm)
+      window.scrollTo({ top: 0, behavior: 'auto' })
+      return
+    }
+
+    const roomMeta = ROOM_DIRECTORY.find((r) => r.id === realm)
+    setDoorTarget({
+      number: roomMeta?.roomLabel ?? 'Room',
+      title: roomMeta?.title ?? 'Interior',
+      accentHex: roomMeta?.accentHex ?? '#fb923c',
+    })
+
+    // Swap active room underneath while the 3D doorway is swung open
+    swapTimerRef.current = window.setTimeout(() => {
+      setTransitionDir('enter')
+      setActiveRealm(realm)
+      window.scrollTo({ top: 0, behavior: 'auto' })
+    }, 440)
+
+    endTimerRef.current = window.setTimeout(() => {
+      setDoorTarget(null)
+    }, 860)
   }
 
   const room = ROOM_ATMOSPHERE[activeRealm]
@@ -121,9 +158,13 @@ export const App: React.FC = () => {
       <HorrificEnvironmentBackground
         environment={room.environment}
         tintClass={room.tintClass}
+        intensity={hauntedIntensity}
+        pulseNonce={pulseNonce}
       />
 
       <ParticleCanvas environment={room.environment} enabled />
+
+      <DoorTransitionOverlay target={doorTarget} />
 
       <AnimatePresence>
         {!hasEntered && (
@@ -153,7 +194,14 @@ export const App: React.FC = () => {
                 className="min-h-[78dvh] origin-center"
               >
                 {activeRealm === 'hub' && (
-                  <RealmHubView onSelectRealm={navigateToRealm} />
+                  <RealmHubView
+                    onSelectRealm={navigateToRealm}
+                    intensity={hauntedIntensity}
+                    onToggleIntensity={() =>
+                      setHauntedIntensity((prev) => (prev === 'ambient' ? 'surge' : 'ambient'))
+                    }
+                    onStirShadows={() => setPulseNonce((n) => n + 1)}
+                  />
                 )}
 
                 {activeRealm === 'trebirth' && (

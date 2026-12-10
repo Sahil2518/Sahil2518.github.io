@@ -28,7 +28,7 @@ export const RealmGateway: React.FC<RealmGatewayProps> = ({ onEnter }) => {
       }}
       transition={{ duration: 0.75, ease: EDITORIAL_EASE }}
       onMouseMove={handleMouseMove}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#060409] text-white overflow-hidden px-6 select-none"
+      className="fixed inset-0 h-[100dvh] z-50 flex items-center justify-center bg-[#060409] text-white overflow-y-auto overflow-x-hidden px-4 sm:px-6 py-6 select-none"
     >
       {/* Night Estate Portal Background */}
       <motion.div
@@ -50,22 +50,22 @@ export const RealmGateway: React.FC<RealmGatewayProps> = ({ onEnter }) => {
       <div className="fixed inset-0 film-grain opacity-20 pointer-events-none" />
 
       {/* Minimal Calm Portal Center */}
-      <div className="relative z-10 max-w-xl w-full text-center space-y-6">
+      <div className="relative z-10 max-w-xl lg:max-w-2xl w-full text-center space-y-5 sm:space-y-6 portal-safe-stack my-auto">
         <motion.p
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.08, ease: EDITORIAL_EASE }}
-          className="text-[11px] font-mono tracking-[0.26em] uppercase text-zinc-300"
+          className="text-[10px] sm:text-[11px] font-mono tracking-[0.2em] sm:tracking-[0.26em] uppercase text-zinc-300"
         >
           AI &amp; Machine Learning Systems · VIT-AP '27
         </motion.p>
 
-        <h1 className="text-4xl sm:text-6xl font-bold tracking-tight leading-[1.06]">
+        <h1 className="portal-heading text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.06]">
           <MaskedReveal delay={0.14} immediate>
             <span className="block text-zinc-100">Welcome to the World of</span>
           </MaskedReveal>
           <MaskedReveal delay={0.26} immediate>
-            <span className="font-serif-editorial italic font-normal text-5xl sm:text-7xl bg-gradient-to-r from-orange-300 via-amber-200 to-orange-400 bg-clip-text text-transparent text-shimmer inline-block pr-2 pb-1">
+            <span className="portal-subheading font-serif-editorial italic font-normal text-4xl sm:text-6xl md:text-7xl bg-gradient-to-r from-orange-300 via-amber-200 to-orange-400 bg-clip-text text-transparent text-shimmer inline-block pr-1 sm:pr-2 pb-1">
               Sahil Agarwal
             </span>
           </MaskedReveal>
@@ -75,7 +75,7 @@ export const RealmGateway: React.FC<RealmGatewayProps> = ({ onEnter }) => {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.38, ease: EDITORIAL_EASE }}
-          className="text-xs sm:text-sm text-zinc-300 max-w-md mx-auto leading-relaxed font-normal"
+          className="text-xs sm:text-sm md:text-base text-zinc-300 max-w-md mx-auto leading-relaxed font-normal px-2"
         >
           Step inside to explore edge computer vision pipelines, adaptive ML engines, and quantitative systems.
         </motion.p>

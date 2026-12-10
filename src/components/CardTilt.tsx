@@ -25,8 +25,13 @@ export const CardTilt: React.FC<CardTiltProps> = ({
   const [spotlightPos, setSpotlightPos] = useState({ x: -1000, y: -1000 })
   const [isHovered, setIsHovered] = useState(false)
 
+  const isTouchDisabled =
+    disabled ||
+    (typeof window !== 'undefined' &&
+      window.matchMedia('(hover: none), (pointer: coarse)').matches)
+
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (disabled || !cardRef.current) return
+    if (isTouchDisabled || !cardRef.current) return
     const rect = cardRef.current.getBoundingClientRect()
     const x = e.clientX - rect.left
     const y = e.clientY - rect.top
@@ -44,7 +49,7 @@ export const CardTilt: React.FC<CardTiltProps> = ({
   }
 
   const handleMouseEnter = () => {
-    if (!disabled) setIsHovered(true)
+    if (!isTouchDisabled) setIsHovered(true)
   }
 
   const handleMouseLeave = () => {
@@ -63,7 +68,7 @@ export const CardTilt: React.FC<CardTiltProps> = ({
       className={`relative overflow-hidden transition-transform duration-300 ease-out ${className}`}
       style={{
         transform:
-          !disabled && isHovered
+          !isTouchDisabled && isHovered
             ? `perspective(1200px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-2px)`
             : 'perspective(1200px) rotateX(0deg) rotateY(0deg) translateY(0px)',
         willChange: 'transform',
@@ -75,7 +80,7 @@ export const CardTilt: React.FC<CardTiltProps> = ({
       <div
         className="pointer-events-none absolute -inset-px transition-opacity duration-300 z-10"
         style={{
-          opacity: isHovered && !disabled ? 1 : 0,
+          opacity: isHovered && !isTouchDisabled ? 1 : 0,
           background: `radial-gradient(380px circle at ${spotlightPos.x}px ${spotlightPos.y}px, ${glareColor}, transparent 65%)`,
         }}
       />
@@ -84,7 +89,7 @@ export const CardTilt: React.FC<CardTiltProps> = ({
       <div
         className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-300 z-10"
         style={{
-          opacity: isHovered && !disabled ? 1 : 0,
+          opacity: isHovered && !isTouchDisabled ? 1 : 0,
           padding: '1px',
           background: `radial-gradient(240px circle at ${spotlightPos.x}px ${spotlightPos.y}px, ${borderGlowColor}, transparent 62%)`,
           WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',

@@ -62,7 +62,7 @@ export const AbandonedShedVisual: React.FC = () => {
   const current = FEED_SCENARIOS[scenarioIdx]
 
   return (
-    <div className="glass-panel-dark rounded-2xl border border-orange-500/25 p-5 sm:p-6">
+    <div className="glass-panel-dark rounded-2xl border border-orange-500/25 p-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-orange-300">
           <Cpu className="w-4 h-4" />
@@ -109,7 +109,7 @@ export const AbandonedShedVisual: React.FC = () => {
       </div>
 
       {/* Simulated Thermal/Optical Detection Viewport */}
-      <div className="relative h-52 rounded-xl border border-zinc-800 bg-[#08060b] overflow-hidden mb-4">
+      <div className="relative h-48 sm:h-56 lg:h-60 rounded-xl border border-zinc-800 bg-[#08060b] overflow-hidden mb-4">
         {/* Coordinate Grid */}
         <div
           className="absolute inset-0 opacity-20"
@@ -167,12 +167,12 @@ export const AbandonedShedVisual: React.FC = () => {
           </span>
         </div>
 
-        <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px] font-mono text-zinc-400 bg-zinc-950/85 px-2.5 py-1 rounded border border-zinc-800/80">
-          <span className="truncate">{current.condition}</span>
+        <div className="absolute bottom-2.5 left-2.5 right-2.5 sm:left-3 sm:right-3 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 text-[11px] font-mono text-zinc-400 bg-zinc-950/85 px-2.5 py-1.5 rounded border border-zinc-800/80">
+          <span className="truncate min-w-0 flex-1">{current.condition}</span>
           <button
             type="button"
             onClick={() => setScanId((c) => c + 1)}
-            className="shrink-0 ml-2 px-2 py-0.5 rounded bg-orange-500/20 border border-orange-500/40 text-orange-200 hover:bg-orange-500/30 transition-colors cursor-pointer"
+            className="shrink-0 px-2.5 py-1 rounded bg-orange-500/20 border border-orange-500/40 text-orange-200 hover:bg-orange-500/30 transition-colors cursor-pointer"
           >
             Run Inference
           </button>
@@ -180,7 +180,7 @@ export const AbandonedShedVisual: React.FC = () => {
       </div>
 
       {/* Live Telemetry Metrics */}
-      <div className="grid grid-cols-3 gap-3 text-center">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 text-center">
         <div className="p-2.5 rounded-lg bg-zinc-950/80 border border-zinc-800">
           <div className="text-[10px] font-mono uppercase text-zinc-500">Frame Latency</div>
           <div className="text-sm font-mono font-bold text-white mt-0.5">
@@ -250,7 +250,7 @@ export const PsychometricCryptVisual: React.FC = () => {
   }
 
   return (
-    <div className="glass-panel-dark rounded-2xl border border-purple-500/25 p-5 sm:p-6">
+    <div className="glass-panel-dark rounded-2xl border border-purple-500/25 p-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-purple-300">
           <Sliders className="w-4 h-4" />
@@ -344,7 +344,7 @@ export const PsychometricCryptVisual: React.FC = () => {
       </div>
 
       {/* Interactive Response Simulator */}
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
         <button
           type="button"
           onClick={() => handleSimulateAnswer(true)}
@@ -398,7 +398,7 @@ export const QuantSanctumVisual: React.FC = () => {
   }, [model, sentiment])
 
   return (
-    <div className="glass-panel-dark rounded-2xl border border-amber-500/25 p-5 sm:p-6">
+    <div className="glass-panel-dark rounded-2xl border border-amber-500/25 p-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-amber-300">
           <Activity className="w-4 h-4" />
@@ -426,12 +426,12 @@ export const QuantSanctumVisual: React.FC = () => {
       </div>
 
       {/* Multi-Horizon Directional Accuracy Bars */}
-      <div className="p-4 rounded-xl bg-zinc-950/80 border border-zinc-800 mb-4">
-        <div className="flex items-center justify-between text-xs font-mono text-zinc-400 mb-3">
+      <div className="p-3.5 sm:p-4 rounded-xl bg-zinc-950/80 border border-zinc-800 mb-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-zinc-400 mb-3">
           <span>Horizon Fit Score ({model.family})</span>
           <span className="text-emerald-400">Sharpe {model.sharpe} · RMSE {model.rmse}</span>
         </div>
-        <div className="grid grid-cols-4 gap-3 items-end h-24">
+        <div className="grid grid-cols-4 gap-2 sm:gap-3 items-end h-24">
           {(['1D', '5D', '20D', '60D'] as const).map((horizon, idx) => (
             <div key={horizon} className="flex flex-col items-center gap-1.5 h-full justify-end">
               <span className="text-[10px] font-mono text-zinc-400">{model.fitBars[idx]}%</span>
@@ -450,9 +450,9 @@ export const QuantSanctumVisual: React.FC = () => {
 
       {/* FinBERT Sentiment Conditioning */}
       <div className="space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-mono">
           <span className="text-zinc-400">FinBERT News Sentiment Overlay:</span>
-          <div className="flex gap-1.5">
+          <div className="flex flex-wrap gap-1.5">
             {([
               { id: 'bullish', label: 'Bullish (+0.38)' },
               { id: 'neutral', label: 'Neutral (+0.04)' },
@@ -474,7 +474,7 @@ export const QuantSanctumVisual: React.FC = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-3 gap-2 text-center">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center">
           <div className="p-2.5 rounded-lg bg-zinc-950/80 border border-zinc-800">
             <div className="text-[10px] font-mono uppercase text-zinc-500">Growth Equities</div>
             <div className="text-sm font-mono font-bold text-amber-300">{mptWeights.equities}%</div>
@@ -536,7 +536,7 @@ export const CursedArchivesVisual: React.FC = () => {
   }
 
   return (
-    <div className="glass-panel-dark rounded-2xl border border-emerald-500/25 p-5 sm:p-6">
+    <div className="glass-panel-dark rounded-2xl border border-emerald-500/25 p-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-emerald-300">
           <Layers className="w-4 h-4" />

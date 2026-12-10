@@ -62,12 +62,12 @@ export const ContactRealm: React.FC<ContactRealmProps> = ({ onBack }) => {
   }
 
   return (
-    <div className="space-y-12 py-6">
+    <div className="space-y-8 sm:space-y-12 py-4 sm:py-6">
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
-        className="flex items-center justify-between border-b border-white/[0.08] pb-4"
+        className="flex flex-wrap items-center justify-between gap-2.5 border-b border-white/[0.08] pb-4"
       >
         <button
           type="button"
@@ -115,7 +115,7 @@ export const ContactRealm: React.FC<ContactRealmProps> = ({ onBack }) => {
       </div>
 
       {/* Primary Coordinates */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -268,9 +268,9 @@ export const ContactRealm: React.FC<ContactRealmProps> = ({ onBack }) => {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: false, amount: 0.15 }}
         transition={{ duration: 0.5, ease: EDITORIAL_EASE }}
-        className="glass-panel-dark rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4"
+        className="glass-panel-dark rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row items-center justify-between gap-4"
       >
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 sm:gap-3">
           <a
             href="https://github.com/Sahil2518"
             target="_blank"

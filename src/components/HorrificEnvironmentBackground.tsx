@@ -44,6 +44,7 @@ export const HorrificEnvironmentBackground: React.FC<HorrificEnvironmentBackgrou
   const parallaxY = useSpring(rawParallaxY, { stiffness: 32, damping: 24 })
 
   useEffect(() => {
+    if (window.matchMedia('(hover: none), (pointer: coarse)').matches) return
     const handleMouseMove = (e: MouseEvent) => {
       setMousePos({ x: e.clientX, y: e.clientY })
       rawParallaxX.set((e.clientX / window.innerWidth - 0.5) * -16)
@@ -89,7 +90,7 @@ export const HorrificEnvironmentBackground: React.FC<HorrificEnvironmentBackgrou
 
       {/* Soft Cursor Lantern Light */}
       <div
-        className="absolute pointer-events-none z-10 transition-transform duration-100 ease-out"
+        className="cursor-lantern absolute pointer-events-none z-10 transition-transform duration-100 ease-out"
         style={{
           width: '680px',
           height: '680px',

@@ -34,34 +34,38 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-40 pt-[env(safe-area-inset-top)] transition-all duration-300 ${
         scrolled
-          ? 'bg-[#07050a]/92 backdrop-blur-xl border-b border-white/[0.08] py-3.5'
-          : 'bg-gradient-to-b from-[#060409]/85 via-[#060409]/45 to-transparent backdrop-blur-sm py-5'
+          ? 'bg-[#07050a]/92 backdrop-blur-xl border-b border-white/[0.08]'
+          : 'bg-gradient-to-b from-[#060409]/85 via-[#060409]/45 to-transparent backdrop-blur-sm'
       }`}
     >
-      <div className="w-full max-w-5xl mx-auto px-6 flex items-center justify-between gap-4">
+      <div
+        className={`w-full max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 md:px-10 flex items-center justify-between gap-2 sm:gap-4 transition-all duration-300 ${
+          scrolled ? 'py-3 sm:py-3.5' : 'py-3.5 sm:py-5'
+        }`}
+      >
         {/* Left: Brand Identity (Click returns to World Hub) */}
         <button
           onClick={() => onSelectRealm('hub')}
-          className="text-sm font-semibold text-white hover:text-orange-300 tracking-tight transition-colors cursor-pointer"
+          className="text-xs sm:text-sm font-semibold text-white hover:text-orange-300 tracking-tight transition-colors cursor-pointer whitespace-nowrap shrink-0"
         >
           Sahil Agarwal
         </button>
 
         {/* Center: Subtle Active Chamber Label when inside a chamber */}
         {currentRealm !== 'hub' && (
-          <span className="hidden md:inline-block text-[11px] font-mono tracking-[0.14em] uppercase text-zinc-400">
+          <span className="hidden lg:inline-block truncate max-w-[320px] xl:max-w-none text-[11px] font-mono tracking-[0.14em] uppercase text-zinc-400">
             {REALM_NAMES[currentRealm]}
           </span>
         )}
 
         {/* Right: Clean Simple Actions (Zero Emojis, Zero Arrows) */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
           {currentRealm !== 'hub' && (
             <button
               onClick={() => onSelectRealm('hub')}
-              className="px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-zinc-200 hover:text-white text-xs font-mono transition-colors cursor-pointer"
+              className="px-2.5 sm:px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-zinc-200 hover:text-white text-[11px] sm:text-xs font-mono transition-colors cursor-pointer whitespace-nowrap"
             >
               World Hub
             </button>
@@ -70,7 +74,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {currentRealm !== 'contact' && (
             <button
               onClick={() => onSelectRealm('contact')}
-              className="px-3.5 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-zinc-300 hover:text-white text-xs font-mono transition-colors cursor-pointer"
+              className="px-2.5 sm:px-3.5 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-zinc-300 hover:text-white text-[11px] sm:text-xs font-mono transition-colors cursor-pointer whitespace-nowrap"
             >
               Contact
             </button>
@@ -79,7 +83,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <a
             href="/Sahil_Agarwal_AI_Engineer_Resume.pdf"
             download="Sahil_Agarwal_AI_Engineer_Resume.pdf"
-            className="px-4 py-1.5 rounded-full bg-white text-zinc-950 hover:bg-orange-400 font-mono font-semibold text-xs tracking-tight transition-colors active:scale-95"
+            className="px-3 sm:px-4 py-1.5 rounded-full bg-white text-zinc-950 hover:bg-orange-400 font-mono font-semibold text-[11px] sm:text-xs tracking-tight transition-colors active:scale-95 whitespace-nowrap"
           >
             Resume
           </a>

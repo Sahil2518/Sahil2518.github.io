@@ -92,22 +92,22 @@ export const RealmHubView: React.FC<RealmHubViewProps> = ({ onSelectRealm }) => 
   ]
 
   return (
-    <div className="space-y-10 py-6">
+    <div className="space-y-8 sm:space-y-10 py-4 sm:py-6">
       {/* Clean Hub Header */}
-      <div className="text-center space-y-3 max-w-xl mx-auto">
+      <div className="text-center space-y-3 max-w-xl mx-auto px-1">
         <motion.p
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
-          className="text-[11px] font-mono tracking-[0.24em] uppercase text-zinc-400"
+          className="text-[10px] sm:text-[11px] font-mono tracking-[0.2em] sm:tracking-[0.24em] uppercase text-zinc-400"
         >
           Inside the World · Choose a Chamber
         </motion.p>
 
-        <h1 className="text-3xl sm:text-5xl font-bold text-white tracking-tight leading-[1.08]">
+        <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold text-white tracking-tight leading-[1.08]">
           <MaskedReveal immediate>
             <span>The World of </span>
-            <span className="font-serif-editorial italic font-normal text-4xl sm:text-6xl bg-gradient-to-r from-orange-300 via-amber-200 to-orange-400 bg-clip-text text-transparent text-shimmer pr-1 pb-1 inline-block">
+            <span className="font-serif-editorial italic font-normal text-4xl sm:text-6xl md:text-7xl bg-gradient-to-r from-orange-300 via-amber-200 to-orange-400 bg-clip-text text-transparent text-shimmer pr-1 pb-1 inline-block">
               Sahil Agarwal
             </span>
           </MaskedReveal>
@@ -124,7 +124,7 @@ export const RealmHubView: React.FC<RealmHubViewProps> = ({ onSelectRealm }) => 
       </div>
 
       {/* 6 Chamber Doorways (Zero Emojis, Zero Arrows, Smooth Hover Scale) */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 2xl:gap-6">
         {chambers.map((chamber, index) => (
           <motion.button
             key={chamber.id}
@@ -140,7 +140,7 @@ export const RealmHubView: React.FC<RealmHubViewProps> = ({ onSelectRealm }) => 
             }}
             whileHover={{ scale: 1.018, y: -3 }}
             whileTap={{ scale: 0.985 }}
-            className="glass-panel-dark text-left rounded-2xl p-6 cursor-pointer group flex flex-col justify-between gap-4 h-full focus:outline-none focus:ring-1 focus:ring-orange-400/50"
+            className="glass-panel-dark text-left rounded-2xl p-5 sm:p-6 cursor-pointer group flex flex-col justify-between gap-4 h-full focus:outline-none focus:ring-1 focus:ring-orange-400/50"
           >
             <div className="space-y-3">
               <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400">
@@ -184,13 +184,13 @@ export const RealmHubView: React.FC<RealmHubViewProps> = ({ onSelectRealm }) => 
         transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
         whileHover={{ scale: 1.01, y: -2 }}
         whileTap={{ scale: 0.99 }}
-        className="w-full text-left glass-panel-dark p-6 rounded-2xl cursor-pointer group flex flex-col sm:flex-row sm:items-center justify-between gap-4 focus:outline-none focus:ring-1 focus:ring-orange-400/50"
+        className="w-full text-left glass-panel-dark p-5 sm:p-6 rounded-2xl cursor-pointer group flex flex-col md:flex-row md:items-center justify-between gap-4 focus:outline-none focus:ring-1 focus:ring-orange-400/50"
       >
         <div className="space-y-1">
           <div className="text-[10px] font-mono uppercase tracking-[0.22em] text-orange-300">
             07 · Contact &amp; Resume
           </div>
-          <h3 className="text-lg font-semibold text-white group-hover:text-orange-200 transition-colors">
+          <h3 className="text-base sm:text-lg font-semibold text-white group-hover:text-orange-200 transition-colors">
             Direct Inquiries, Social Links &amp; Verified Resume
           </h3>
           <p className="text-xs text-zinc-400 font-mono">
@@ -198,7 +198,7 @@ export const RealmHubView: React.FC<RealmHubViewProps> = ({ onSelectRealm }) => 
           </p>
         </div>
 
-        <span className="px-5 py-2.5 rounded-full bg-white text-zinc-950 group-hover:bg-orange-400 font-mono font-semibold text-xs uppercase tracking-wider transition-colors self-start sm:self-center shrink-0">
+        <span className="px-5 py-2.5 rounded-full bg-white text-zinc-950 group-hover:bg-orange-400 font-mono font-semibold text-xs uppercase tracking-wider transition-colors self-start md:self-center shrink-0">
           Enter Contact
         </span>
       </motion.button>

@@ -105,7 +105,7 @@ export const App: React.FC = () => {
   return (
     <div
       className={`bg-[#060309] text-[#d1d5db] selection:bg-orange-500/30 selection:text-white relative ${
-        hasEntered ? 'min-h-screen overflow-x-hidden' : 'h-screen overflow-hidden'
+        hasEntered ? 'min-h-[100dvh] overflow-x-hidden' : 'h-[100dvh] overflow-hidden'
       }`}
     >
       <HorrificEnvironmentBackground
@@ -131,7 +131,7 @@ export const App: React.FC = () => {
         <>
           <Navbar currentRealm={activeRealm} onSelectRealm={navigateToRealm} />
 
-          <main className="max-w-6xl mx-auto px-6 sm:px-10 pt-24 pb-28 relative z-10">
+          <main className="w-full max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 md:px-10 pt-20 sm:pt-24 pb-20 sm:pb-28 relative z-10">
             <AnimatePresence mode="wait" custom={transitionDir}>
               <motion.div
                 key={activeRealm}
@@ -194,9 +194,9 @@ export const App: React.FC = () => {
               </motion.div>
             </AnimatePresence>
 
-            <footer className="pt-12 mt-16 border-t border-zinc-900 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-zinc-500 font-mono">
+            <footer className="pt-10 sm:pt-12 mt-12 sm:mt-16 border-t border-zinc-900 flex flex-col md:flex-row items-center justify-between gap-3 text-[11px] text-zinc-500 font-mono text-center md:text-left">
               <div>Sahil Agarwal · VIT-AP '27 · AI &amp; ML Engineer</div>
-              <div className="flex items-center gap-4">
+              <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
                 <a
                   href="https://github.com/Sahil2518"
                   target="_blank"
@@ -235,7 +235,7 @@ export const App: React.FC = () => {
                 exit={{ opacity: 0, scale: 0.9, y: 10 }}
                 transition={{ duration: 0.2 }}
                 onClick={scrollToTop}
-                className="fixed bottom-6 right-6 z-40 px-3.5 py-2 rounded-full bg-zinc-950/90 hover:bg-orange-950/60 text-xs font-mono uppercase tracking-wider text-orange-300 hover:text-white border border-orange-500/40 shadow-[0_0_20px_rgba(249,115,22,0.25)] backdrop-blur-sm transition-all active:scale-95 cursor-pointer"
+                className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 sm:right-6 z-40 px-4 py-2 min-h-[40px] rounded-full bg-zinc-950/90 hover:bg-orange-950/60 text-xs font-mono uppercase tracking-wider text-orange-300 hover:text-white border border-orange-500/40 shadow-[0_0_20px_rgba(249,115,22,0.25)] backdrop-blur-sm transition-all active:scale-95 cursor-pointer"
                 title="Scroll back to top"
               >
                 Top

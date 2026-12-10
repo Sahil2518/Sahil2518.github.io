@@ -13,13 +13,13 @@ interface TrebirthRealmProps {
 
 export const TrebirthRealm: React.FC<TrebirthRealmProps> = ({ onBack, onNext }) => {
   return (
-    <div className="space-y-12 py-6">
+    <div className="space-y-8 sm:space-y-12 py-4 sm:py-6">
       {/* Breadcrumb Bar */}
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
-        className="flex items-center justify-between border-b border-white/[0.08] pb-4"
+        className="flex flex-wrap items-center justify-between gap-2.5 border-b border-white/[0.08] pb-4"
       >
         <button
           type="button"
@@ -87,7 +87,7 @@ export const TrebirthRealm: React.FC<TrebirthRealmProps> = ({ onBack, onNext }) 
       </motion.div>
 
       {/* Core Engineering Achievements & Metrics Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
         {[
           { label: 'Model Precision', val: '95.76%', detail: 'AdamW with cosine decay' },
           { label: 'Detection Recall', val: '96.65%', detail: 'Invariance across dust & crowded birds' },

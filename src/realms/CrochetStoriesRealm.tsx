@@ -44,7 +44,7 @@ export const CrochetStoriesRealm: React.FC<CrochetStoriesRealmProps> = ({ onBack
           onClick={onNext}
           className="px-3.5 py-1.5 rounded-full bg-orange-500/10 hover:bg-orange-500/20 border border-orange-500/30 text-xs font-mono text-orange-300 hover:text-orange-200 transition-colors cursor-pointer"
         >
-          Next Chamber: 06 · Technical Skills &amp; Stack
+          Next Chamber: 06 · WanderLust Travel Destinations
         </button>
       </motion.div>
 

@@ -56,7 +56,7 @@ export const SkillsGrimoireRealm: React.FC<SkillsGrimoireRealmProps> = ({ onBack
           onClick={onNext}
           className="px-3.5 py-1.5 rounded-full bg-orange-500/10 hover:bg-orange-500/20 border border-orange-500/30 text-xs font-mono text-orange-300 hover:text-orange-200 transition-colors cursor-pointer"
         >
-          Next Chamber: 07 · Education, Certs &amp; LOR
+          Next Chamber: 08 · Education, Certs &amp; LOR
         </button>
       </motion.div>
 
@@ -69,7 +69,7 @@ export const SkillsGrimoireRealm: React.FC<SkillsGrimoireRealmProps> = ({ onBack
           className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-mono text-amber-300"
         >
           <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-          <span>06 · VERIFIED TECHNICAL MATRIX &amp; STACK</span>
+          <span>07 · VERIFIED TECHNICAL MATRIX &amp; STACK</span>
         </motion.div>
 
         <h1 className="text-3xl sm:text-5xl font-bold text-white tracking-tight">

@@ -247,18 +247,21 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "travel-portal",
-    title: "Travelling Destinations Discovery Portal",
+    title: "WanderLust — Travelling Destinations & Stays Platform",
     year: "2025",
     category: "Full-Stack & Web",
-    tagline: "Responsive full-stack travel destination explorer with structured navigation and interactive route sections.",
-    description: "Interactive web portal showcasing tourist itineraries, location cards, and responsive UI elements backed by Node.js and Express.",
-    techStack: ["HTML5", "CSS3", "JavaScript (ES6+)", "Node.js", "Express.js"],
+    badge: "Live Full-Stack MVC",
+    tagline: "Humanised travel destinations and vacation rental platform built with Express 5, MongoDB Mongoose, EJS templates, and live booking/review flows.",
+    description: "Server-rendered full-stack travel and curated stays platform supporting destination listings, guest bookings, verified user reviews, flash session messaging, and automated Node test coverage.",
+    techStack: ["Express 5", "MongoDB", "Mongoose", "EJS / ejs-mate", "express-session", "Node.js"],
     githubUrl: "https://github.com/Sahil2518/Travelling-destinations-website",
+    liveUrl: "https://travelling-destinations-website.vercel.app/",
     highlights: [
-      "Clean semantic markup with dynamic DOM rendering for destination cards",
-      "Express.js backend endpoints serving structured travel metadata",
-      "Fully responsive mobile-first grid layout across all viewport breakpoints"
-    ]
+      "Architected MVC routes and schemas covering Listing, Booking, and Review MongoDB collections",
+      "Built server-rendered EJS / ejs-mate views with REST method-override, express-session state, and connect-flash notifications",
+      "Included automated integration test suite (tests/app.test.js) and Vercel deployment configuration"
+    ],
+    architectureNotes: "Browser Client -> Express 5 Routes (listings, bookings, reviews, pages) -> Mongoose ODM -> MongoDB Atlas"
   },
   {
     id: "netflix-architecture",
@@ -327,7 +330,8 @@ export const SKILL_CATEGORIES = [
       { name: "Next.js 16 & React 19", level: "Proficient", verifiedIn: "Crochet Stories e-commerce PWA", type: "Full-Stack" },
       { name: "Prisma ORM", level: "Proficient", verifiedIn: "Crochet Stories 10-model schema", type: "ORM / Database" },
       { name: "Razorpay Payment Gateway", level: "Proficient", verifiedIn: "Crochet Stories UPI & COD flow", type: "Payments" },
-      { name: "Node.js & Express.js", level: "Proficient", verifiedIn: "Travelling destinations backend", type: "Backend" }
+      { name: "Node.js & Express.js", level: "Proficient", verifiedIn: "WanderLust travel platform (Express 5)", type: "Backend" },
+      { name: "MongoDB & Mongoose", level: "Proficient", verifiedIn: "WanderLust listings, bookings & reviews", type: "Database" }
     ]
   },
   {

@@ -9,6 +9,7 @@ export type RealmId =
   | 'northgate'
   | 'placemux'
   | 'crochet'
+  | 'travel'
   | 'skills'
   | 'citadel'
   | 'contact'
@@ -81,14 +82,14 @@ export const RealmHubView: React.FC<RealmHubViewProps> = ({ onSelectRealm }) => 
       roomType: 'Enter Project Details',
     },
     {
-      id: 'skills',
+      id: 'travel',
       number: '06',
-      title: 'Technical Skills & Stack',
-      subtitle: 'Complete production-verified stack across AI, edge runtimes, and full-stack apps.',
-      contextLabel: 'Core Engineering Capabilities',
-      metrics: 'PyTorch · YOLOv8s · Next.js 16 · FastAPI · Docker',
-      accentDot: 'bg-amber-400',
-      roomType: 'Enter Stack Codex',
+      title: 'WanderLust — Travel Destinations',
+      subtitle: 'Vacation rentals and destination portal built on Express 5 MVC, MongoDB Mongoose, and EJS views.',
+      contextLabel: 'Full-Stack MVC · Live on Vercel & GitHub',
+      metrics: 'Express 5 · MongoDB · Mongoose · EJS',
+      accentDot: 'bg-sky-400',
+      roomType: 'Enter Project Details',
     },
   ]
 
@@ -175,11 +176,11 @@ export const RealmHubView: React.FC<RealmHubViewProps> = ({ onSelectRealm }) => 
         ))}
       </div>
 
-      {/* Honors & Contact Symmetrical Bottom Doorways */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 2xl:gap-6">
+      {/* Skills, Honors & Contact Symmetrical Bottom Doorways */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 2xl:gap-6">
         <motion.button
           type="button"
-          onClick={() => onSelectRealm('citadel')}
+          onClick={() => onSelectRealm('skills')}
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.12 }}
@@ -191,8 +192,41 @@ export const RealmHubView: React.FC<RealmHubViewProps> = ({ onSelectRealm }) => 
           <div className="space-y-1.5">
             <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400">
               <span className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-rose-400" />
+                <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
                 <span>07</span>
+              </span>
+              <span className="text-zinc-500 group-hover:text-orange-300 transition-colors">
+                Enter Stack Codex
+              </span>
+            </div>
+            <h3 className="text-base sm:text-lg font-semibold text-white group-hover:text-orange-200 transition-colors">
+              Technical Skills &amp; Stack
+            </h3>
+            <p className="text-xs text-zinc-300/90 leading-relaxed">
+              Complete production-verified stack across AI, edge vision, databases, and full-stack apps.
+            </p>
+          </div>
+          <div className="pt-3 border-t border-white/[0.07] text-[11px] font-mono text-zinc-300">
+            PyTorch · YOLOv8s · Next.js 16 · Express 5 · FastAPI
+          </div>
+        </motion.button>
+
+        <motion.button
+          type="button"
+          onClick={() => onSelectRealm('citadel')}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.12 }}
+          transition={{ duration: 0.55, delay: 0.04, ease: EDITORIAL_EASE }}
+          whileHover={{ scale: 1.012, y: -2 }}
+          whileTap={{ scale: 0.99 }}
+          className="w-full text-left glass-panel-dark p-5 sm:p-6 rounded-2xl cursor-pointer group flex flex-col justify-between gap-4 focus:outline-none focus:ring-1 focus:ring-orange-400/50"
+        >
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400">
+              <span className="flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-rose-400" />
+                <span>08</span>
               </span>
               <span className="text-zinc-500 group-hover:text-orange-300 transition-colors">
                 Enter Honors Hall
@@ -216,16 +250,16 @@ export const RealmHubView: React.FC<RealmHubViewProps> = ({ onSelectRealm }) => 
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.12 }}
-          transition={{ duration: 0.55, delay: 0.06, ease: EDITORIAL_EASE }}
+          transition={{ duration: 0.55, delay: 0.08, ease: EDITORIAL_EASE }}
           whileHover={{ scale: 1.012, y: -2 }}
           whileTap={{ scale: 0.99 }}
-          className="w-full text-left glass-panel-dark p-5 sm:p-6 rounded-2xl cursor-pointer group flex flex-col justify-between gap-4 focus:outline-none focus:ring-1 focus:ring-orange-400/50"
+          className="w-full text-left glass-panel-dark p-5 sm:p-6 rounded-2xl cursor-pointer group flex flex-col justify-between gap-4 md:col-span-2 lg:col-span-1 focus:outline-none focus:ring-1 focus:ring-orange-400/50"
         >
           <div className="space-y-1.5">
             <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400">
               <span className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                <span>08</span>
+                <span>09</span>
               </span>
               <span className="text-zinc-500 group-hover:text-orange-300 transition-colors">
                 Enter Contact

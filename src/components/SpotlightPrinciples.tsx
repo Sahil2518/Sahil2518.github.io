@@ -49,7 +49,7 @@ export const SpotlightPrinciples: React.FC = () => {
       <motion.div
         initial={{ opacity: 0, x: -70, filter: 'blur(8px)' }}
         whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
-        viewport={{ once: true, margin: '-60px' }}
+        viewport={{ once: false, amount: 0.15 }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       >
         <div className="flex items-center gap-2 mb-2">
@@ -132,7 +132,7 @@ const SpotlightCard: React.FC<SpotlightCardProps> = ({
       onMouseLeave={() => setIsHovered(false)}
       initial={{ opacity: 0, x: fromLeft ? -80 : 80, filter: 'blur(10px)' }}
       whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
-      viewport={{ once: true, margin: '-60px' }}
+      viewport={{ once: false, amount: 0.15 }}
       transition={{ duration: 0.7, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
       className={`glass-panel-dark relative rounded-2xl p-6 overflow-hidden flex flex-col justify-between border ${theme.border}`}
     >

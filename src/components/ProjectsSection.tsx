@@ -48,7 +48,7 @@ export const ProjectsSection: React.FC = () => {
       <motion.div
         initial={{ opacity: 0, x: -70, filter: 'blur(8px)' }}
         whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
-        viewport={{ once: true, margin: '-60px' }}
+        viewport={{ once: false, amount: 0.15 }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         className="flex flex-col sm:flex-row sm:items-end justify-between gap-4"
       >
@@ -118,7 +118,7 @@ export const ProjectsSection: React.FC = () => {
                 layout
                 initial={{ opacity: 0, x: initialX, filter: 'blur(10px)' }}
                 whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
-                viewport={{ once: true, margin: '-60px' }}
+                viewport={{ once: false, amount: 0.15 }}
                 transition={{ duration: 0.7, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
                 className={`glass-panel-dark p-6 sm:p-7 rounded-2xl space-y-4 group border ${borderGlow}`}
               >

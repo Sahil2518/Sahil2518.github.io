@@ -26,7 +26,7 @@ export const TimelineSection: React.FC = () => {
       <motion.div
         initial={{ opacity: 0, x: -70, filter: 'blur(8px)' }}
         whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
-        viewport={{ once: true, margin: '-60px' }}
+        viewport={{ once: false, amount: 0.15 }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       >
         <div className="flex items-center gap-2 mb-2">
@@ -68,7 +68,7 @@ export const TimelineSection: React.FC = () => {
               key={exp.id}
               initial={{ opacity: 0, x: initialX, filter: 'blur(10px)' }}
               whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
-              viewport={{ once: true, margin: '-70px' }}
+              viewport={{ once: false, amount: 0.15 }}
               transition={{ duration: 0.75, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
               className="relative space-y-4"
             >
@@ -145,7 +145,7 @@ export const TimelineSection: React.FC = () => {
                   <motion.div
                     initial={{ opacity: 0, scale: 0.95, filter: 'blur(8px)' }}
                     whileInView={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-                    viewport={{ once: true }}
+                    viewport={{ once: false, amount: 0.15 }}
                     transition={{ delay: 0.25, duration: 0.55 }}
                     className="pt-2"
                   >

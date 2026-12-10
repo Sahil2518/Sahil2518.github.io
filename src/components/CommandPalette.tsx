@@ -1,12 +1,35 @@
 import React, { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Search, ArrowUpRight, Download, Mail, ExternalLink, Code2, Award, Briefcase, Sparkles, X } from 'lucide-react'
-import { sound } from '../utils/audio'
+import {
+  Search,
+  Download,
+  Mail,
+  ExternalLink,
+  Code2,
+  Award,
+  Briefcase,
+  Sparkles,
+  X,
+  Compass,
+  Eye,
+  Activity,
+  Zap,
+  Bot,
+  Send,
+  Trees,
+} from 'lucide-react'
+import type { RealmId } from '../realms/RealmHubView'
+import type { EnvironmentType } from './HorrificEnvironmentBackground'
 
 interface CommandPaletteProps {
   isOpen: boolean
   onClose: () => void
   onCopyEmail: () => void
+  viewMode?: 'realm' | 'classic'
+  onSelectRealm?: (realm: RealmId) => void
+  onToggleViewMode?: () => void
+  onChangeEnvironment?: (env: EnvironmentType) => void
+  onToggleFx?: () => void
 }
 
 interface CommandItem {
@@ -14,62 +37,172 @@ interface CommandItem {
   title: string
   subtitle: string
   icon: React.ReactNode
-  category: 'Navigation' | 'Actions' | 'Projects' | 'Social'
+  category: 'Realms' | 'Atmosphere' | 'Navigation' | 'Actions' | 'Projects' | 'Social'
   action: () => void
 }
 
-export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose, onCopyEmail }) => {
+export const CommandPalette: React.FC<CommandPaletteProps> = ({
+  isOpen,
+  onClose,
+  onCopyEmail,
+  viewMode = 'realm',
+  onSelectRealm,
+  onToggleViewMode,
+  onChangeEnvironment,
+  onToggleFx,
+}) => {
   const [query, setQuery] = useState('')
   const [selectedIndex, setSelectedIndex] = useState(0)
 
   const scrollTo = (id: string) => {
     onClose()
-    const el = document.getElementById(id)
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' })
+    if (viewMode !== 'classic' && onToggleViewMode) {
+      onToggleViewMode()
+      setTimeout(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+      }, 220)
+    } else {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
     }
+  }
+
+  const jumpToRealm = (realm: RealmId) => {
+    onClose()
+    onSelectRealm?.(realm)
   }
 
   const items: CommandItem[] = [
     {
+      id: 'realm-hub',
+      title: 'Realm World Map',
+      subtitle: 'Overview of all 7 interactive zones in Sahil’s world',
+      icon: <Compass className="w-4 h-4 text-orange-400" />,
+      category: 'Realms',
+      action: () => jumpToRealm('hub'),
+    },
+    {
+      id: 'realm-trebirth',
+      title: 'Zone I · Abandoned Poultry Shed (Trebirth)',
+      subtitle: 'YOLOv8s Edge CV (96.20% F1), INT8 ONNX/TFLite & LOR',
+      icon: <Eye className="w-4 h-4 text-emerald-400" />,
+      category: 'Realms',
+      action: () => jumpToRealm('trebirth'),
+    },
+    {
+      id: 'realm-meetmux',
+      title: 'Zone II · Psychometric Crypt (Meetmux)',
+      subtitle: 'Thompson Sampling Bandits, 2PL IRT & Neon PostgreSQL',
+      icon: <Activity className="w-4 h-4 text-purple-400" />,
+      category: 'Realms',
+      action: () => jumpToRealm('meetmux'),
+    },
+    {
+      id: 'realm-northgate',
+      title: 'Zone III · Quantitative Sanctum (Northgate AI)',
+      subtitle: '<45ms P95 latency, 8-model benchmark & Markowitz MPT',
+      icon: <Zap className="w-4 h-4 text-orange-400" />,
+      category: 'Realms',
+      action: () => jumpToRealm('northgate'),
+    },
+    {
+      id: 'realm-placemux',
+      title: 'Zone IV · Cursed Archives (PlaceMux)',
+      subtitle: '7-Layer ESCO Ontology semantic candidate matching',
+      icon: <Bot className="w-4 h-4 text-cyan-400" />,
+      category: 'Realms',
+      action: () => jumpToRealm('placemux'),
+    },
+    {
+      id: 'realm-skills',
+      title: "Zone V · Alchemist's Skill Grimoire",
+      subtitle: '30+ production-verified skills with glowing glyphs',
+      icon: <Sparkles className="w-4 h-4 text-amber-400" />,
+      category: 'Realms',
+      action: () => jumpToRealm('skills'),
+    },
+    {
+      id: 'realm-citadel',
+      title: 'Zone VI · Citadel of Accolades',
+      subtitle: "VIT-AP '27, Oracle OCI GenAI Cert & Trebirth LOR",
+      icon: <Award className="w-4 h-4 text-rose-400" />,
+      category: 'Realms',
+      action: () => jumpToRealm('citadel'),
+    },
+    {
+      id: 'realm-contact',
+      title: 'Zone VII · The Summoning Circle',
+      subtitle: 'Direct email, phone, dispatch console & resume PDF',
+      icon: <Send className="w-4 h-4 text-orange-400" />,
+      category: 'Realms',
+      action: () => jumpToRealm('contact'),
+    },
+    {
+      id: 'env-graveyard',
+      title: 'Scene: Night Graveyard',
+      subtitle: 'Switch real backdrop to moonlit gothic cemetery',
+      icon: <Trees className="w-4 h-4 text-orange-400" />,
+      category: 'Atmosphere',
+      action: () => {
+        onChangeEnvironment?.('graveyard')
+        onClose()
+      },
+    },
+    {
+      id: 'env-mansion',
+      title: 'Scene: Haunted House Inside',
+      subtitle: 'Switch real backdrop to decaying Victorian mansion interior',
+      icon: <Trees className="w-4 h-4 text-purple-400" />,
+      category: 'Atmosphere',
+      action: () => {
+        onChangeEnvironment?.('mansion')
+        onClose()
+      },
+    },
+    {
+      id: 'env-forest',
+      title: 'Scene: Horrific Forest',
+      subtitle: 'Switch real backdrop to misty ancient jungle woods',
+      icon: <Trees className="w-4 h-4 text-emerald-400" />,
+      category: 'Atmosphere',
+      action: () => {
+        onChangeEnvironment?.('forest')
+        onClose()
+      },
+    },
+    {
+      id: 'fx-toggle',
+      title: 'Toggle Visual Effects (FX)',
+      subtitle: 'Enable/disable 3D card tilt, embers, click sparks & cursor',
+      icon: <Sparkles className="w-4 h-4 text-amber-300" />,
+      category: 'Atmosphere',
+      action: () => {
+        onToggleFx?.()
+        onClose()
+      },
+    },
+    {
       id: 'nav-about',
-      title: 'About Sahil',
-      subtitle: 'Background, education at VIT-AP, and core focus',
+      title: 'Dossier · About Sahil',
+      subtitle: 'Background, VIT-AP final-year standing & Kolkata focus',
       icon: <Sparkles className="w-4 h-4 text-zinc-400" />,
       category: 'Navigation',
       action: () => scrollTo('about'),
     },
     {
       id: 'nav-experience',
-      title: 'Work Experience',
-      subtitle: 'Trebirth CV internship, Meetmux adaptive ML, and LOR',
+      title: 'Dossier · Work Experience',
+      subtitle: 'Trebirth CV internship, Meetmux adaptive ML & LOR',
       icon: <Briefcase className="w-4 h-4 text-zinc-400" />,
       category: 'Navigation',
       action: () => scrollTo('experience'),
     },
     {
-      id: 'nav-principles',
-      title: 'Engineering Principles',
-      subtitle: 'Data pipelines, mathematical bounds, edge constraints',
-      icon: <Code2 className="w-4 h-4 text-zinc-400" />,
-      category: 'Navigation',
-      action: () => scrollTo('principles'),
-    },
-    {
       id: 'nav-projects',
-      title: 'Selected Projects',
-      subtitle: 'Northgate Quant, DeadChickDetector, PlaceMux, and more',
+      title: 'Dossier · Selected Projects',
+      subtitle: 'Northgate Quant, DeadChickDetector, PlaceMux & more',
       icon: <Code2 className="w-4 h-4 text-zinc-400" />,
       category: 'Navigation',
       action: () => scrollTo('projects'),
-    },
-    {
-      id: 'nav-skills',
-      title: 'Technical Skills Matrix',
-      subtitle: 'PyTorch, YOLOv8s, ONNX, FastAPI, Thompson Sampling',
-      icon: <Sparkles className="w-4 h-4 text-zinc-400" />,
-      category: 'Navigation',
-      action: () => scrollTo('skills'),
     },
     {
       id: 'action-resume',
@@ -88,8 +221,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
     {
       id: 'action-email',
       title: 'Copy Email Address',
-      subtitle: 'sahilagarwal1691@gmail.com',
-      icon: <Mail className="w-4 h-4 text-cyan-400" />,
+      subtitle: 'sahilagarwal1691@gmail.com (with celebratory burst)',
+      icon: <Mail className="w-4 h-4 text-orange-400" />,
       category: 'Actions',
       action: () => {
         onClose()
@@ -98,7 +231,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
     },
     {
       id: 'proj-deadchick',
-      title: 'DeadChickDetector (Trebirth)',
+      title: 'DeadChickDetector (GitHub)',
       subtitle: '96.20% F1 industrial edge CV pipeline on YOLOv8s',
       icon: <Award className="w-4 h-4 text-amber-400" />,
       category: 'Projects',
@@ -109,7 +242,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
     },
     {
       id: 'proj-northgate',
-      title: 'Northgate AI Quant Terminal',
+      title: 'Northgate AI Quant Terminal (GitHub)',
       subtitle: '8-model benchmark & Markowitz portfolio optimization (<45ms)',
       icon: <Code2 className="w-4 h-4 text-purple-400" />,
       category: 'Projects',
@@ -160,15 +293,12 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
       if (e.key === 'ArrowDown') {
         e.preventDefault()
         setSelectedIndex((prev) => (prev + 1) % (filteredItems.length || 1))
-        sound.playClick(650, 0.02)
       } else if (e.key === 'ArrowUp') {
         e.preventDefault()
         setSelectedIndex((prev) => (prev - 1 + filteredItems.length) % (filteredItems.length || 1))
-        sound.playClick(650, 0.02)
       } else if (e.key === 'Enter') {
         e.preventDefault()
         if (filteredItems[selectedIndex]) {
-          sound.playSuccess()
           filteredItems[selectedIndex].action()
         }
       } else if (e.key === 'Escape') {
@@ -192,7 +322,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/70 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/75 backdrop-blur-sm"
           />
 
           {/* Modal Card with Cyber-Gothic Border */}
@@ -201,7 +331,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: -12 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full max-w-xl bg-[#0a0510] border border-orange-500/40 rounded-2xl shadow-[0_0_50px_rgba(249,115,22,0.25)] overflow-hidden z-10 flex flex-col max-h-[75vh]"
+            className="relative w-full max-w-xl bg-[#0a0510]/95 backdrop-blur-xl border border-orange-500/40 rounded-2xl shadow-[0_0_50px_rgba(249,115,22,0.25)] overflow-hidden z-10 flex flex-col max-h-[75vh]"
           >
             {/* Input Header */}
             <div className="flex items-center gap-3 px-4 py-3.5 border-b border-orange-500/20 bg-orange-950/20">
@@ -210,7 +340,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Type a command or jump to section..."
+                placeholder="Teleport to a zone, switch scene, or search..."
                 autoFocus
                 className="w-full bg-transparent text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none font-mono"
               />
@@ -240,10 +370,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
                     <div
                       key={item.id}
                       onMouseEnter={() => setSelectedIndex(idx)}
-                      onClick={() => {
-                        sound.playSuccess()
-                        item.action()
-                      }}
+                      onClick={() => item.action()}
                       className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl cursor-pointer transition-all ${
                         isSelected
                           ? 'bg-gradient-to-r from-orange-950/80 via-purple-950/60 to-zinc-950 text-white border border-orange-500/40 shadow-[0_0_15px_rgba(249,115,22,0.2)]'

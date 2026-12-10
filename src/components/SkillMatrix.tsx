@@ -35,7 +35,7 @@ export const SkillMatrix: React.FC = () => {
       <motion.div
         initial={{ opacity: 0, x: -70, filter: 'blur(8px)' }}
         whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
-        viewport={{ once: true, margin: '-60px' }}
+        viewport={{ once: false, amount: 0.15 }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       >
         <div className="flex items-center gap-2 mb-2">
@@ -98,7 +98,7 @@ export const SkillMatrix: React.FC = () => {
             key={skill.name}
             initial={{ opacity: 0, scale: 0.88, filter: 'blur(8px)' }}
             whileInView={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-            viewport={{ once: true, margin: '-40px' }}
+            viewport={{ once: false, amount: 0.15 }}
             transition={{ duration: 0.45, delay: sIdx * 0.045, ease: [0.16, 1, 0.3, 1] }}
             className="glass-panel-dark p-4 sm:p-4.5 rounded-2xl flex flex-col justify-between space-y-3 group border hover:border-orange-500/40 transition-all"
           >

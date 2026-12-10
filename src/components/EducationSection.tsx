@@ -10,7 +10,7 @@ export const EducationSection: React.FC = () => {
       <motion.div
         initial={{ opacity: 0, x: -70, filter: 'blur(8px)' }}
         whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
-        viewport={{ once: true, margin: '-60px' }}
+        viewport={{ once: false, amount: 0.15 }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       >
         <div className="flex items-center gap-2 mb-2">
@@ -29,7 +29,7 @@ export const EducationSection: React.FC = () => {
         <motion.div
           initial={{ opacity: 0, x: -85, filter: 'blur(10px)' }}
           whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
-          viewport={{ once: true, margin: '-60px' }}
+          viewport={{ once: false, amount: 0.15 }}
           transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
           className="glass-panel-dark p-6 sm:p-7 rounded-2xl space-y-4 flex flex-col justify-between border border-purple-500/30 hover:border-purple-500/70 shadow-[0_0_30px_rgba(168,85,247,0.12)]"
         >
@@ -66,7 +66,7 @@ export const EducationSection: React.FC = () => {
         <motion.div
           initial={{ opacity: 0, x: 85, filter: 'blur(10px)' }}
           whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
-          viewport={{ once: true, margin: '-60px' }}
+          viewport={{ once: false, amount: 0.15 }}
           transition={{ duration: 0.75, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           className="space-y-4 flex flex-col"
         >

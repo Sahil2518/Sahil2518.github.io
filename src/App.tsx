@@ -22,6 +22,8 @@ import { SkillsGrimoireRealm } from './realms/SkillsGrimoireRealm'
 import { CitadelRealm } from './realms/CitadelRealm'
 import { ContactRealm } from './realms/ContactRealm'
 import { HorrificEnvironmentBackground, EnvironmentType } from './components/HorrificEnvironmentBackground'
+import { ParticleCanvas } from './components/ParticleCanvas'
+import { CustomCursor } from './components/CustomCursor'
 import { ArrowUp } from 'lucide-react'
 
 export const App: React.FC = () => {
@@ -30,6 +32,7 @@ export const App: React.FC = () => {
   const [activeRealm, setActiveRealm] = useState<RealmId>('hub')
   const [viewMode, setViewMode] = useState<'realm' | 'classic'>('realm')
   const [environment, setEnvironment] = useState<EnvironmentType>('graveyard')
+  const [fxEnabled, setFxEnabled] = useState<boolean>(true)
 
   const [isCommandOpen, setIsCommandOpen] = useState(false)
   const [copiedEmail, setCopiedEmail] = useState(false)
@@ -63,8 +66,8 @@ export const App: React.FC = () => {
     // Aggressive Halloween & Cyber Spooky confetti burst
     try {
       confetti({
-        particleCount: 65,
-        spread: 75,
+        particleCount: 70,
+        spread: 80,
         origin: { y: 0.8 },
         colors: ['#ff7a00', '#f97316', '#a855f7', '#10b981', '#ffffff'],
         disableForReducedMotion: true,
@@ -81,6 +84,7 @@ export const App: React.FC = () => {
   }
 
   const navigateToRealm = (realm: RealmId) => {
+    setViewMode('realm')
     setActiveRealm(realm)
     if (realm === 'placemux') {
       setEnvironment('forest')
@@ -98,13 +102,24 @@ export const App: React.FC = () => {
       <HorrificEnvironmentBackground
         environment={environment}
         onEnvironmentChange={setEnvironment}
+        fxEnabled={fxEnabled}
+        onToggleFx={() => setFxEnabled((prev) => !prev)}
       />
+
+      {/* Interactive Embers, Spectral Constellation Lines & Click Shockwave Sparks */}
+      <ParticleCanvas environment={environment} enabled={fxEnabled} />
+
+      {/* Cyber-Gothic Dual-Ring Spectral Cursor */}
+      <CustomCursor enabled={fxEnabled} />
 
       {/* 1. Welcome Gateway: First user is welcomed to enter the world of Sahil Agarwal */}
       <AnimatePresence>
         {!hasEntered && (
           <RealmGateway
-            onEnter={() => {
+            onEnter={(initialRealm) => {
+              if (initialRealm && initialRealm !== 'hub') {
+                navigateToRealm(initialRealm)
+              }
               setHasEntered(true)
             }}
           />
@@ -123,84 +138,112 @@ export const App: React.FC = () => {
         }}
       />
 
-      {/* Floating Scroll HUD */}
-      <ScrollHUD />
+      {/* Floating Scroll / Zone Navigator HUD */}
+      <ScrollHUD
+        viewMode={viewMode}
+        activeRealm={activeRealm}
+        onSelectRealm={navigateToRealm}
+      />
 
       {/* Command Palette Modal */}
       <CommandPalette
         isOpen={isCommandOpen}
         onClose={() => setIsCommandOpen(false)}
         onCopyEmail={copyEmailWithConfetti}
+        viewMode={viewMode}
+        onSelectRealm={navigateToRealm}
+        onToggleViewMode={() => {
+          setViewMode((prev) => (prev === 'realm' ? 'classic' : 'realm'))
+          window.scrollTo({ top: 0, behavior: 'smooth' })
+        }}
+        onChangeEnvironment={setEnvironment}
+        onToggleFx={() => setFxEnabled((prev) => !prev)}
       />
 
       {/* Main Container — Generously Spread Across Viewport */}
       <main className="max-w-6xl mx-auto px-6 sm:px-10 pt-24 pb-24 relative z-10">
-        {viewMode === 'realm' ? (
-          // 2. Interactive Activity-Based World Expedition
-          <div className="min-h-[80vh]">
-            {activeRealm === 'hub' && (
-              <RealmHubView onSelectRealm={navigateToRealm} />
-            )}
+        <AnimatePresence mode="wait">
+          {viewMode === 'realm' ? (
+            // 2. Interactive Activity-Based World Expedition
+            <motion.div
+              key={`realm-${activeRealm}`}
+              initial={{ opacity: 0, y: 18, filter: 'blur(8px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              exit={{ opacity: 0, y: -14, filter: 'blur(6px)' }}
+              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              className="min-h-[80vh]"
+            >
+              {activeRealm === 'hub' && (
+                <RealmHubView onSelectRealm={navigateToRealm} fxEnabled={fxEnabled} />
+              )}
 
-            {activeRealm === 'trebirth' && (
-              <TrebirthRealm
-                onBack={() => navigateToRealm('hub')}
-                onNext={() => navigateToRealm('meetmux')}
-              />
-            )}
+              {activeRealm === 'trebirth' && (
+                <TrebirthRealm
+                  onBack={() => navigateToRealm('hub')}
+                  onNext={() => navigateToRealm('meetmux')}
+                />
+              )}
 
-            {activeRealm === 'meetmux' && (
-              <MeetmuxRealm
-                onBack={() => navigateToRealm('hub')}
-                onNext={() => navigateToRealm('northgate')}
-              />
-            )}
+              {activeRealm === 'meetmux' && (
+                <MeetmuxRealm
+                  onBack={() => navigateToRealm('hub')}
+                  onNext={() => navigateToRealm('northgate')}
+                />
+              )}
 
-            {activeRealm === 'northgate' && (
-              <NorthgateRealm
-                onBack={() => navigateToRealm('hub')}
-                onNext={() => navigateToRealm('placemux')}
-              />
-            )}
+              {activeRealm === 'northgate' && (
+                <NorthgateRealm
+                  onBack={() => navigateToRealm('hub')}
+                  onNext={() => navigateToRealm('placemux')}
+                />
+              )}
 
-            {activeRealm === 'placemux' && (
-              <PlaceMuxRealm
-                onBack={() => navigateToRealm('hub')}
-                onNext={() => navigateToRealm('skills')}
-              />
-            )}
+              {activeRealm === 'placemux' && (
+                <PlaceMuxRealm
+                  onBack={() => navigateToRealm('hub')}
+                  onNext={() => navigateToRealm('skills')}
+                />
+              )}
 
-            {activeRealm === 'skills' && (
-              <SkillsGrimoireRealm
-                onBack={() => navigateToRealm('hub')}
-                onNext={() => navigateToRealm('citadel')}
-              />
-            )}
+              {activeRealm === 'skills' && (
+                <SkillsGrimoireRealm
+                  onBack={() => navigateToRealm('hub')}
+                  onNext={() => navigateToRealm('citadel')}
+                />
+              )}
 
-            {activeRealm === 'citadel' && (
-              <CitadelRealm
-                onBack={() => navigateToRealm('hub')}
-                onNext={() => navigateToRealm('contact')}
-              />
-            )}
+              {activeRealm === 'citadel' && (
+                <CitadelRealm
+                  onBack={() => navigateToRealm('hub')}
+                  onNext={() => navigateToRealm('contact')}
+                />
+              )}
 
-            {activeRealm === 'contact' && (
-              <ContactRealm onBack={() => navigateToRealm('hub')} />
-            )}
-          </div>
-        ) : (
-          // 3. Classic Linear Dossier Scroll View
-          <div className="space-y-24">
-            <HeroSection onCopyEmail={copyEmailWithConfetti} copiedEmail={copiedEmail} />
-            <AboutSection />
-            <TimelineSection />
-            <SpotlightPrinciples />
-            <ProjectsSection />
-            <SkillMatrix />
-            <EducationSection />
-            <ContactSection onCopyEmail={copyEmailWithConfetti} copiedEmail={copiedEmail} />
-          </div>
-        )}
+              {activeRealm === 'contact' && (
+                <ContactRealm onBack={() => navigateToRealm('hub')} />
+              )}
+            </motion.div>
+          ) : (
+            // 3. Classic Linear Dossier Scroll View
+            <motion.div
+              key="classic-dossier"
+              initial={{ opacity: 0, y: 18, filter: 'blur(8px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              exit={{ opacity: 0, y: -14, filter: 'blur(6px)' }}
+              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              className="space-y-24"
+            >
+              <HeroSection onCopyEmail={copyEmailWithConfetti} copiedEmail={copiedEmail} />
+              <AboutSection />
+              <TimelineSection />
+              <SpotlightPrinciples />
+              <ProjectsSection />
+              <SkillMatrix />
+              <EducationSection />
+              <ContactSection onCopyEmail={copyEmailWithConfetti} copiedEmail={copiedEmail} />
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* Unified Bottom Footer */}
         <footer className="pt-12 mt-16 border-t border-zinc-900 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-zinc-500 font-mono">

@@ -16,7 +16,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onCopyEmail, cop
       id="contact"
       initial={{ opacity: 0, scale: 0.94, y: 70, filter: 'blur(12px)' }}
       whileInView={{ opacity: 1, scale: 1, y: 0, filter: 'blur(0px)' }}
-      viewport={{ once: true, margin: '-60px' }}
+      viewport={{ once: false, amount: 0.15 }}
       transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
       className="space-y-6 pt-10 border-t border-zinc-800/80"
     >

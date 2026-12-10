@@ -9,7 +9,7 @@ export const AboutSection: React.FC = () => {
       <motion.div
         initial={{ opacity: 0, x: -70, filter: 'blur(8px)' }}
         whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
-        viewport={{ once: true, margin: '-60px' }}
+        viewport={{ once: false, amount: 0.15 }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       >
         <div className="flex items-center gap-2 mb-2">
@@ -27,7 +27,7 @@ export const AboutSection: React.FC = () => {
       <motion.div
         initial={{ opacity: 0, x: -90, filter: 'blur(12px)' }}
         whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
-        viewport={{ once: true, margin: '-60px' }}
+        viewport={{ once: false, amount: 0.15 }}
         transition={{ duration: 0.75, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
         className="glass-panel-dark p-6 sm:p-8 rounded-2xl relative overflow-hidden border border-orange-500/30 border-l-4 border-l-orange-500 shadow-[0_0_30px_rgba(249,115,22,0.12)]"
       >

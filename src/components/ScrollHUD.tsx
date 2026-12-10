@@ -19,14 +19,14 @@ const CLASSIC_SECTIONS: Section[] = [
 ]
 
 const REALM_ZONES: { id: RealmId; label: string }[] = [
-  { id: 'hub', label: 'World Map' },
-  { id: 'trebirth', label: 'I · Shed' },
-  { id: 'meetmux', label: 'II · Crypt' },
-  { id: 'northgate', label: 'III · Quant' },
-  { id: 'placemux', label: 'IV · Archives' },
-  { id: 'skills', label: 'V · Grimoire' },
-  { id: 'citadel', label: 'VI · Citadel' },
-  { id: 'contact', label: 'VII · Summon' },
+  { id: 'hub', label: 'Overview' },
+  { id: 'trebirth', label: '01 · Trebirth CV' },
+  { id: 'meetmux', label: '02 · Meetmux ML' },
+  { id: 'northgate', label: '03 · Northgate' },
+  { id: 'placemux', label: '04 · PlaceMux' },
+  { id: 'skills', label: '05 · Skills' },
+  { id: 'citadel', label: '06 · Education' },
+  { id: 'contact', label: '07 · Contact' },
 ]
 
 interface ScrollHUDProps {

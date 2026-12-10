@@ -26,14 +26,14 @@ export const TrebirthRealm: React.FC<TrebirthRealmProps> = ({ onBack, onNext }) 
           className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-white transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>Return to World Map</span>
+          <span>Return to Overview</span>
         </button>
 
         <button
           onClick={onNext}
           className="inline-flex items-center gap-2 text-xs font-mono text-orange-300 hover:text-orange-200 transition-colors cursor-pointer"
         >
-          <span>Next: Zone 02 (Psychometric Crypt)</span>
+          <span>Next: 02 · Adaptive Exam Engine (Meetmux)</span>
           <ArrowRight className="w-4 h-4" />
         </button>
       </motion.div>
@@ -48,11 +48,11 @@ export const TrebirthRealm: React.FC<TrebirthRealmProps> = ({ onBack, onNext }) 
           className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-mono text-emerald-300"
         >
           <Eye className="w-3.5 h-3.5 text-emerald-400" />
-          <span>ZONE 01 · INDUSTRIAL EDGE COMPUTER VISION &amp; ROBOTICS</span>
+          <span>01 · TREBIRTH PVT. LTD · EDGE COMPUTER VISION</span>
         </motion.div>
 
         <h1 className="text-3xl sm:text-5xl font-bold text-white tracking-tight">
-          <MaskedReveal immediate>The Abandoned Poultry Shed</MaskedReveal>
+          <MaskedReveal immediate>DeadChickDetector — Edge CV Pipeline</MaskedReveal>
         </h1>
 
         <motion.div

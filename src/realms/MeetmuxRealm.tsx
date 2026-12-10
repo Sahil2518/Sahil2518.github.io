@@ -24,14 +24,14 @@ export const MeetmuxRealm: React.FC<MeetmuxRealmProps> = ({ onBack, onNext }) =>
           className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-white transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>Return to World Map</span>
+          <span>Return to Overview</span>
         </button>
 
         <button
           onClick={onNext}
           className="inline-flex items-center gap-2 text-xs font-mono text-orange-300 hover:text-orange-200 transition-colors cursor-pointer"
         >
-          <span>Next: Zone 03 (Quantitative Sanctum)</span>
+          <span>Next: 03 · Northgate AI Quant Terminal</span>
           <ArrowRight className="w-4 h-4" />
         </button>
       </motion.div>
@@ -45,11 +45,11 @@ export const MeetmuxRealm: React.FC<MeetmuxRealmProps> = ({ onBack, onNext }) =>
           className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-mono text-purple-300"
         >
           <Activity className="w-3.5 h-3.5 text-purple-400" />
-          <span>ZONE 02 · ADAPTIVE ML ENGINES &amp; PSYCHOMETRICS</span>
+          <span>02 · MEETMUX · ADAPTIVE ML &amp; PSYCHOMETRICS</span>
         </motion.div>
 
         <h1 className="text-3xl sm:text-5xl font-bold text-white tracking-tight">
-          <MaskedReveal immediate>The Psychometric Crypt</MaskedReveal>
+          <MaskedReveal immediate>Adaptive Exam Engine — Meetmux</MaskedReveal>
         </h1>
 
         <motion.div

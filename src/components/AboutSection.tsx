@@ -33,7 +33,7 @@ export const AboutSection: React.FC = () => {
       >
         <div className="text-xs sm:text-sm text-zinc-300 leading-relaxed space-y-4 font-normal">
           <p>
-            I am a <strong className="text-white font-bold bg-orange-950/40 px-2 py-0.5 rounded border border-orange-500/30 text-orange-200">final-year Computer Science undergrad</strong> at Vellore Institute of Technology (VIT-AP, graduating 2027) specializing in Artificial Intelligence and Machine Learning, based in Kolkata.
+            I am a <strong className="text-white font-bold bg-orange-950/40 px-2 py-0.5 rounded border border-orange-500/30 text-orange-200">final-year Computer Science undergrad</strong> at Vellore Institute of Technology (VIT-AP, graduating 2027) specializing in Artificial Intelligence and Machine Learning.
           </p>
           <p>
             Most of my recent engineering focuses on making machine learning systems perform reliably under uncooperative hardware and latency constraints—fine-tuning and quantizing computer vision models to INT8 ONNX Runtime and TFLite for low-power edge surveillance in poultry sheds, engineering dynamic psychometric evaluation engines with 2PL Item Response Theory and Contextual Thompson Sampling Bandits, and architecting asynchronous quantitative forecast backends in FastAPI with sub-45ms response budgets.

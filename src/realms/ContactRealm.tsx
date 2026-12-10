@@ -7,7 +7,6 @@ import {
   Copy,
   Check,
   Phone,
-  MapPin,
   Download,
   Send,
 } from 'lucide-react'
@@ -71,11 +70,11 @@ export const ContactRealm: React.FC<ContactRealmProps> = ({ onBack }) => {
           className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-white transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>Return to World Map</span>
+          <span>Return to Overview</span>
         </button>
 
         <span className="text-xs font-mono text-orange-300 uppercase tracking-widest">
-          Zone 07 · The Summoning Circle
+          07 · Contact &amp; Resume
         </span>
       </motion.div>
 
@@ -88,11 +87,11 @@ export const ContactRealm: React.FC<ContactRealmProps> = ({ onBack }) => {
           className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-mono text-orange-300"
         >
           <Send className="w-3.5 h-3.5 text-orange-400" />
-          <span>DIRECT TRANSMISSION PORTAL</span>
+          <span>DIRECT INQUIRIES &amp; DISPATCH</span>
         </motion.div>
 
         <h1 className="text-3xl sm:text-5xl font-bold text-white tracking-tight">
-          <MaskedReveal immediate>The Summoning Circle</MaskedReveal>
+          <MaskedReveal immediate>Get in Touch &amp; Resume</MaskedReveal>
         </h1>
 
         <motion.p
@@ -173,10 +172,9 @@ export const ContactRealm: React.FC<ContactRealmProps> = ({ onBack }) => {
                   +91 9123918729
                 </div>
               </div>
-              <div className="text-xs text-zinc-400 flex items-center gap-1.5 pt-1">
-                <MapPin className="w-3.5 h-3.5 text-orange-400" />
-                <span>Kolkata, West Bengal, India</span>
-              </div>
+              <p className="text-xs text-zinc-400">
+                Available for AI/ML engineering roles, internships, and technical calls.
+              </p>
             </div>
 
             <button

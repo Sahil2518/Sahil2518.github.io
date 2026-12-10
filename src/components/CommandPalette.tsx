@@ -74,15 +74,15 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   const items: CommandItem[] = [
     {
       id: 'realm-hub',
-      title: 'Realm World Map',
-      subtitle: 'Overview of all 7 interactive zones in Sahil’s world',
+      title: 'Portfolio Overview',
+      subtitle: 'All projects, internships, skills, and honors at a glance',
       icon: <Compass className="w-4 h-4 text-orange-400" />,
       category: 'Realms',
       action: () => jumpToRealm('hub'),
     },
     {
       id: 'realm-trebirth',
-      title: 'Zone I · Abandoned Poultry Shed (Trebirth)',
+      title: '01 · DeadChickDetector (Trebirth Pvt. Ltd)',
       subtitle: 'YOLOv8s Edge CV (96.20% F1), INT8 ONNX/TFLite & LOR',
       icon: <Eye className="w-4 h-4 text-emerald-400" />,
       category: 'Realms',
@@ -90,7 +90,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     },
     {
       id: 'realm-meetmux',
-      title: 'Zone II · Psychometric Crypt (Meetmux)',
+      title: '02 · Adaptive Exam Engine (Meetmux)',
       subtitle: 'Thompson Sampling Bandits, 2PL IRT & Neon PostgreSQL',
       icon: <Activity className="w-4 h-4 text-purple-400" />,
       category: 'Realms',
@@ -98,7 +98,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     },
     {
       id: 'realm-northgate',
-      title: 'Zone III · Quantitative Sanctum (Northgate AI)',
+      title: '03 · Northgate AI Quant Terminal',
       subtitle: '<45ms P95 latency, 8-model benchmark & Markowitz MPT',
       icon: <Zap className="w-4 h-4 text-orange-400" />,
       category: 'Realms',
@@ -106,7 +106,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     },
     {
       id: 'realm-placemux',
-      title: 'Zone IV · Cursed Archives (PlaceMux)',
+      title: '04 · PlaceMux Candidate Matcher',
       subtitle: '7-Layer ESCO Ontology semantic candidate matching',
       icon: <Bot className="w-4 h-4 text-cyan-400" />,
       category: 'Realms',
@@ -114,15 +114,15 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     },
     {
       id: 'realm-skills',
-      title: "Zone V · Alchemist's Skill Grimoire",
-      subtitle: '30+ production-verified skills with glowing glyphs',
+      title: '05 · Technical Skills & Stack',
+      subtitle: '30+ production-verified skills and architectures',
       icon: <Sparkles className="w-4 h-4 text-amber-400" />,
       category: 'Realms',
       action: () => jumpToRealm('skills'),
     },
     {
       id: 'realm-citadel',
-      title: 'Zone VI · Citadel of Accolades',
+      title: '06 · Education, Certifications & LOR',
       subtitle: "VIT-AP '27, Oracle OCI GenAI Cert & Trebirth LOR",
       icon: <Award className="w-4 h-4 text-rose-400" />,
       category: 'Realms',
@@ -130,7 +130,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     },
     {
       id: 'realm-contact',
-      title: 'Zone VII · The Summoning Circle',
+      title: '07 · Contact & Resume',
       subtitle: 'Direct email, phone, dispatch console & resume PDF',
       icon: <Send className="w-4 h-4 text-orange-400" />,
       category: 'Realms',
@@ -183,7 +183,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     {
       id: 'nav-about',
       title: 'Dossier · About Sahil',
-      subtitle: 'Background, VIT-AP final-year standing & Kolkata focus',
+      subtitle: 'Background, VIT-AP final-year standing & core focus',
       icon: <Sparkles className="w-4 h-4 text-zinc-400" />,
       category: 'Navigation',
       action: () => scrollTo('about'),

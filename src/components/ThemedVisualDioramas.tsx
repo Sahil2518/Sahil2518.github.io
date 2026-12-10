@@ -20,7 +20,7 @@ export const AbandonedShedVisual: React.FC = () => {
         <div className="flex items-center gap-2.5">
           <span className="w-2 h-2 rounded-full bg-emerald-400" />
           <span className="text-zinc-200 font-medium tracking-widest uppercase">
-            CAM-04 · SHED RTSP STREAM
+            CAM-04 · DEADCHICKDETECTOR RTSP STREAM
           </span>
         </div>
         <div className="text-zinc-400">INT8 ONNX Edge Runtime</div>
@@ -93,7 +93,7 @@ export const PsychometricCryptVisual: React.FC = () => {
         <div className="flex items-center gap-2.5">
           <span className="w-2 h-2 rounded-full bg-purple-400" />
           <span className="text-zinc-200 font-medium tracking-widest uppercase">
-            THOMPSON SAMPLING · BETA POSTERIOR
+            MEETMUX · THOMPSON SAMPLING &amp; BETA POSTERIOR
           </span>
         </div>
         <div className="text-zinc-400">2PL Item Response Theory</div>
@@ -218,7 +218,7 @@ export const CursedArchivesVisual: React.FC = () => {
         <div className="flex items-center gap-2.5">
           <span className="w-2 h-2 rounded-full bg-cyan-400" />
           <span className="text-zinc-200 font-medium tracking-widest uppercase">
-            ESCO ONTOLOGY · 7-LAYER ALIGNMENT
+            PLACEMUX · ESCO ONTOLOGY · 7-LAYER ALIGNMENT
           </span>
         </div>
         <div className="text-cyan-300 font-medium">Zero Regex Rejections</div>

@@ -35,7 +35,7 @@ interface RealmCard {
   zoneNumber: string
   title: string
   subtitle: string
-  atmosphere: string
+  contextLabel: string
   icon: React.ReactNode
   stats: string
   tags: string[]
@@ -50,9 +50,9 @@ export const RealmHubView: React.FC<RealmHubViewProps> = ({
     {
       id: 'trebirth',
       zoneNumber: '01',
-      title: 'The Abandoned Poultry Shed',
+      title: 'DeadChickDetector — Trebirth',
       subtitle: 'Industrial Edge CV & Mortality Detection Pipeline',
-      atmosphere: 'Farm Surveillance · Night Vision Runtime',
+      contextLabel: 'Trebirth Pvt. Ltd · Computer Vision Internship',
       icon: <Eye className="w-5 h-5 text-zinc-200 group-hover:text-orange-400 transition-colors" />,
       stats: '96.20% F1 · INT8 ONNX / TFLite · Official LOR',
       tags: ['YOLOv8s', 'Roboflow HSV', 'Edge AI', 'Trebirth'],
@@ -61,9 +61,9 @@ export const RealmHubView: React.FC<RealmHubViewProps> = ({
     {
       id: 'meetmux',
       zoneNumber: '02',
-      title: 'The Psychometric Crypt',
+      title: 'Adaptive Exam Engine — Meetmux',
       subtitle: 'Adaptive Testing Engines & Latent Trait Estimation',
-      atmosphere: 'Bandit Crypt · Posterior Sampling',
+      contextLabel: 'Meetmux · AI Intern — Intelligent Exam Portal',
       icon: <Activity className="w-5 h-5 text-zinc-200 group-hover:text-orange-400 transition-colors" />,
       stats: 'Thompson Sampling · 2PL IRT · Neon PostgreSQL',
       tags: ['FastAPI', 'Alembic', 'XGBoost', 'Meetmux'],
@@ -72,9 +72,9 @@ export const RealmHubView: React.FC<RealmHubViewProps> = ({
     {
       id: 'northgate',
       zoneNumber: '03',
-      title: 'The Quantitative Sanctum',
+      title: 'Northgate AI Quant Terminal',
       subtitle: 'Equity Forecasting & Markowitz Portfolio Terminal',
-      atmosphere: 'Candlelit Terminal · FinBERT Streams',
+      contextLabel: 'Quantitative Finance · Multi-Model Architecture',
       icon: <Zap className="w-5 h-5 text-zinc-200 group-hover:text-orange-400 transition-colors" />,
       stats: '<45ms P95 · 8-Model Benchmark · PyTorch LSTM',
       tags: ['Markowitz MPT', 'FinBERT', 'FastAPI', 'SQLite'],
@@ -83,9 +83,9 @@ export const RealmHubView: React.FC<RealmHubViewProps> = ({
     {
       id: 'placemux',
       zoneNumber: '04',
-      title: 'The Cursed Archives',
+      title: 'PlaceMux Candidate Matcher',
       subtitle: '7-Layer Semantic Matching & ESCO Skill Taxonomy',
-      atmosphere: 'Overgrown Library · Ontology Graph',
+      contextLabel: 'NLP & Knowledge Graphs · Ontology Alignment',
       icon: <Bot className="w-5 h-5 text-zinc-200 group-hover:text-orange-400 transition-colors" />,
       stats: 'Zero Regex Rejections · ESCO Graph · Gemini API',
       tags: ['NLP', 'Ontology Graph', 'Scikit-learn', 'PlaceMux'],
@@ -94,9 +94,9 @@ export const RealmHubView: React.FC<RealmHubViewProps> = ({
     {
       id: 'skills',
       zoneNumber: '05',
-      title: "The Alchemist's Grimoire",
+      title: 'Technical Skills & Stack',
       subtitle: 'Complete Technical Competence & Proof-of-Work Matrix',
-      atmosphere: 'System Codex · 30+ Verified Skills',
+      contextLabel: 'Core Frameworks · Runtimes & Infrastructure',
       icon: <Sparkles className="w-5 h-5 text-zinc-200 group-hover:text-orange-400 transition-colors" />,
       stats: 'PyTorch · OpenCV · ONNX · FastAPI · Docker',
       tags: ['AI / ML', 'Edge Runtime', 'Backend', 'Toolsets'],
@@ -105,9 +105,9 @@ export const RealmHubView: React.FC<RealmHubViewProps> = ({
     {
       id: 'citadel',
       zoneNumber: '06',
-      title: 'The Citadel of Accolades',
-      subtitle: 'Academic Standing, Cloud Certifications & LOR',
-      atmosphere: 'Sanctum of Honors · Executive Commendation',
+      title: 'Education, Certs & LOR',
+      subtitle: 'Academic Standing, Cloud Certifications & Executive Honors',
+      contextLabel: "VIT-AP '27 · Oracle OCI GenAI · Trebirth LOR",
       icon: <Award className="w-5 h-5 text-zinc-200 group-hover:text-orange-400 transition-colors" />,
       stats: "VIT-AP '27 · Oracle OCI GenAI · Trebirth LOR",
       tags: ['B.Tech AI/ML', 'OCI Certified', 'Executive LOR'],
@@ -117,7 +117,7 @@ export const RealmHubView: React.FC<RealmHubViewProps> = ({
 
   return (
     <div className="space-y-14 py-8 overflow-visible">
-      {/* Editorial Realm Map Header */}
+      {/* Editorial Realm Hub Header */}
       <div className="text-center space-y-4 max-w-2xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
@@ -127,7 +127,7 @@ export const RealmHubView: React.FC<RealmHubViewProps> = ({
           className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#09070d]/70 border border-white/10 text-[11px] font-mono tracking-[0.2em] uppercase text-zinc-300 backdrop-blur-md"
         >
           <Compass className="w-3.5 h-3.5 text-orange-400" />
-          <span>World Map · Select a Chamber to Inspect</span>
+          <span>Interactive Portfolio · Select Any Work to Inspect</span>
         </motion.div>
 
         <h1 className="text-4xl sm:text-6xl font-bold text-white tracking-tight leading-[1.06]">
@@ -146,11 +146,11 @@ export const RealmHubView: React.FC<RealmHubViewProps> = ({
           transition={{ duration: 0.65, delay: 0.08, ease: EDITORIAL_EASE }}
           className="text-xs sm:text-sm text-zinc-300/90 leading-relaxed font-normal"
         >
-          Final-year Computer Science undergrad at VIT-AP ('27), based in Kolkata. Step into each chamber below to interact with live telemetry dioramas, benchmark metrics, and production architecture.
+          Final-year Computer Science undergrad at VIT-AP ('27) specializing in AI &amp; Machine Learning. Explore each card below to interact with live telemetry demos, benchmark metrics, and production architecture.
         </motion.p>
       </div>
 
-      {/* Grid of Refined Obsidian Zone Cards */}
+      {/* Grid of Clear Project & Work Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {realms.map((realm, index) => {
           const fromLeft = index % 2 === 0
@@ -183,17 +183,17 @@ export const RealmHubView: React.FC<RealmHubViewProps> = ({
                     </div>
                     <div className="flex items-center gap-2 text-[10px] font-mono tracking-[0.18em] uppercase text-zinc-400">
                       <span className={`w-1.5 h-1.5 rounded-full ${realm.accentDot}`} />
-                      <span>ZONE {realm.zoneNumber}</span>
+                      <span>0{realm.zoneNumber.replace(/^0/, '')}</span>
                     </div>
                   </div>
 
-                  {/* Title & Sub-caption */}
+                  {/* Title & Context */}
                   <div>
                     <h3 className="text-base sm:text-lg font-semibold text-zinc-100 group-hover:text-white transition-colors">
                       {realm.title}
                     </h3>
-                    <div className="text-[11px] font-mono text-zinc-500 mt-0.5">
-                      {realm.atmosphere}
+                    <div className="text-[11px] font-mono text-zinc-400 mt-0.5">
+                      {realm.contextLabel}
                     </div>
                   </div>
 
@@ -223,7 +223,7 @@ export const RealmHubView: React.FC<RealmHubViewProps> = ({
                 {/* Subtle Action Footer */}
                 <div className="pt-4 mt-5 border-t border-white/[0.07] flex items-center justify-between text-xs font-mono">
                   <span className="text-zinc-400 group-hover:text-orange-300 transition-colors">
-                    Inspect Chamber
+                    Open Details
                   </span>
                   <ArrowUpRight className="w-4 h-4 text-zinc-500 group-hover:text-orange-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                 </div>
@@ -233,7 +233,7 @@ export const RealmHubView: React.FC<RealmHubViewProps> = ({
         })}
       </div>
 
-      {/* Zone VII — Direct Contact Banner */}
+      {/* Contact & Resume Banner */}
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -252,10 +252,10 @@ export const RealmHubView: React.FC<RealmHubViewProps> = ({
             <div className="space-y-1.5">
               <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.2em] text-orange-400">
                 <Send className="w-3.5 h-3.5" />
-                <span>Zone 07 · The Summoning Circle</span>
+                <span>07 · Contact &amp; Resume</span>
               </div>
               <h3 className="text-xl font-semibold text-white group-hover:text-orange-200 transition-colors">
-                Ready to Build Together? Open Direct Transmission &amp; Resume
+                Ready to Build Together? Direct Inquiries &amp; Resume Download
               </h3>
               <p className="text-xs text-zinc-400 font-mono">
                 Available for Summer / Fall 2026 AI &amp; ML Engineering Internships and Research Collaborations
@@ -264,7 +264,7 @@ export const RealmHubView: React.FC<RealmHubViewProps> = ({
 
             <MagneticWrapper strength={0.18}>
               <button className="px-5 py-2.5 rounded-full bg-white text-zinc-950 group-hover:bg-orange-400 font-mono font-semibold text-xs uppercase tracking-wider transition-colors flex items-center gap-2 shrink-0 cursor-pointer">
-                <span>Connect</span>
+                <span>Contact</span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
               </button>
             </MagneticWrapper>

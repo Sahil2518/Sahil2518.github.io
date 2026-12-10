@@ -25,14 +25,14 @@ export const PlaceMuxRealm: React.FC<PlaceMuxRealmProps> = ({ onBack, onNext }) 
           className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-white transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>Return to World Map</span>
+          <span>Return to Overview</span>
         </button>
 
         <button
           onClick={onNext}
           className="inline-flex items-center gap-2 text-xs font-mono text-orange-300 hover:text-orange-200 transition-colors cursor-pointer"
         >
-          <span>Next: Zone 05 (Alchemist's Grimoire)</span>
+          <span>Next: 05 · Technical Skills &amp; Stack</span>
           <ArrowRight className="w-4 h-4" />
         </button>
       </motion.div>
@@ -46,11 +46,11 @@ export const PlaceMuxRealm: React.FC<PlaceMuxRealmProps> = ({ onBack, onNext }) 
           className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-mono text-cyan-300"
         >
           <Bot className="w-3.5 h-3.5 text-cyan-400" />
-          <span>ZONE 04 · SEMANTIC ONTOLOGY &amp; KNOWLEDGE GRAPHS</span>
+          <span>04 · SEMANTIC ONTOLOGY &amp; KNOWLEDGE GRAPHS</span>
         </motion.div>
 
         <h1 className="text-3xl sm:text-5xl font-bold text-white tracking-tight">
-          <MaskedReveal immediate>The Cursed Archives</MaskedReveal>
+          <MaskedReveal immediate>PlaceMux 7-Layer Candidate Matcher</MaskedReveal>
         </h1>
 
         <motion.div

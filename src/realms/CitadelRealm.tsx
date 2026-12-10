@@ -7,7 +7,6 @@ import {
   GraduationCap,
   Download,
   CheckCircle2,
-  MapPin,
   Calendar,
   ExternalLink,
   ShieldCheck,
@@ -36,14 +35,14 @@ export const CitadelRealm: React.FC<CitadelRealmProps> = ({ onBack, onNext }) =>
           className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-white transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>Return to World Map</span>
+          <span>Return to Overview</span>
         </button>
 
         <button
           onClick={onNext}
           className="inline-flex items-center gap-2 text-xs font-mono text-orange-300 hover:text-orange-200 transition-colors cursor-pointer"
         >
-          <span>Next: Zone 07 (The Summoning Circle)</span>
+          <span>Next: 07 · Contact &amp; Resume</span>
           <ArrowRight className="w-4 h-4" />
         </button>
       </motion.div>
@@ -57,11 +56,11 @@ export const CitadelRealm: React.FC<CitadelRealmProps> = ({ onBack, onNext }) =>
           className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-mono text-rose-300"
         >
           <Award className="w-3.5 h-3.5 text-rose-400" />
-          <span>ZONE 06 · THE CITADEL OF ACCOLADES &amp; CREDENTIALS</span>
+          <span>06 · ACADEMIC CREDENTIALS &amp; EXECUTIVE HONORS</span>
         </motion.div>
 
         <h1 className="text-3xl sm:text-5xl font-bold text-white tracking-tight">
-          <MaskedReveal immediate>Academic Standing &amp; Executive Honors</MaskedReveal>
+          <MaskedReveal immediate>Education, Certifications &amp; LOR</MaskedReveal>
         </h1>
 
         <motion.p
@@ -71,7 +70,7 @@ export const CitadelRealm: React.FC<CitadelRealmProps> = ({ onBack, onNext }) =>
           transition={{ duration: 0.55, delay: 0.08, ease: EDITORIAL_EASE }}
           className="text-xs sm:text-sm text-zinc-300 leading-relaxed font-normal max-w-2xl"
         >
-          Final-year Computer Science undergrad at Vellore Institute of Technology (VIT-AP '27), based in Kolkata, West Bengal. Certified by Oracle Cloud Infrastructure in Generative AI and formally commended by industry directors.
+          Final-year Computer Science undergrad at Vellore Institute of Technology (VIT-AP '27), certified by Oracle Cloud Infrastructure in Generative AI and formally commended by Trebirth Executive Directors.
         </motion.p>
       </div>
 
@@ -106,10 +105,6 @@ export const CitadelRealm: React.FC<CitadelRealmProps> = ({ onBack, onNext }) =>
             <span className="flex items-center gap-1.5">
               <Calendar className="w-3.5 h-3.5 text-zinc-500" />
               {EDUCATION_DATA.period}
-            </span>
-            <span className="flex items-center gap-1.5 text-zinc-300">
-              <MapPin className="w-3.5 h-3.5 text-orange-400" />
-              Kolkata, West Bengal
             </span>
           </div>
         </div>

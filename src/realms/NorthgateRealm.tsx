@@ -25,14 +25,14 @@ export const NorthgateRealm: React.FC<NorthgateRealmProps> = ({ onBack, onNext }
           className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-white transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>Return to World Map</span>
+          <span>Return to Overview</span>
         </button>
 
         <button
           onClick={onNext}
           className="inline-flex items-center gap-2 text-xs font-mono text-orange-300 hover:text-orange-200 transition-colors cursor-pointer"
         >
-          <span>Next: Zone 04 (Cursed Archives)</span>
+          <span>Next: 04 · PlaceMux Candidate Matcher</span>
           <ArrowRight className="w-4 h-4" />
         </button>
       </motion.div>
@@ -46,11 +46,11 @@ export const NorthgateRealm: React.FC<NorthgateRealmProps> = ({ onBack, onNext }
           className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-mono text-orange-300"
         >
           <Zap className="w-3.5 h-3.5 text-orange-400" />
-          <span>ZONE 03 · HIGH-FREQUENCY QUANTITATIVE SYSTEMS</span>
+          <span>03 · QUANTITATIVE FINANCE &amp; PORTFOLIO SYSTEMS</span>
         </motion.div>
 
         <h1 className="text-3xl sm:text-5xl font-bold text-white tracking-tight">
-          <MaskedReveal immediate>The Quantitative Sanctum</MaskedReveal>
+          <MaskedReveal immediate>Northgate AI Quant Terminal</MaskedReveal>
         </h1>
 
         <motion.div

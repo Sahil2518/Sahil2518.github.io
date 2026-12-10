@@ -1,6 +1,6 @@
 import React, { useRef, useState, useEffect } from 'react'
 import { motion, useScroll, useTransform, useInView } from 'framer-motion'
-import { ArrowUpRight, Download, Mail, MapPin, ChevronDown, Check, Award, GitBranch, Target, Zap } from 'lucide-react'
+import { ArrowUpRight, Download, Mail, ChevronDown, Check, Award, GitBranch, Target, Zap } from 'lucide-react'
 import { CardTilt } from './CardTilt'
 import { MagneticWrapper, MaskedReveal, EDITORIAL_EASE } from './EffectsPrimitives'
 
@@ -102,9 +102,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onCopyEmail, copiedEma
         transition={{ delay: 0.4, duration: 0.55, ease: EDITORIAL_EASE }}
         className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-zinc-400 pt-1"
       >
-        <span className="flex items-center gap-1.5 text-zinc-200 font-medium">
-          <MapPin className="w-3.5 h-3.5 text-orange-400" />
-          Kolkata, West Bengal, India
+        <span className="text-zinc-200 font-medium">
+          VIT-AP ('27) · B.Tech CSE (AI &amp; ML)
         </span>
         <a
           href="https://github.com/Sahil2518"

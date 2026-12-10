@@ -12,11 +12,12 @@ interface NavbarProps {
 }
 
 const REALM_LINKS: { id: RealmId; label: string }[] = [
-  { id: 'hub', label: 'World Map' },
-  { id: 'trebirth', label: 'Edge CV' },
-  { id: 'meetmux', label: 'Adaptive ML' },
-  { id: 'northgate', label: 'Quant' },
-  { id: 'skills', label: 'Grimoire' },
+  { id: 'hub', label: 'Overview' },
+  { id: 'trebirth', label: 'Trebirth CV' },
+  { id: 'meetmux', label: 'Meetmux ML' },
+  { id: 'northgate', label: 'Northgate' },
+  { id: 'placemux', label: 'PlaceMux' },
+  { id: 'skills', label: 'Skills' },
   { id: 'contact', label: 'Contact' },
 ]
 

@@ -1,8 +1,6 @@
 import React, { useState } from 'react'
 import { motion } from 'framer-motion'
-import confetti from 'canvas-confetti'
 import {
-  ArrowLeft,
   Mail,
   Copy,
   Check,
@@ -21,32 +19,37 @@ interface ContactRealmProps {
 export const ContactRealm: React.FC<ContactRealmProps> = ({ onBack }) => {
   const [copiedEmail, setCopiedEmail] = useState(false)
   const [copiedPhone, setCopiedPhone] = useState(false)
+  const [copyError, setCopyError] = useState<string | null>(null)
+  const [mailLaunched, setMailLaunched] = useState(false)
   const [subject, setSubject] = useState('')
   const [message, setMessage] = useState('')
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText('sahilagarwal1691@gmail.com')
-    setCopiedEmail(true)
-
+  const copyTextSafely = async (value: string, onSuccess: () => void) => {
     try {
-      confetti({
-        particleCount: 55,
-        spread: 70,
-        origin: { y: 0.75 },
-        colors: ['#fb923c', '#f97316', '#fafafa', '#a1a1aa'],
-        disableForReducedMotion: true,
-      })
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(value)
+        setCopyError(null)
+        onSuccess()
+      } else {
+        setCopyError(`Copy manually: ${value}`)
+      }
     } catch {
-      // Ignore if blocked
+      setCopyError(`Copy manually: ${value}`)
     }
+  }
 
-    setTimeout(() => setCopiedEmail(false), 2400)
+  const handleCopyEmail = () => {
+    void copyTextSafely('sahilagarwal1691@gmail.com', () => {
+      setCopiedEmail(true)
+      setTimeout(() => setCopiedEmail(false), 2400)
+    })
   }
 
   const handleCopyPhone = () => {
-    navigator.clipboard.writeText('+91 9123918729')
-    setCopiedPhone(true)
-    setTimeout(() => setCopiedPhone(false), 2400)
+    void copyTextSafely('+91 9123918729', () => {
+      setCopiedPhone(true)
+      setTimeout(() => setCopiedPhone(false), 2400)
+    })
   }
 
   const handleSendMail = (e: React.FormEvent) => {
@@ -54,6 +57,7 @@ export const ContactRealm: React.FC<ContactRealmProps> = ({ onBack }) => {
     const mailtoUrl = `mailto:sahilagarwal1691@gmail.com?subject=${encodeURIComponent(
       subject || 'AI/ML Engineering Collaboration'
     )}&body=${encodeURIComponent(message)}`
+    setMailLaunched(true)
     window.location.href = mailtoUrl
   }
 
@@ -66,17 +70,22 @@ export const ContactRealm: React.FC<ContactRealmProps> = ({ onBack }) => {
         className="flex items-center justify-between border-b border-white/[0.08] pb-4"
       >
         <button
+          type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-white transition-colors cursor-pointer"
+          className="px-3.5 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-xs font-mono text-zinc-300 hover:text-white transition-colors cursor-pointer"
         >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Return to Overview</span>
+          Back to World Hub
         </button>
 
         <span className="text-xs font-mono text-orange-300 uppercase tracking-widest">
           07 · Contact &amp; Resume
         </span>
       </motion.div>
+      {copyError && (
+        <div className="rounded-xl bg-amber-950/50 border border-amber-500/40 px-4 py-2.5 text-xs font-mono text-amber-200">
+          {copyError}
+        </div>
+      )}
 
       <div className="space-y-3">
         <motion.div
@@ -233,15 +242,23 @@ export const ContactRealm: React.FC<ContactRealmProps> = ({ onBack }) => {
             />
           </div>
 
-          <MagneticWrapper strength={0.18}>
-            <button
-              type="submit"
-              className="px-7 py-3 rounded-full bg-white text-zinc-950 hover:bg-orange-400 font-mono font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors cursor-pointer active:scale-95"
-            >
-              <Send className="w-3.5 h-3.5" />
-              <span>Launch Email Client</span>
-            </button>
-          </MagneticWrapper>
+          <div className="flex flex-wrap items-center gap-3">
+            <MagneticWrapper strength={0.18}>
+              <button
+                type="submit"
+                className="px-7 py-3 rounded-full bg-white text-zinc-950 hover:bg-orange-400 font-mono font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors cursor-pointer active:scale-95"
+              >
+                <Send className="w-3.5 h-3.5" />
+                <span>Launch Email Client</span>
+              </button>
+            </MagneticWrapper>
+
+            {mailLaunched && (
+              <span className="text-xs font-mono text-emerald-300">
+                Opened email draft for sahilagarwal1691@gmail.com (or use Copy Email above).
+              </span>
+            )}
+          </div>
         </form>
       </motion.div>
 
@@ -277,7 +294,7 @@ export const ContactRealm: React.FC<ContactRealmProps> = ({ onBack }) => {
 
         <a
           href="/Sahil_Agarwal_AI_Engineer_Resume.pdf"
-          download
+          download="Sahil_Agarwal_AI_Engineer_Resume.pdf"
           className="px-5 py-2 rounded-full bg-white text-zinc-950 hover:bg-orange-400 text-xs font-mono font-semibold flex items-center gap-2 transition-colors"
         >
           <Download className="w-4 h-4" />

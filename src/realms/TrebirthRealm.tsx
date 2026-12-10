@@ -1,6 +1,6 @@
 import React from 'react'
 import { motion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, Download, Award, CheckCircle2, Eye, MapPin, Calendar } from 'lucide-react'
+import { Download, Award, CheckCircle2, Eye, MapPin, Calendar } from 'lucide-react'
 import { GithubIcon } from '../components/SocialIcons'
 import { AbandonedShedVisual } from '../components/ThemedVisualDioramas'
 import { MaskedReveal, EDITORIAL_EASE } from '../components/EffectsPrimitives'
@@ -22,19 +22,19 @@ export const TrebirthRealm: React.FC<TrebirthRealmProps> = ({ onBack, onNext }) 
         className="flex items-center justify-between border-b border-white/[0.08] pb-4"
       >
         <button
+          type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-white transition-colors cursor-pointer"
+          className="px-3.5 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-xs font-mono text-zinc-300 hover:text-white transition-colors cursor-pointer"
         >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Return to Overview</span>
+          Back to World Hub
         </button>
 
         <button
+          type="button"
           onClick={onNext}
-          className="inline-flex items-center gap-2 text-xs font-mono text-orange-300 hover:text-orange-200 transition-colors cursor-pointer"
+          className="px-3.5 py-1.5 rounded-full bg-orange-500/10 hover:bg-orange-500/20 border border-orange-500/30 text-xs font-mono text-orange-300 hover:text-orange-200 transition-colors cursor-pointer"
         >
-          <span>Next: 02 · Adaptive Exam Engine (Meetmux)</span>
-          <ArrowRight className="w-4 h-4" />
+          Next Chamber: 02 · Adaptive Exam Engine
         </button>
       </motion.div>
 
@@ -123,19 +123,19 @@ export const TrebirthRealm: React.FC<TrebirthRealmProps> = ({ onBack, onNext }) 
 
         <ul className="space-y-3 text-xs sm:text-sm text-zinc-300 leading-relaxed pl-1">
           <li className="flex items-start gap-2.5">
-            <span className="text-orange-400 font-bold select-none pt-0.5">›</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-orange-400 shrink-0 mt-2" />
             <span>
               <strong className="text-white">DeadChickDetector Pipeline:</strong> Architected end-to-end computer vision pipeline using YOLOv8s to automate poultry mortality detection and bird counting directly from volatile shed camera feeds.
             </span>
           </li>
           <li className="flex items-start gap-2.5">
-            <span className="text-orange-400 font-bold select-none pt-0.5">›</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-orange-400 shrink-0 mt-2" />
             <span>
               <strong className="text-white">Roboflow Augmentation Integrity:</strong> Curated 400+ custom samples using Mosaic and HSV color space augmentations, making detection immune to shifting shed sunlight, dust-coated lenses, and occluded bird postures.
             </span>
           </li>
           <li className="flex items-start gap-2.5">
-            <span className="text-orange-400 font-bold select-none pt-0.5">›</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-orange-400 shrink-0 mt-2" />
             <span>
               <strong className="text-white">Edge Quantization Feasibility:</strong> Exported PyTorch weights and quantized to INT8 ONNX Runtime and TensorFlow Lite (TFLite) for low-latency inference on single-board computers, slashing memory usage by &gt;60% with zero degradation in recall.
             </span>
@@ -183,7 +183,7 @@ export const TrebirthRealm: React.FC<TrebirthRealmProps> = ({ onBack, onNext }) 
 
           <a
             href="/Sahil_Agarwal_AI_Engineer_Resume.pdf"
-            download
+            download="Sahil_Agarwal_AI_Engineer_Resume.pdf"
             className="px-4 py-2 rounded-full bg-white text-zinc-950 hover:bg-orange-400 text-xs font-mono font-semibold flex items-center gap-2 cursor-pointer shrink-0 transition-colors"
           >
             <Download className="w-3.5 h-3.5" />

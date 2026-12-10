@@ -1,280 +1,620 @@
-import React, { useState } from 'react'
+import React, { useState, useMemo } from 'react'
 import { motion } from 'framer-motion'
-import { Eye, Scan, Cpu, Sparkles } from 'lucide-react'
+import { Cpu, Activity, Layers, Terminal, Sliders, RefreshCw } from 'lucide-react'
 
-// ─────────────────────────────────────────────────────────────
-//  1. The Abandoned Surveillance Shed (DeadChickDetector / Trebirth)
-// ─────────────────────────────────────────────────────────────
+interface FeedScenario {
+  id: string
+  label: string
+  condition: string
+  box: { x: number; y: number; w: number; h: number; label: string; conf: string; alert: boolean }
+  secondaryBox: { x: number; y: number; w: number; h: number; label: string; conf: string }
+  latencyInt8: string
+  latencyFp32: string
+  fpsInt8: string
+  fpsFp32: string
+  dispatchStatus: string
+}
+
+const FEED_SCENARIOS: FeedScenario[] = [
+  {
+    id: 'flock',
+    label: 'Feed A · Active Flock',
+    condition: 'Dense coop cluster · 14 subjects tracked',
+    box: { x: 18, y: 26, w: 34, h: 42, label: 'chick_active', conf: '96.2%', alert: false },
+    secondaryBox: { x: 58, y: 34, w: 28, h: 36, label: 'chick_active', conf: '94.8%' },
+    latencyInt8: '18.4 ms',
+    latencyFp32: '41.2 ms',
+    fpsInt8: '54.3 FPS',
+    fpsFp32: '24.2 FPS',
+    dispatchStatus: 'Normal baseline telemetry logged',
+  },
+  {
+    id: 'mortality',
+    label: 'Feed B · Mortality Alert',
+    condition: 'Immobile thermal anomaly detected on sector 3',
+    box: { x: 32, y: 42, w: 32, h: 34, label: 'immobile_alert', conf: '94.4%', alert: true },
+    secondaryBox: { x: 70, y: 22, w: 20, h: 28, label: 'chick_active', conf: '93.1%' },
+    latencyInt8: '19.1 ms',
+    latencyFp32: '42.6 ms',
+    fpsInt8: '52.4 FPS',
+    fpsFp32: '23.5 FPS',
+    dispatchStatus: 'Incident packet queued to FastAPI alert bus',
+  },
+  {
+    id: 'lowlight',
+    label: 'Feed C · Low-Light Dust',
+    condition: 'Particulate occlusion · CLAHE contrast normalization',
+    box: { x: 22, y: 30, w: 30, h: 38, label: 'chick_recovered', conf: '94.8%', alert: false },
+    secondaryBox: { x: 56, y: 44, w: 26, h: 30, label: 'chick_recovered', conf: '91.6%' },
+    latencyInt8: '20.8 ms',
+    latencyFp32: '45.0 ms',
+    fpsInt8: '48.1 FPS',
+    fpsFp32: '22.2 FPS',
+    dispatchStatus: 'Denoised frame verified within budget',
+  },
+]
+
 export const AbandonedShedVisual: React.FC = () => {
-  const [detecting, setDetecting] = useState(false)
+  const [scenarioIdx, setScenarioIdx] = useState(0)
+  const [precision, setPrecision] = useState<'INT8' | 'FP32'>('INT8')
+  const [scanId, setScanId] = useState(1)
 
-  const triggerScan = () => {
-    setDetecting(true)
-    setTimeout(() => setDetecting(false), 1800)
-  }
+  const current = FEED_SCENARIOS[scenarioIdx]
 
   return (
-    <div className="glass-panel-dark relative rounded-2xl overflow-hidden p-5 sm:p-6 space-y-4">
-      {/* Top CCTV Surveillance Telemetry Header */}
-      <div className="flex items-center justify-between text-[11px] font-mono border-b border-white/[0.08] pb-3">
-        <div className="flex items-center gap-2.5">
-          <span className="w-2 h-2 rounded-full bg-emerald-400" />
-          <span className="text-zinc-200 font-medium tracking-widest uppercase">
-            CAM-04 · DEADCHICKDETECTOR RTSP STREAM
-          </span>
+    <div className="glass-panel-dark rounded-2xl border border-orange-500/25 p-5 sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-orange-300">
+          <Cpu className="w-4 h-4" />
+          <span>Interactive Edge Vision Console</span>
         </div>
-        <div className="text-zinc-400">INT8 ONNX Edge Runtime</div>
+
+        <div className="inline-flex rounded-lg border border-zinc-800 bg-zinc-950 p-0.5 text-[11px] font-mono">
+          {(['INT8', 'FP32'] as const).map((mode) => (
+            <button
+              key={mode}
+              type="button"
+              onClick={() => setPrecision(mode)}
+              className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
+                precision === mode
+                  ? 'bg-orange-500/20 text-orange-200 border border-orange-500/40'
+                  : 'text-zinc-400 hover:text-zinc-200 border border-transparent'
+              }`}
+            >
+              {mode} ONNX
+            </button>
+          ))}
+        </div>
       </div>
 
-      {/* Interactive Camera Viewport */}
-      <div className="relative h-52 sm:h-60 rounded-xl bg-[#050508]/90 border border-white/[0.07] overflow-hidden flex items-center justify-center">
-        {/* Subtle Night Vision Scanlines */}
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.025)_50%,transparent_50%)] bg-[length:100%_4px] pointer-events-none" />
+      {/* Camera Feed Selector */}
+      <div className="flex flex-wrap gap-2 mb-4">
+        {FEED_SCENARIOS.map((feed, idx) => (
+          <button
+            key={feed.id}
+            type="button"
+            onClick={() => {
+              setScenarioIdx(idx)
+              setScanId((c) => c + 1)
+            }}
+            className={`px-3 py-1.5 rounded-lg text-xs font-mono border transition-colors cursor-pointer ${
+              idx === scenarioIdx
+                ? 'bg-orange-950/60 border-orange-500/50 text-orange-200'
+                : 'bg-zinc-950/70 border-zinc-800 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
+            }`}
+          >
+            {feed.label}
+          </button>
+        ))}
+      </div>
 
-        {/* Simulated Detection Target 01 */}
-        <motion.div
-          animate={{ opacity: [0.85, 1, 0.85] }}
-          transition={{ repeat: Infinity, duration: 2.8, ease: 'easeInOut' }}
-          className="absolute top-8 left-6 sm:left-12 p-3 border border-emerald-400/60 rounded-lg bg-emerald-950/35 backdrop-blur-sm"
-        >
-          <div className="text-[10px] font-mono text-emerald-300 font-semibold flex items-center gap-1.5">
-            <Eye className="w-3 h-3 text-emerald-400" />
-            <span>MORTALITY: 96.20% F1</span>
-          </div>
-          <div className="text-[9px] font-mono text-zinc-400 mt-0.5">YOLOv8s INT8 · 18ms</div>
-        </motion.div>
-
-        {/* Simulated Detection Target 02 */}
-        <div className="absolute bottom-8 right-6 sm:right-12 p-2.5 border border-dashed border-orange-400/50 rounded-lg bg-orange-950/25 backdrop-blur-sm">
-          <div className="text-[9px] font-mono text-orange-300 font-semibold">ROBOFLOW HSV INVARIANCE</div>
-          <div className="text-[8px] font-mono text-zinc-400 mt-0.5">400+ Augmented Samples</div>
-        </div>
-
-        {/* Smooth Sweep Scanner Line */}
-        <motion.div
-          animate={{ y: [-110, 140, -110] }}
-          transition={{ repeat: Infinity, duration: 4.5, ease: 'easeInOut' }}
-          className="absolute left-0 right-0 h-px bg-gradient-to-r from-transparent via-emerald-400/75 to-transparent"
+      {/* Simulated Thermal/Optical Detection Viewport */}
+      <div className="relative h-52 rounded-xl border border-zinc-800 bg-[#08060b] overflow-hidden mb-4">
+        {/* Coordinate Grid */}
+        <div
+          className="absolute inset-0 opacity-20"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, rgba(251,146,60,0.18) 1px, transparent 1px), linear-gradient(to bottom, rgba(251,146,60,0.18) 1px, transparent 1px)',
+            backgroundSize: '36px 36px',
+          }}
         />
 
-        {/* Center Scanner Action */}
-        <div className="z-10 flex flex-col items-center gap-2">
-          <button
-            onClick={triggerScan}
-            className="px-4 py-2 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-zinc-100 border border-white/15 hover:border-emerald-400/50 text-[11px] font-mono font-medium flex items-center gap-2 cursor-pointer active:scale-95 transition-all backdrop-blur-md"
+        {/* One-shot optical scan sweep triggered on switch or Run Inference */}
+        <motion.div
+          key={scanId}
+          initial={{ top: '0%', opacity: 0.9 }}
+          animate={{ top: '100%', opacity: 0 }}
+          transition={{ duration: 0.7, ease: 'easeOut' }}
+          className="absolute left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-orange-400 to-transparent pointer-events-none"
+        />
+
+        {/* Primary Detection Box */}
+        <div
+          className={`absolute rounded border-2 transition-all duration-300 ${
+            current.box.alert
+              ? 'border-red-400 bg-red-500/10'
+              : 'border-emerald-400 bg-emerald-500/10'
+          }`}
+          style={{
+            left: `${current.box.x}%`,
+            top: `${current.box.y}%`,
+            width: `${current.box.w}%`,
+            height: `${current.box.h}%`,
+          }}
+        >
+          <span
+            className={`inline-block -translate-y-full px-1.5 py-0.5 text-[10px] font-mono font-semibold ${
+              current.box.alert ? 'bg-red-500 text-white' : 'bg-emerald-500 text-zinc-950'
+            }`}
           >
-            <Scan className={`w-3.5 h-3.5 text-emerald-400 transition-transform duration-700 ${detecting ? 'rotate-90 scale-110' : ''}`} />
-            <span>{detecting ? 'Running INT8 Inference...' : 'Run Edge CV Inference'}</span>
+            {current.box.label} · {current.box.conf}
+          </span>
+        </div>
+
+        {/* Secondary Detection Box */}
+        <div
+          className="absolute rounded border border-orange-400/80 bg-orange-500/10 transition-all duration-300"
+          style={{
+            left: `${current.secondaryBox.x}%`,
+            top: `${current.secondaryBox.y}%`,
+            width: `${current.secondaryBox.w}%`,
+            height: `${current.secondaryBox.h}%`,
+          }}
+        >
+          <span className="inline-block -translate-y-full px-1.5 py-0.5 bg-orange-400 text-zinc-950 text-[10px] font-mono font-semibold">
+            {current.secondaryBox.label} · {current.secondaryBox.conf}
+          </span>
+        </div>
+
+        <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px] font-mono text-zinc-400 bg-zinc-950/85 px-2.5 py-1 rounded border border-zinc-800/80">
+          <span className="truncate">{current.condition}</span>
+          <button
+            type="button"
+            onClick={() => setScanId((c) => c + 1)}
+            className="shrink-0 ml-2 px-2 py-0.5 rounded bg-orange-500/20 border border-orange-500/40 text-orange-200 hover:bg-orange-500/30 transition-colors cursor-pointer"
+          >
+            Run Inference
           </button>
         </div>
       </div>
 
-      <div className="text-[11px] font-mono text-zinc-400 flex items-center justify-between">
-        <span className="text-emerald-400/90">Production Tested · Industrial Poultry Sheds</span>
-        <span>Target: Single-Board Computer</span>
+      {/* Live Telemetry Metrics */}
+      <div className="grid grid-cols-3 gap-3 text-center">
+        <div className="p-2.5 rounded-lg bg-zinc-950/80 border border-zinc-800">
+          <div className="text-[10px] font-mono uppercase text-zinc-500">Frame Latency</div>
+          <div className="text-sm font-mono font-bold text-white mt-0.5">
+            {precision === 'INT8' ? current.latencyInt8 : current.latencyFp32}
+          </div>
+        </div>
+        <div className="p-2.5 rounded-lg bg-zinc-950/80 border border-zinc-800">
+          <div className="text-[10px] font-mono uppercase text-zinc-500">Throughput</div>
+          <div className="text-sm font-mono font-bold text-emerald-400 mt-0.5">
+            {precision === 'INT8' ? current.fpsInt8 : current.fpsFp32}
+          </div>
+        </div>
+        <div className="p-2.5 rounded-lg bg-zinc-950/80 border border-zinc-800">
+          <div className="text-[10px] font-mono uppercase text-zinc-500">Model Weight</div>
+          <div className="text-sm font-mono font-bold text-orange-300 mt-0.5">
+            {precision === 'INT8' ? '11.4 MB' : '44.8 MB'}
+          </div>
+        </div>
+      </div>
+      <div className="mt-3 text-[11px] font-mono text-zinc-400 text-center">
+        {current.dispatchStatus}
       </div>
     </div>
   )
 }
 
-// ─────────────────────────────────────────────────────────────
-//  2. The Psychometric Crypt (Meetmux Adaptive Testing)
-// ─────────────────────────────────────────────────────────────
+interface ItemTier {
+  id: 'foundation' | 'intermediate' | 'advanced'
+  label: string
+  b: number
+  a: number
+}
+
+const IRT_TIERS: ItemTier[] = [
+  { id: 'foundation', label: 'Foundation (b = -1.1)', b: -1.1, a: 1.5 },
+  { id: 'intermediate', label: 'Intermediate (b = 0.0)', b: 0.0, a: 1.65 },
+  { id: 'advanced', label: 'Advanced (b = +1.3)', b: 1.3, a: 1.8 },
+]
+
 export const PsychometricCryptVisual: React.FC = () => {
-  const [theta, setTheta] = useState(1.42)
+  const [theta, setTheta] = useState<number>(0.2)
+  const [alpha, setAlpha] = useState<number>(6)
+  const [beta, setBeta] = useState<number>(4)
+  const [selectedTierIdx, setSelectedTierIdx] = useState<number>(1)
 
-  const sampleBandit = () => {
-    setTheta(Number((1.0 + Math.random() * 0.9).toFixed(2)))
+  const tier = IRT_TIERS[selectedTierIdx]
+  // Exact 2PL Item Response Theory probability P(theta) = 1 / (1 + e^(-a * (theta - b)))
+  const passProb = 1 / (1 + Math.exp(-tier.a * (theta - tier.b)))
+  const masteryMean = alpha / (alpha + beta)
+
+  const handleSimulateAnswer = (correct: boolean) => {
+    const nextTheta = Math.max(-2.5, Math.min(2.5, Number((theta + (correct ? 0.35 : -0.35)).toFixed(2))))
+    setTheta(nextTheta)
+    if (correct) {
+      setAlpha((prev) => prev + 1)
+    } else {
+      setBeta((prev) => prev + 1)
+    }
+    // Select optimal next question tier whose difficulty matches updated theta
+    if (nextTheta < -0.5) {
+      setSelectedTierIdx(0)
+    } else if (nextTheta <= 0.75) {
+      setSelectedTierIdx(1)
+    } else {
+      setSelectedTierIdx(2)
+    }
   }
 
   return (
-    <div className="glass-panel-dark relative rounded-2xl overflow-hidden p-5 sm:p-6 space-y-4">
-      <div className="flex items-center justify-between text-[11px] font-mono border-b border-white/[0.08] pb-3">
-        <div className="flex items-center gap-2.5">
-          <span className="w-2 h-2 rounded-full bg-purple-400" />
-          <span className="text-zinc-200 font-medium tracking-widest uppercase">
-            MEETMUX · THOMPSON SAMPLING &amp; BETA POSTERIOR
-          </span>
+    <div className="glass-panel-dark rounded-2xl border border-purple-500/25 p-5 sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-purple-300">
+          <Sliders className="w-4 h-4" />
+          <span>Interactive 2PL IRT + Thompson Sampler</span>
         </div>
-        <div className="text-zinc-400">2PL Item Response Theory</div>
+        <button
+          type="button"
+          onClick={() => {
+            setTheta(0.2)
+            setAlpha(6)
+            setBeta(4)
+            setSelectedTierIdx(1)
+          }}
+          className="inline-flex items-center gap-1.5 text-[11px] font-mono text-zinc-400 hover:text-purple-200 transition-colors cursor-pointer"
+        >
+          <RefreshCw className="w-3 h-3" />
+          <span>Reset Posterior</span>
+        </button>
       </div>
 
-      <div className="relative h-48 sm:h-52 rounded-xl bg-[#050508]/90 border border-white/[0.07] p-4 flex flex-col justify-between overflow-hidden">
-        <div className="flex justify-between items-start z-10">
-          <div>
-            <div className="text-xs font-mono text-zinc-100 font-semibold">
-              LATENT STUDENT TRAIT (θ): <span className="text-purple-300">{theta}</span>
-            </div>
-            <div className="text-[10px] text-zinc-500 font-mono mt-0.5">
-              Dynamic difficulty tuning via Beta priors
-            </div>
-          </div>
-          <button
-            onClick={sampleBandit}
-            className="px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-zinc-100 border border-white/15 hover:border-purple-400/50 text-[10px] font-mono font-medium cursor-pointer transition-all active:scale-95"
-          >
-            Sample Posterior
-          </button>
+      {/* Ability Theta Slider */}
+      <div className="p-4 rounded-xl bg-zinc-950/80 border border-zinc-800 mb-4 space-y-3">
+        <div className="flex items-center justify-between text-xs font-mono">
+          <span className="text-zinc-400">Candidate Ability Estimate (theta)</span>
+          <span className="text-purple-300 font-bold">{theta >= 0 ? `+${theta.toFixed(2)}` : theta.toFixed(2)}</span>
         </div>
+        <input
+          type="range"
+          min={-2.5}
+          max={2.5}
+          step={0.1}
+          value={theta}
+          onChange={(e) => setTheta(parseFloat(e.target.value))}
+          aria-label="Candidate ability theta slider"
+          className="w-full accent-purple-500 cursor-pointer"
+        />
+        <div className="flex justify-between text-[10px] font-mono text-zinc-500">
+          <span>-2.5 Novice</span>
+          <span>0.0 Baseline</span>
+          <span>+2.5 Mastery</span>
+        </div>
+      </div>
 
-        {/* Smooth Harmonic Distribution Bars */}
-        <div className="relative h-16 flex items-end gap-1.5 z-10">
-          {[22, 36, 54, 74, 92, 80, 62, 46, 32, 26, 42, 66, 84, 90, 70, 50, 30].map((h, i) => (
+      {/* Item Difficulty Tiers */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-4">
+        {IRT_TIERS.map((item, idx) => (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => setSelectedTierIdx(idx)}
+            className={`px-3 py-2 rounded-lg text-[11px] font-mono border text-left transition-colors cursor-pointer ${
+              idx === selectedTierIdx
+                ? 'bg-purple-950/60 border-purple-500/50 text-purple-200'
+                : 'bg-zinc-950/70 border-zinc-800 text-zinc-400 hover:border-zinc-700'
+            }`}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+
+      {/* Live Probability Readouts */}
+      <div className="space-y-3 mb-4">
+        <div>
+          <div className="flex justify-between text-xs font-mono mb-1">
+            <span className="text-zinc-400">2PL Expected Success Probability P(theta)</span>
+            <span className="text-emerald-400 font-bold">{(passProb * 100).toFixed(1)}%</span>
+          </div>
+          <div className="h-2.5 rounded-full bg-zinc-900 overflow-hidden border border-zinc-800">
             <motion.div
-              key={i}
-              animate={{ height: [`${h}%`, `${Math.min(h + 14, 98)}%`, `${h}%`] }}
-              transition={{ repeat: Infinity, duration: 2.6, delay: i * 0.08, ease: 'easeInOut' }}
-              className="flex-1 bg-gradient-to-t from-purple-900/70 to-purple-400/80 rounded-t-sm"
+              animate={{ width: `${Math.round(passProb * 100)}%` }}
+              transition={{ duration: 0.25 }}
+              className="h-full bg-gradient-to-r from-purple-500 to-emerald-400"
             />
-          ))}
+          </div>
         </div>
 
-        <div className="flex justify-between text-[9px] font-mono text-zinc-500 z-10">
-          <span>XGBoost / LightGBM / CatBoost Benchmark</span>
-          <span>PostgreSQL (Neon) Idempotent Persistence</span>
+        <div>
+          <div className="flex justify-between text-xs font-mono mb-1">
+            <span className="text-zinc-400">Thompson Posterior Beta(alpha={alpha}, beta={beta})</span>
+            <span className="text-purple-300 font-bold">{(masteryMean * 100).toFixed(1)}%</span>
+          </div>
+          <div className="h-2 rounded-full bg-zinc-900 overflow-hidden border border-zinc-800">
+            <motion.div
+              animate={{ width: `${Math.round(masteryMean * 100)}%` }}
+              transition={{ duration: 0.25 }}
+              className="h-full bg-purple-400"
+            />
+          </div>
         </div>
       </div>
 
-      <div className="text-[11px] font-mono text-zinc-400 flex items-center justify-between">
-        <span className="text-purple-300/90">Async FastAPI Microservices</span>
-        <span>Alembic Migrations</span>
+      {/* Interactive Response Simulator */}
+      <div className="grid grid-cols-2 gap-3">
+        <button
+          type="button"
+          onClick={() => handleSimulateAnswer(true)}
+          className="px-3 py-2 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25 text-xs font-mono transition-colors cursor-pointer"
+        >
+          Simulate Correct Answer
+        </button>
+        <button
+          type="button"
+          onClick={() => handleSimulateAnswer(false)}
+          className="px-3 py-2 rounded-lg bg-red-500/15 border border-red-500/40 text-red-300 hover:bg-red-500/25 text-xs font-mono transition-colors cursor-pointer"
+        >
+          Simulate Wrong Answer
+        </button>
       </div>
     </div>
   )
 }
 
-// ─────────────────────────────────────────────────────────────
-//  3. The Quantitative Sanctum (Northgate AI Terminal)
-// ─────────────────────────────────────────────────────────────
+interface QuantModel {
+  id: string
+  name: string
+  family: string
+  sharpe: string
+  rmse: string
+  fitBars: number[]
+  baseEquities: number
+}
+
+const QUANT_MODELS: QuantModel[] = [
+  { id: 'lstm', name: 'PyTorch LSTM', family: 'Sequential', sharpe: '1.84', rmse: '0.0214', fitBars: [72, 81, 86, 89], baseEquities: 58 },
+  { id: 'gru', name: 'PyTorch GRU', family: 'Sequential', sharpe: '1.79', rmse: '0.0228', fitBars: [70, 77, 84, 85], baseEquities: 54 },
+  { id: 'xgb', name: 'XGBoost', family: 'Gradient Boosted', sharpe: '1.92', rmse: '0.0196', fitBars: [78, 84, 91, 93], baseEquities: 64 },
+  { id: 'lgbm', name: 'LightGBM', family: 'Gradient Boosted', sharpe: '1.88', rmse: '0.0203', fitBars: [75, 83, 88, 90], baseEquities: 61 },
+]
+
+type SentimentRegime = 'bullish' | 'neutral' | 'defensive'
+
 export const QuantSanctumVisual: React.FC = () => {
+  const [selectedModelId, setSelectedModelId] = useState<string>('xgb')
+  const [sentiment, setSentiment] = useState<SentimentRegime>('neutral')
+
+  const model = QUANT_MODELS.find((m) => m.id === selectedModelId) || QUANT_MODELS[0]
+
+  const mptWeights = useMemo(() => {
+    const delta = sentiment === 'bullish' ? 12 : sentiment === 'defensive' ? -18 : 0
+    const equities = Math.max(25, Math.min(80, model.baseEquities + delta))
+    const hedged = 24
+    const cash = 100 - equities - hedged
+    return { equities, hedged, cash }
+  }, [model, sentiment])
+
   return (
-    <div className="glass-panel-dark relative rounded-2xl overflow-hidden p-5 sm:p-6 space-y-4">
-      <div className="flex items-center justify-between text-[11px] font-mono border-b border-white/[0.08] pb-3">
-        <div className="flex items-center gap-2.5">
-          <span className="w-2 h-2 rounded-full bg-orange-400" />
-          <span className="text-zinc-200 font-medium tracking-widest uppercase">
-            NORTHGATE AI · QUANTITATIVE TERMINAL
-          </span>
+    <div className="glass-panel-dark rounded-2xl border border-amber-500/25 p-5 sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-amber-300">
+          <Activity className="w-4 h-4" />
+          <span>Backtest &amp; Markowitz MPT Allocator</span>
         </div>
-        <div className="text-orange-400 font-medium">&lt;45ms P95 Latency</div>
+        <span className="text-[11px] font-mono text-zinc-400">API SLA: &lt;45 ms</span>
       </div>
 
-      <div className="relative h-48 sm:h-52 rounded-xl bg-[#050508]/90 border border-white/[0.07] p-4 font-mono text-xs flex flex-col justify-between overflow-hidden">
-        <div className="space-y-1 z-10">
-          <div className="flex justify-between text-[11px]">
-            <span className="text-zinc-100 font-semibold">8-MODEL TIME-SERIES BENCHMARK</span>
-            <span className="text-zinc-400">PyTorch LSTM · GRU · XGBoost</span>
-          </div>
-          <div className="text-[10px] text-zinc-500">
-            FinBERT Streaming News Sentiment Ablation: ACTIVE
-          </div>
-        </div>
+      {/* Model Selector Tabs */}
+      <div className="flex flex-wrap gap-2 mb-4">
+        {QUANT_MODELS.map((m) => (
+          <button
+            key={m.id}
+            type="button"
+            onClick={() => setSelectedModelId(m.id)}
+            className={`px-3 py-1.5 rounded-lg text-xs font-mono border transition-colors cursor-pointer ${
+              m.id === model.id
+                ? 'bg-amber-950/60 border-amber-500/50 text-amber-200'
+                : 'bg-zinc-950/70 border-zinc-800 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
+            }`}
+          >
+            {m.name}
+          </button>
+        ))}
+      </div>
 
-        <div className="relative h-16 flex items-end justify-between gap-3 z-10 px-2">
-          {[
-            { label: 'LSTM', val: 92, color: 'from-orange-600/70 to-orange-400' },
-            { label: 'GRU', val: 88, color: 'from-zinc-700 to-zinc-300' },
-            { label: 'XGB', val: 94, color: 'from-emerald-700/70 to-emerald-400' },
-            { label: 'MPT', val: 96, color: 'from-amber-600/70 to-amber-300' },
-          ].map((bar, idx) => (
-            <div key={bar.label} className="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
-              <motion.div
-                animate={{ height: [`${bar.val}%`, `${bar.val - 6}%`, `${bar.val}%`] }}
-                transition={{ repeat: Infinity, duration: 2.8, delay: idx * 0.25, ease: 'easeInOut' }}
-                className={`w-full bg-gradient-to-t ${bar.color} rounded-t-sm`}
-              />
-              <span className="text-[9px] text-zinc-400">{bar.label}</span>
+      {/* Multi-Horizon Directional Accuracy Bars */}
+      <div className="p-4 rounded-xl bg-zinc-950/80 border border-zinc-800 mb-4">
+        <div className="flex items-center justify-between text-xs font-mono text-zinc-400 mb-3">
+          <span>Horizon Fit Score ({model.family})</span>
+          <span className="text-emerald-400">Sharpe {model.sharpe} · RMSE {model.rmse}</span>
+        </div>
+        <div className="grid grid-cols-4 gap-3 items-end h-24">
+          {(['1D', '5D', '20D', '60D'] as const).map((horizon, idx) => (
+            <div key={horizon} className="flex flex-col items-center gap-1.5 h-full justify-end">
+              <span className="text-[10px] font-mono text-zinc-400">{model.fitBars[idx]}%</span>
+              <div className="w-full max-w-[44px] h-16 bg-zinc-900 rounded-t border border-zinc-800 flex items-end overflow-hidden">
+                <motion.div
+                  animate={{ height: `${model.fitBars[idx]}%` }}
+                  transition={{ duration: 0.3 }}
+                  className="w-full bg-gradient-to-t from-amber-600/80 to-amber-300"
+                />
+              </div>
+              <span className="text-[10px] font-mono text-zinc-500">{horizon}</span>
             </div>
           ))}
         </div>
+      </div>
 
-        <div className="flex justify-between text-[9px] text-zinc-500 z-10">
-          <span>Markowitz Sharpe Ratio Optimization</span>
-          <span>FastAPI + SQLite Multi-Tenancy</span>
+      {/* FinBERT Sentiment Conditioning */}
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+          <span className="text-zinc-400">FinBERT News Sentiment Overlay:</span>
+          <div className="flex gap-1.5">
+            {([
+              { id: 'bullish', label: 'Bullish (+0.38)' },
+              { id: 'neutral', label: 'Neutral (+0.04)' },
+              { id: 'defensive', label: 'Defensive (-0.29)' },
+            ] as const).map((s) => (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => setSentiment(s.id)}
+                className={`px-2 py-1 rounded text-[11px] border transition-colors cursor-pointer ${
+                  sentiment === s.id
+                    ? 'bg-orange-500/20 border-orange-500/50 text-orange-200'
+                    : 'bg-zinc-950 border-zinc-800 text-zinc-400 hover:text-zinc-200'
+                }`}
+              >
+                {s.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-3 gap-2 text-center">
+          <div className="p-2.5 rounded-lg bg-zinc-950/80 border border-zinc-800">
+            <div className="text-[10px] font-mono uppercase text-zinc-500">Growth Equities</div>
+            <div className="text-sm font-mono font-bold text-amber-300">{mptWeights.equities}%</div>
+          </div>
+          <div className="p-2.5 rounded-lg bg-zinc-950/80 border border-zinc-800">
+            <div className="text-[10px] font-mono uppercase text-zinc-500">Momentum Hedge</div>
+            <div className="text-sm font-mono font-bold text-zinc-200">{mptWeights.hedged}%</div>
+          </div>
+          <div className="p-2.5 rounded-lg bg-zinc-950/80 border border-zinc-800">
+            <div className="text-[10px] font-mono uppercase text-zinc-500">T-Bill Reserve</div>
+            <div className="text-sm font-mono font-bold text-emerald-400">{mptWeights.cash}%</div>
+          </div>
         </div>
       </div>
     </div>
   )
 }
 
-// ─────────────────────────────────────────────────────────────
-//  4. The Cursed Archives (PlaceMux ESCO Taxonomy & 7-Layer NLP)
-// ─────────────────────────────────────────────────────────────
-export const CursedArchivesVisual: React.FC = () => {
-  const [similarityScore, setSimilarityScore] = useState(98.4)
-  const [calculating, setCalculating] = useState(false)
+interface RoleRequirement {
+  id: string
+  title: string
+  escoSkills: string[]
+}
 
-  const recalculateSimilarity = () => {
-    setCalculating(true)
-    setTimeout(() => {
-      setSimilarityScore(Number((96.5 + Math.random() * 3.3).toFixed(1)))
-      setCalculating(false)
-    }, 550)
+const ROLE_TARGETS: RoleRequirement[] = [
+  {
+    id: 'cv',
+    title: 'Computer Vision Engineer',
+    escoSkills: ['PyTorch', 'YOLOv8s', 'ONNX Runtime', 'OpenCV', 'FastAPI'],
+  },
+  {
+    id: 'ml',
+    title: 'Applied ML Backend Engineer',
+    escoSkills: ['PyTorch', 'FastAPI', 'PostgreSQL', 'XGBoost', 'Docker'],
+  },
+]
+
+const ALL_ESCO_NODES = ['PyTorch', 'YOLOv8s', 'ONNX Runtime', 'OpenCV', 'FastAPI', 'PostgreSQL', 'XGBoost', 'Docker']
+
+export const CursedArchivesVisual: React.FC = () => {
+  const [roleIdx, setRoleIdx] = useState(0)
+  const [candidateSkills, setCandidateSkills] = useState<string[]>([
+    'PyTorch',
+    'YOLOv8s',
+    'ONNX Runtime',
+    'FastAPI',
+    'PostgreSQL',
+  ])
+
+  const target = ROLE_TARGETS[roleIdx]
+  const matched = target.escoSkills.filter((s) => candidateSkills.includes(s))
+  const missing = target.escoSkills.filter((s) => !candidateSkills.includes(s))
+  const scorePct = Math.round((matched.length / target.escoSkills.length) * 100)
+
+  const toggleSkill = (skill: string) => {
+    setCandidateSkills((prev) =>
+      prev.includes(skill) ? prev.filter((item) => item !== skill) : [...prev, skill],
+    )
   }
 
   return (
-    <div className="glass-panel-dark relative rounded-2xl overflow-hidden p-5 sm:p-6 space-y-4">
-      <div className="flex items-center justify-between text-[11px] font-mono border-b border-white/[0.08] pb-3">
-        <div className="flex items-center gap-2.5">
-          <span className="w-2 h-2 rounded-full bg-cyan-400" />
-          <span className="text-zinc-200 font-medium tracking-widest uppercase">
-            PLACEMUX · ESCO ONTOLOGY · 7-LAYER ALIGNMENT
-          </span>
+    <div className="glass-panel-dark rounded-2xl border border-emerald-500/25 p-5 sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-emerald-300">
+          <Layers className="w-4 h-4" />
+          <span>Interactive ESCO Semantic Matcher</span>
         </div>
-        <div className="text-cyan-300 font-medium">Zero Regex Rejections</div>
+        <div className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-400">
+          <Terminal className="w-3.5 h-3.5 text-emerald-400" />
+          <span>Zero-Regex Pipeline</span>
+        </div>
       </div>
 
-      <div className="relative h-52 sm:h-56 rounded-xl bg-[#050508]/90 border border-white/[0.07] p-4 font-mono text-xs flex flex-col justify-between overflow-hidden">
-        <div className="flex justify-between items-start z-10">
-          <div>
-            <div className="text-xs font-mono text-zinc-100 font-semibold flex items-center gap-2">
-              <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
-              <span>SEMANTIC ALIGNMENT: <span className="text-cyan-300">{similarityScore}%</span></span>
-            </div>
-            <div className="text-[10px] text-zinc-500 font-mono mt-0.5">
-              ESCO Multilingual Hierarchy · Cosine Vector Embeddings
-            </div>
-          </div>
+      {/* Role Selector */}
+      <div className="flex flex-wrap gap-2 mb-4">
+        {ROLE_TARGETS.map((role, idx) => (
           <button
-            onClick={recalculateSimilarity}
-            className="px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-zinc-100 border border-white/15 hover:border-cyan-400/50 text-[10px] font-mono font-medium cursor-pointer transition-all active:scale-95 flex items-center gap-1.5"
+            key={role.id}
+            type="button"
+            onClick={() => setRoleIdx(idx)}
+            className={`px-3 py-1.5 rounded-lg text-xs font-mono border transition-colors cursor-pointer ${
+              idx === roleIdx
+                ? 'bg-emerald-950/60 border-emerald-500/50 text-emerald-200'
+                : 'bg-zinc-950/70 border-zinc-800 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
+            }`}
           >
-            <Cpu className={`w-3 h-3 text-cyan-400 transition-transform duration-500 ${calculating ? 'rotate-180' : ''}`} />
-            <span>{calculating ? 'Evaluating...' : 'Re-Index Graph'}</span>
+            Target: {role.title}
           </button>
-        </div>
+        ))}
+      </div>
 
-        <div className="relative h-20 flex items-center justify-around gap-2.5 z-10 px-1">
-          {[
-            { label: 'PyTorch ML', level: 'Core Node', dot: 'bg-orange-400' },
-            { label: 'ESCO Graph', level: 'Taxonomy', dot: 'bg-cyan-400' },
-            { label: 'Gemini API', level: 'Entity LLM', dot: 'bg-purple-400' },
-            { label: 'Scikit Vector', level: 'Embeddings', dot: 'bg-emerald-400' },
-          ].map((node, i) => (
-            <motion.div
-              key={node.label}
-              animate={{ y: [0, -3, 0] }}
-              transition={{ repeat: Infinity, duration: 3.2, delay: i * 0.35, ease: 'easeInOut' }}
-              className="p-2.5 rounded-xl border border-white/10 bg-white/[0.03] text-center flex-1 max-w-[125px]"
-            >
-              <div className="flex items-center justify-center gap-1.5 mb-0.5">
-                <span className={`w-1.5 h-1.5 rounded-full ${node.dot}`} />
-                <div className="text-[10px] font-semibold text-zinc-100 truncate">{node.label}</div>
-              </div>
-              <div className="text-[9px] text-zinc-500 truncate">{node.level}</div>
-            </motion.div>
-          ))}
+      {/* Toggle Candidate Graph Nodes */}
+      <div className="mb-4">
+        <div className="text-[11px] font-mono text-zinc-400 mb-2">
+          Toggle candidate skills to compute semantic ontology alignment:
         </div>
-
-        <div className="flex justify-between text-[9px] text-zinc-500 z-10">
-          <span>Candidate Resume Parsing (PDF / DOCX)</span>
-          <span>Confidence: High</span>
+        <div className="flex flex-wrap gap-1.5">
+          {ALL_ESCO_NODES.map((skill) => {
+            const active = candidateSkills.includes(skill)
+            return (
+              <button
+                key={skill}
+                type="button"
+                onClick={() => toggleSkill(skill)}
+                className={`px-2.5 py-1 rounded-md text-[11px] font-mono border transition-colors cursor-pointer ${
+                  active
+                    ? 'bg-emerald-500/20 border-emerald-500/50 text-emerald-200'
+                    : 'bg-zinc-950 border-zinc-800 text-zinc-500 hover:text-zinc-300'
+                }`}
+              >
+                {skill}
+              </button>
+            )
+          })}
         </div>
       </div>
 
-      <div className="text-[11px] font-mono text-zinc-400 flex items-center justify-between">
-        <span className="text-cyan-300/90">Production Candidate Alignment Engine</span>
-        <span>Built for Real Talent Workflows</span>
+      {/* Score & Gap Analysis Readout */}
+      <div className="p-4 rounded-xl bg-zinc-950/80 border border-zinc-800 space-y-3">
+        <div className="flex items-center justify-between text-xs font-mono">
+          <span className="text-zinc-400">Semantic Ontology Match</span>
+          <span className="text-emerald-400 font-bold text-sm">{scorePct}%</span>
+        </div>
+        <div className="h-2.5 rounded-full bg-zinc-900 overflow-hidden border border-zinc-800">
+          <motion.div
+            animate={{ width: `${scorePct}%` }}
+            transition={{ duration: 0.25 }}
+            className="h-full bg-gradient-to-r from-emerald-600 to-teal-400"
+          />
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[11px] font-mono pt-1">
+          <div>
+            <span className="text-emerald-400 block mb-1">Matched ESCO Edges ({matched.length}):</span>
+            <span className="text-zinc-300">{matched.length > 0 ? matched.join(', ') : 'None'}</span>
+          </div>
+          <div>
+            <span className="text-amber-300 block mb-1">Detected Skill Gaps ({missing.length}):</span>
+            <span className="text-zinc-400">{missing.length > 0 ? missing.join(', ') : 'Full role parity'}</span>
+          </div>
+        </div>
       </div>
     </div>
   )

@@ -1,14 +1,11 @@
 import React from 'react'
 import { motion } from 'framer-motion'
 import {
-  ArrowLeft,
-  ArrowRight,
   Award,
   GraduationCap,
   Download,
   CheckCircle2,
   Calendar,
-  ExternalLink,
   ShieldCheck,
   BookOpen,
 } from 'lucide-react'
@@ -31,19 +28,19 @@ export const CitadelRealm: React.FC<CitadelRealmProps> = ({ onBack, onNext }) =>
         className="flex items-center justify-between border-b border-white/[0.08] pb-4"
       >
         <button
+          type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-white transition-colors cursor-pointer"
+          className="px-3.5 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-xs font-mono text-zinc-300 hover:text-white transition-colors cursor-pointer"
         >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Return to Overview</span>
+          Back to World Hub
         </button>
 
         <button
+          type="button"
           onClick={onNext}
-          className="inline-flex items-center gap-2 text-xs font-mono text-orange-300 hover:text-orange-200 transition-colors cursor-pointer"
+          className="px-3.5 py-1.5 rounded-full bg-orange-500/10 hover:bg-orange-500/20 border border-orange-500/30 text-xs font-mono text-orange-300 hover:text-orange-200 transition-colors cursor-pointer"
         >
-          <span>Next: 07 · Contact &amp; Resume</span>
-          <ArrowRight className="w-4 h-4" />
+          Next Chamber: 07 · Contact &amp; Resume
         </button>
       </motion.div>
 
@@ -165,13 +162,12 @@ export const CitadelRealm: React.FC<CitadelRealmProps> = ({ onBack, onNext }) =>
                 </span>
                 <a
                   href={cert.link}
-                  download={cert.link.endsWith('.pdf')}
+                  download={cert.link.endsWith('.pdf') ? 'Sahil_Agarwal_AI_Engineer_Resume.pdf' : undefined}
                   target={cert.link.startsWith('http') ? '_blank' : '_self'}
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-xs font-mono text-orange-300 hover:text-white font-medium transition-colors"
                 >
-                  <span>{cert.link.endsWith('.pdf') ? 'Download PDF' : 'Verify Credential'}</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
+                  <span>{cert.link.endsWith('.pdf') ? 'Download PDF' : 'View Profile & Repos'}</span>
                 </a>
               </div>
             </CardTilt>
@@ -199,7 +195,7 @@ export const CitadelRealm: React.FC<CitadelRealmProps> = ({ onBack, onNext }) =>
 
         <a
           href="/Sahil_Agarwal_AI_Engineer_Resume.pdf"
-          download
+          download="Sahil_Agarwal_AI_Engineer_Resume.pdf"
           className="px-6 py-2.5 rounded-full bg-white text-zinc-950 hover:bg-orange-400 font-mono font-semibold text-xs uppercase tracking-wider flex items-center gap-2 cursor-pointer shrink-0 transition-colors active:scale-95"
         >
           <Download className="w-4 h-4" />

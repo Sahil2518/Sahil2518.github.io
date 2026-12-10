@@ -1,6 +1,6 @@
 import React from 'react'
 import { motion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, Activity, Database, Calendar, MapPin } from 'lucide-react'
+import { Activity, Database, Calendar, MapPin } from 'lucide-react'
 import { PsychometricCryptVisual } from '../components/ThemedVisualDioramas'
 import { MaskedReveal, EDITORIAL_EASE } from '../components/EffectsPrimitives'
 import { CardTilt } from '../components/CardTilt'
@@ -20,19 +20,19 @@ export const MeetmuxRealm: React.FC<MeetmuxRealmProps> = ({ onBack, onNext }) =>
         className="flex items-center justify-between border-b border-white/[0.08] pb-4"
       >
         <button
+          type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-white transition-colors cursor-pointer"
+          className="px-3.5 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-xs font-mono text-zinc-300 hover:text-white transition-colors cursor-pointer"
         >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Return to Overview</span>
+          Back to World Hub
         </button>
 
         <button
+          type="button"
           onClick={onNext}
-          className="inline-flex items-center gap-2 text-xs font-mono text-orange-300 hover:text-orange-200 transition-colors cursor-pointer"
+          className="px-3.5 py-1.5 rounded-full bg-orange-500/10 hover:bg-orange-500/20 border border-orange-500/30 text-xs font-mono text-orange-300 hover:text-orange-200 transition-colors cursor-pointer"
         >
-          <span>Next: 03 · Northgate AI Quant Terminal</span>
-          <ArrowRight className="w-4 h-4" />
+          Next Chamber: 03 · Northgate AI Quant Terminal
         </button>
       </motion.div>
 

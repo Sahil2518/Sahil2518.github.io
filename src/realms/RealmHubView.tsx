@@ -1,19 +1,6 @@
 import React from 'react'
 import { motion } from 'framer-motion'
-import {
-  Eye,
-  Activity,
-  Zap,
-  Bot,
-  Sparkles,
-  Award,
-  Send,
-  ArrowRight,
-  ArrowUpRight,
-  Compass,
-} from 'lucide-react'
-import { CardTilt } from '../components/CardTilt'
-import { MagneticWrapper, MaskedReveal, EDITORIAL_EASE } from '../components/EffectsPrimitives'
+import { MaskedReveal, EDITORIAL_EASE } from '../components/EffectsPrimitives'
 
 export type RealmId =
   | 'hub'
@@ -27,250 +14,194 @@ export type RealmId =
 
 interface RealmHubViewProps {
   onSelectRealm: (realm: RealmId) => void
-  fxEnabled?: boolean
 }
 
-interface RealmCard {
+interface ChamberDoor {
   id: RealmId
-  zoneNumber: string
+  number: string
   title: string
   subtitle: string
   contextLabel: string
-  icon: React.ReactNode
-  stats: string
-  tags: string[]
+  metrics: string
   accentDot: string
+  roomType: string
 }
 
-export const RealmHubView: React.FC<RealmHubViewProps> = ({
-  onSelectRealm,
-  fxEnabled = true,
-}) => {
-  const realms: RealmCard[] = [
+export const RealmHubView: React.FC<RealmHubViewProps> = ({ onSelectRealm }) => {
+  const chambers: ChamberDoor[] = [
     {
       id: 'trebirth',
-      zoneNumber: '01',
+      number: '01',
       title: 'DeadChickDetector — Trebirth',
-      subtitle: 'Industrial Edge CV & Mortality Detection Pipeline',
-      contextLabel: 'Trebirth Pvt. Ltd · Computer Vision Internship',
-      icon: <Eye className="w-5 h-5 text-zinc-200 group-hover:text-orange-400 transition-colors" />,
-      stats: '96.20% F1 · INT8 ONNX / TFLite · Official LOR',
-      tags: ['YOLOv8s', 'Roboflow HSV', 'Edge AI', 'Trebirth'],
+      subtitle: 'Industrial edge computer vision and poultry mortality detection pipeline.',
+      contextLabel: 'Trebirth Pvt. Ltd · Computer Vision Intern',
+      metrics: '96.20% F1 · INT8 ONNX / TFLite · Official LOR',
       accentDot: 'bg-emerald-400',
+      roomType: 'Enter Interior Lab',
     },
     {
       id: 'meetmux',
-      zoneNumber: '02',
+      number: '02',
       title: 'Adaptive Exam Engine — Meetmux',
-      subtitle: 'Adaptive Testing Engines & Latent Trait Estimation',
-      contextLabel: 'Meetmux · AI Intern — Intelligent Exam Portal',
-      icon: <Activity className="w-5 h-5 text-zinc-200 group-hover:text-orange-400 transition-colors" />,
-      stats: 'Thompson Sampling · 2PL IRT · Neon PostgreSQL',
-      tags: ['FastAPI', 'Alembic', 'XGBoost', 'Meetmux'],
+      subtitle: 'Dynamic testing engine built with Thompson Sampling Bandits and 2PL IRT.',
+      contextLabel: 'Meetmux · AI Intern',
+      metrics: 'Thompson Sampling · 2PL IRT · Neon PostgreSQL',
       accentDot: 'bg-purple-400',
+      roomType: 'Enter Testing Chamber',
     },
     {
       id: 'northgate',
-      zoneNumber: '03',
+      number: '03',
       title: 'Northgate AI Quant Terminal',
-      subtitle: 'Equity Forecasting & Markowitz Portfolio Terminal',
-      contextLabel: 'Quantitative Finance · Multi-Model Architecture',
-      icon: <Zap className="w-5 h-5 text-zinc-200 group-hover:text-orange-400 transition-colors" />,
-      stats: '<45ms P95 · 8-Model Benchmark · PyTorch LSTM',
-      tags: ['Markowitz MPT', 'FinBERT', 'FastAPI', 'SQLite'],
+      subtitle: '8-model equity forecasting benchmark with Markowitz portfolio optimization.',
+      contextLabel: 'Quantitative Finance · PyTorch & FastAPI',
+      metrics: '<45ms P95 · 8 Models · FinBERT Sentiment',
       accentDot: 'bg-orange-400',
+      roomType: 'Enter Trading Terminal',
     },
     {
       id: 'placemux',
-      zoneNumber: '04',
+      number: '04',
       title: 'PlaceMux Candidate Matcher',
-      subtitle: '7-Layer Semantic Matching & ESCO Skill Taxonomy',
-      contextLabel: 'NLP & Knowledge Graphs · Ontology Alignment',
-      icon: <Bot className="w-5 h-5 text-zinc-200 group-hover:text-orange-400 transition-colors" />,
-      stats: 'Zero Regex Rejections · ESCO Graph · Gemini API',
-      tags: ['NLP', 'Ontology Graph', 'Scikit-learn', 'PlaceMux'],
+      subtitle: '7-layer semantic resume-job matching powered by the ESCO taxonomy graph.',
+      contextLabel: 'NLP & Knowledge Graphs · Gemini API',
+      metrics: 'Zero Regex Rejections · ESCO Graph Alignment',
       accentDot: 'bg-cyan-400',
+      roomType: 'Enter Forest Archives',
     },
     {
       id: 'skills',
-      zoneNumber: '05',
+      number: '05',
       title: 'Technical Skills & Stack',
-      subtitle: 'Complete Technical Competence & Proof-of-Work Matrix',
-      contextLabel: 'Core Frameworks · Runtimes & Infrastructure',
-      icon: <Sparkles className="w-5 h-5 text-zinc-200 group-hover:text-orange-400 transition-colors" />,
-      stats: 'PyTorch · OpenCV · ONNX · FastAPI · Docker',
-      tags: ['AI / ML', 'Edge Runtime', 'Backend', 'Toolsets'],
+      subtitle: 'Complete production-verified stack across AI, edge runtimes, and backends.',
+      contextLabel: 'Core Engineering Capabilities',
+      metrics: 'PyTorch · YOLOv8s · ONNX · FastAPI · Docker',
       accentDot: 'bg-amber-400',
+      roomType: 'Enter Stack Codex',
     },
     {
       id: 'citadel',
-      zoneNumber: '06',
+      number: '06',
       title: 'Education, Certs & LOR',
-      subtitle: 'Academic Standing, Cloud Certifications & Executive Honors',
-      contextLabel: "VIT-AP '27 · Oracle OCI GenAI · Trebirth LOR",
-      icon: <Award className="w-5 h-5 text-zinc-200 group-hover:text-orange-400 transition-colors" />,
-      stats: "VIT-AP '27 · Oracle OCI GenAI · Trebirth LOR",
-      tags: ['B.Tech AI/ML', 'OCI Certified', 'Executive LOR'],
+      subtitle: 'Final-year B.Tech AI/ML standing, Oracle Cloud GenAI cert, and Trebirth LOR.',
+      contextLabel: "VIT-AP '27 · Official Honors",
+      metrics: "VIT-AP '27 · OCI GenAI · Executive LOR",
       accentDot: 'bg-rose-400',
+      roomType: 'Enter Honors Hall',
     },
   ]
 
   return (
-    <div className="space-y-14 py-8 overflow-visible">
-      {/* Editorial Realm Hub Header */}
-      <div className="text-center space-y-4 max-w-2xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.2 }}
-          transition={{ duration: 0.6, ease: EDITORIAL_EASE }}
-          className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#09070d]/70 border border-white/10 text-[11px] font-mono tracking-[0.2em] uppercase text-zinc-300 backdrop-blur-md"
+    <div className="space-y-10 py-6">
+      {/* Clean Hub Header */}
+      <div className="text-center space-y-3 max-w-xl mx-auto">
+        <motion.p
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
+          className="text-[11px] font-mono tracking-[0.24em] uppercase text-zinc-400"
         >
-          <Compass className="w-3.5 h-3.5 text-orange-400" />
-          <span>Interactive Portfolio · Select Any Work to Inspect</span>
-        </motion.div>
+          Inside the World · Choose a Chamber
+        </motion.p>
 
-        <h1 className="text-4xl sm:text-6xl font-bold text-white tracking-tight leading-[1.06]">
+        <h1 className="text-3xl sm:text-5xl font-bold text-white tracking-tight leading-[1.08]">
           <MaskedReveal immediate>
             <span>The World of </span>
-            <span className="font-serif-editorial italic font-normal text-5xl sm:text-7xl bg-gradient-to-r from-orange-300 via-amber-200 to-orange-400 bg-clip-text text-transparent text-shimmer pr-1 pb-1 inline-block">
+            <span className="font-serif-editorial italic font-normal text-4xl sm:text-6xl bg-gradient-to-r from-orange-300 via-amber-200 to-orange-400 bg-clip-text text-transparent text-shimmer pr-1 pb-1 inline-block">
               Sahil Agarwal
             </span>
           </MaskedReveal>
         </h1>
 
         <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.2 }}
-          transition={{ duration: 0.65, delay: 0.08, ease: EDITORIAL_EASE }}
-          className="text-xs sm:text-sm text-zinc-300/90 leading-relaxed font-normal"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.1, ease: EDITORIAL_EASE }}
+          className="text-xs sm:text-sm text-zinc-300/90 leading-relaxed"
         >
-          Final-year Computer Science undergrad at VIT-AP ('27) specializing in AI &amp; Machine Learning. Explore each card below to interact with live telemetry demos, benchmark metrics, and production architecture.
+          Final-year Computer Science undergrad at VIT-AP ('27). Select any project or section to step directly inside it.
         </motion.p>
       </div>
 
-      {/* Grid of Clear Project & Work Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        {realms.map((realm, index) => {
-          const fromLeft = index % 2 === 0
-          return (
-            <motion.div
-              key={realm.id}
-              initial={{ opacity: 0, y: 24, x: fromLeft ? -14 : 14 }}
-              whileInView={{ opacity: 1, y: 0, x: 0 }}
-              viewport={{ once: false, amount: 0.14 }}
-              transition={{
-                duration: 0.65,
-                delay: (index % 3) * 0.06,
-                ease: EDITORIAL_EASE,
-              }}
-              className="h-full"
-            >
-              <CardTilt
-                onClick={() => onSelectRealm(realm.id)}
-                glareColor="rgba(255, 255, 255, 0.055)"
-                borderGlowColor="rgba(251, 146, 60, 0.42)"
-                maxTilt={3.5}
-                disabled={!fxEnabled}
-                className="glass-panel-dark h-full rounded-2xl p-6 cursor-pointer group"
-              >
-                <div className="space-y-4">
-                  {/* Minimalist Top Bar */}
-                  <div className="flex items-center justify-between">
-                    <div className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center group-hover:border-orange-400/40 transition-colors">
-                      {realm.icon}
-                    </div>
-                    <div className="flex items-center gap-2 text-[10px] font-mono tracking-[0.18em] uppercase text-zinc-400">
-                      <span className={`w-1.5 h-1.5 rounded-full ${realm.accentDot}`} />
-                      <span>0{realm.zoneNumber.replace(/^0/, '')}</span>
-                    </div>
-                  </div>
-
-                  {/* Title & Context */}
-                  <div>
-                    <h3 className="text-base sm:text-lg font-semibold text-zinc-100 group-hover:text-white transition-colors">
-                      {realm.title}
-                    </h3>
-                    <div className="text-[11px] font-mono text-zinc-400 mt-0.5">
-                      {realm.contextLabel}
-                    </div>
-                  </div>
-
-                  {/* Subtitle */}
-                  <p className="text-xs text-zinc-300/90 leading-relaxed font-normal">
-                    {realm.subtitle}
-                  </p>
-
-                  {/* Key Stat Line */}
-                  <div className="px-3 py-2 rounded-lg bg-black/45 border border-white/[0.06] text-[11px] font-mono text-zinc-300 flex items-center justify-between">
-                    <span className="leading-snug">{realm.stats}</span>
-                  </div>
-
-                  {/* Clean Metadata Tags */}
-                  <div className="flex flex-wrap gap-1.5 pt-0.5">
-                    {realm.tags.map((t) => (
-                      <span
-                        key={t}
-                        className="text-[10px] font-mono text-zinc-400 bg-white/[0.03] border border-white/[0.06] px-2 py-0.5 rounded-md group-hover:border-white/15 transition-colors"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Subtle Action Footer */}
-                <div className="pt-4 mt-5 border-t border-white/[0.07] flex items-center justify-between text-xs font-mono">
-                  <span className="text-zinc-400 group-hover:text-orange-300 transition-colors">
-                    Open Details
-                  </span>
-                  <ArrowUpRight className="w-4 h-4 text-zinc-500 group-hover:text-orange-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-                </div>
-              </CardTilt>
-            </motion.div>
-          )
-        })}
-      </div>
-
-      {/* Contact & Resume Banner */}
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: false, amount: 0.14 }}
-        transition={{ duration: 0.65, ease: EDITORIAL_EASE }}
-      >
-        <CardTilt
-          onClick={() => onSelectRealm('contact')}
-          glareColor="rgba(255, 255, 255, 0.055)"
-          borderGlowColor="rgba(251, 146, 60, 0.42)"
-          maxTilt={2.5}
-          disabled={!fxEnabled}
-          className="glass-panel-dark p-6 sm:p-8 rounded-2xl cursor-pointer group"
-        >
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
-            <div className="space-y-1.5">
-              <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.2em] text-orange-400">
-                <Send className="w-3.5 h-3.5" />
-                <span>07 · Contact &amp; Resume</span>
+      {/* 6 Chamber Doorways (Zero Emojis, Zero Arrows, Smooth Hover Scale) */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        {chambers.map((chamber, index) => (
+          <motion.button
+            key={chamber.id}
+            type="button"
+            onClick={() => onSelectRealm(chamber.id)}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.12 }}
+            transition={{
+              duration: 0.55,
+              delay: (index % 3) * 0.06,
+              ease: EDITORIAL_EASE,
+            }}
+            whileHover={{ scale: 1.018, y: -3 }}
+            whileTap={{ scale: 0.985 }}
+            className="glass-panel-dark text-left rounded-2xl p-6 cursor-pointer group flex flex-col justify-between gap-4 h-full focus:outline-none focus:ring-1 focus:ring-orange-400/50"
+          >
+            <div className="space-y-3">
+              <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400">
+                <span className="flex items-center gap-2">
+                  <span className={`w-1.5 h-1.5 rounded-full ${chamber.accentDot}`} />
+                  <span>{chamber.number}</span>
+                </span>
+                <span className="text-zinc-500 group-hover:text-orange-300 transition-colors">
+                  {chamber.roomType}
+                </span>
               </div>
-              <h3 className="text-xl font-semibold text-white group-hover:text-orange-200 transition-colors">
-                Ready to Build Together? Direct Inquiries &amp; Resume Download
-              </h3>
-              <p className="text-xs text-zinc-400 font-mono">
-                Available for Summer / Fall 2026 AI &amp; ML Engineering Internships and Research Collaborations
+
+              <div>
+                <h2 className="text-base sm:text-lg font-semibold text-white group-hover:text-orange-200 transition-colors">
+                  {chamber.title}
+                </h2>
+                <p className="text-[11px] font-mono text-zinc-400 mt-0.5">
+                  {chamber.contextLabel}
+                </p>
+              </div>
+
+              <p className="text-xs text-zinc-300/90 leading-relaxed font-normal">
+                {chamber.subtitle}
               </p>
             </div>
 
-            <MagneticWrapper strength={0.18}>
-              <button className="px-5 py-2.5 rounded-full bg-white text-zinc-950 group-hover:bg-orange-400 font-mono font-semibold text-xs uppercase tracking-wider transition-colors flex items-center gap-2 shrink-0 cursor-pointer">
-                <span>Contact</span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-              </button>
-            </MagneticWrapper>
+            <div className="pt-3 border-t border-white/[0.07] text-[11px] font-mono text-zinc-300">
+              {chamber.metrics}
+            </div>
+          </motion.button>
+        ))}
+      </div>
+
+      {/* Contact & Resume Doorway */}
+      <motion.button
+        type="button"
+        onClick={() => onSelectRealm('contact')}
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: false, amount: 0.12 }}
+        transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
+        whileHover={{ scale: 1.01, y: -2 }}
+        whileTap={{ scale: 0.99 }}
+        className="w-full text-left glass-panel-dark p-6 rounded-2xl cursor-pointer group flex flex-col sm:flex-row sm:items-center justify-between gap-4 focus:outline-none focus:ring-1 focus:ring-orange-400/50"
+      >
+        <div className="space-y-1">
+          <div className="text-[10px] font-mono uppercase tracking-[0.22em] text-orange-300">
+            07 · Contact &amp; Resume
           </div>
-        </CardTilt>
-      </motion.div>
+          <h3 className="text-lg font-semibold text-white group-hover:text-orange-200 transition-colors">
+            Direct Inquiries, Social Links &amp; Verified Resume
+          </h3>
+          <p className="text-xs text-zinc-400 font-mono">
+            Available for Summer / Fall 2026 AI &amp; ML Engineering Roles and Internships
+          </p>
+        </div>
+
+        <span className="px-5 py-2.5 rounded-full bg-white text-zinc-950 group-hover:bg-orange-400 font-mono font-semibold text-xs uppercase tracking-wider transition-colors self-start sm:self-center shrink-0">
+          Enter Contact
+        </span>
+      </motion.button>
     </div>
   )
 }

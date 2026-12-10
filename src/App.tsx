@@ -89,11 +89,30 @@ export const App: React.FC = () => {
   const [activeRealm, setActiveRealm] = useState<RealmId>('hub')
   const [transitionDir, setTransitionDir] = useState<TransitionDir>('enter')
   const [showScrollTop, setShowScrollTop] = useState(false)
+  const [openingRoomId, setOpeningRoomId] = useState<RealmId | null>(null)
   const [doorTarget, setDoorTarget] = useState<DoorTransitionTarget | null>(null)
   const [hauntedIntensity, setHauntedIntensity] = useState<HauntedIntensity>('ambient')
   const [pulseNonce, setPulseNonce] = useState<number>(0)
+
+  const mainRef = useRef<HTMLElement | null>(null)
+  const overlayTimerRef = useRef<number | null>(null)
   const swapTimerRef = useRef<number | null>(null)
   const endTimerRef = useRef<number | null>(null)
+
+  const clearTransitionTimers = () => {
+    if (overlayTimerRef.current) {
+      window.clearTimeout(overlayTimerRef.current)
+      overlayTimerRef.current = null
+    }
+    if (swapTimerRef.current) {
+      window.clearTimeout(swapTimerRef.current)
+      swapTimerRef.current = null
+    }
+    if (endTimerRef.current) {
+      window.clearTimeout(endTimerRef.current)
+      endTimerRef.current = null
+    }
+  }
 
   useEffect(() => {
     const handleScroll = () => {
@@ -102,49 +121,86 @@ export const App: React.FC = () => {
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => {
       window.removeEventListener('scroll', handleScroll)
-      if (swapTimerRef.current) window.clearTimeout(swapTimerRef.current)
-      if (endTimerRef.current) window.clearTimeout(endTimerRef.current)
+      clearTransitionTimers()
     }
   }, [])
+
+  const focusRoomContainer = () => {
+    window.requestAnimationFrame(() => {
+      mainRef.current?.focus({ preventScroll: true })
+    })
+  }
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
-  const navigateToRealm = (realm: RealmId) => {
+  const navigateToRealm = (realm: RealmId, options?: { fromHall?: boolean }) => {
     if (realm === activeRealm) {
       window.scrollTo({ top: 0, behavior: 'smooth' })
       return
     }
 
-    if (swapTimerRef.current) window.clearTimeout(swapTimerRef.current)
-    if (endTimerRef.current) window.clearTimeout(endTimerRef.current)
-
     if (realm === 'hub') {
+      clearTransitionTimers()
+      setOpeningRoomId(null)
       setDoorTarget(null)
       setTransitionDir('exit')
-      setActiveRealm(realm)
+      setActiveRealm('hub')
       window.scrollTo({ top: 0, behavior: 'auto' })
+      focusRoomContainer()
       return
     }
 
+    // Avoid interrupting an active door swing unless escaping back to Manor Hall
+    if (openingRoomId || doorTarget) return
+
+    clearTransitionTimers()
+
     const roomMeta = ROOM_DIRECTORY.find((r) => r.id === realm)
-    setDoorTarget({
+    const nextTarget: DoorTransitionTarget = {
       number: roomMeta?.roomLabel ?? 'Room',
       title: roomMeta?.title ?? 'Interior',
+      subtitle: roomMeta?.subtitle,
       accentHex: roomMeta?.accentHex ?? '#fb923c',
-    })
+      initialSwingDeg: options?.fromHall ? 34 : 0,
+    }
 
-    // Swap active room underneath while the 3D doorway is swung open
+    if (options?.fromHall) {
+      // Stage 1: clicked oak door right in Manor Hall drops handle & swings open in place
+      setOpeningRoomId(realm)
+
+      overlayTimerRef.current = window.setTimeout(() => {
+        setDoorTarget({ ...nextTarget, initialSwingDeg: 28 })
+      }, 480)
+
+      swapTimerRef.current = window.setTimeout(() => {
+        setTransitionDir('enter')
+        setActiveRealm(realm)
+        window.scrollTo({ top: 0, behavior: 'auto' })
+        focusRoomContainer()
+      }, 1050)
+
+      endTimerRef.current = window.setTimeout(() => {
+        setDoorTarget(null)
+        setOpeningRoomId(null)
+      }, 1540)
+      return
+    }
+
+    // Direct entry from inside another room or Navbar: full 3D closed -> open -> step inside sequence
+    setDoorTarget(nextTarget)
+
     swapTimerRef.current = window.setTimeout(() => {
       setTransitionDir('enter')
       setActiveRealm(realm)
       window.scrollTo({ top: 0, behavior: 'auto' })
-    }, 440)
+      focusRoomContainer()
+    }, 1020)
 
     endTimerRef.current = window.setTimeout(() => {
       setDoorTarget(null)
-    }, 860)
+    }, 1480)
   }
 
   const room = ROOM_ATMOSPHERE[activeRealm]
@@ -173,6 +229,7 @@ export const App: React.FC = () => {
               setTransitionDir('enter')
               setActiveRealm('hub')
               setHasEntered(true)
+              focusRoomContainer()
             }}
           />
         )}
@@ -180,9 +237,13 @@ export const App: React.FC = () => {
 
       {hasEntered && (
         <>
-          <Navbar currentRealm={activeRealm} onSelectRealm={navigateToRealm} />
+          <Navbar currentRealm={activeRealm} onSelectRealm={(realm) => navigateToRealm(realm)} />
 
-          <main className="w-full max-w-6xl 2xl:max-w-7xl mx-auto px-3 sm:px-6 md:px-10 pt-20 sm:pt-24 pb-20 sm:pb-28 relative z-10">
+          <main
+            ref={mainRef}
+            tabIndex={-1}
+            className="w-full max-w-6xl 2xl:max-w-7xl mx-auto px-3 sm:px-6 md:px-10 pt-20 sm:pt-24 pb-20 sm:pb-28 relative z-10 focus:outline-none"
+          >
             <AnimatePresence mode="wait" custom={transitionDir}>
               <motion.div
                 key={activeRealm}
@@ -195,7 +256,8 @@ export const App: React.FC = () => {
               >
                 {activeRealm === 'hub' && (
                   <RealmHubView
-                    onSelectRealm={navigateToRealm}
+                    onSelectRealm={(realm) => navigateToRealm(realm, { fromHall: true })}
+                    openingRoomId={openingRoomId}
                     intensity={hauntedIntensity}
                     onToggleIntensity={() =>
                       setHauntedIntensity((prev) => (prev === 'ambient' ? 'surge' : 'ambient'))
@@ -267,7 +329,7 @@ export const App: React.FC = () => {
             </AnimatePresence>
 
             <footer className="pt-10 sm:pt-12 mt-12 sm:mt-16 border-t border-zinc-900 flex flex-col md:flex-row items-center justify-between gap-3 text-[11px] text-zinc-500 font-mono text-center md:text-left">
-              <div>Sahil Agarwal · VIT-AP '27 · AI &amp; ML Engineer</div>
+              <div>Sahil Agarwal · VIT-AP &apos;27 · AI &amp; ML Engineer</div>
               <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
                 <a
                   href="https://github.com/Sahil2518"

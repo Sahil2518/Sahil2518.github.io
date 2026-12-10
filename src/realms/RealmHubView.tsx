@@ -1,6 +1,7 @@
 import React from 'react'
 import { motion } from 'framer-motion'
 import { MaskedReveal, EDITORIAL_EASE } from '../components/EffectsPrimitives'
+import { ManorRoomDoor } from '../components/ManorDoor'
 import type { HauntedIntensity } from '../components/HauntedEntitiesCanvas'
 
 export type RealmId =
@@ -146,105 +147,22 @@ export const ROOM_DIRECTORY: RoomDescriptor[] = [
 
 interface RealmHubViewProps {
   onSelectRealm: (realm: RealmId) => void
+  openingRoomId?: RealmId | null
   intensity?: HauntedIntensity
   onToggleIntensity?: () => void
   onStirShadows?: () => void
 }
 
-const RoomDoorCard: React.FC<{
-  room: RoomDescriptor
-  index: number
-  onOpen: (id: RealmId) => void
-}> = ({ room, index, onOpen }) => {
-  return (
-    <motion.button
-      type="button"
-      onClick={() => onOpen(room.id)}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: false, amount: 0.12 }}
-      transition={{
-        duration: 0.55,
-        delay: (index % 3) * 0.06,
-        ease: EDITORIAL_EASE,
-      }}
-      whileHover={{ scale: 1.018, y: -3 }}
-      whileTap={{ scale: 0.985 }}
-      className="glass-panel-dark text-left rounded-2xl p-5 sm:p-6 cursor-pointer group flex flex-col justify-between gap-4 h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400/70 relative overflow-hidden"
-    >
-      {/* Top Room Header + Miniature 3D Hinged Door Leaf */}
-      <div className="flex items-start justify-between gap-3.5">
-        <div className="space-y-2.5 min-w-0 flex-1">
-          <div className="flex items-center gap-2 text-[11px] font-mono text-zinc-400">
-            <span className={`w-1.5 h-1.5 rounded-full ${room.accentDot}`} />
-            <span className="uppercase tracking-wider text-zinc-300">{room.roomLabel}</span>
-            <span>·</span>
-            <span className="text-zinc-500 group-hover:text-orange-300 transition-colors">
-              {room.actionLabel}
-            </span>
-          </div>
-
-          <div>
-            <h2 className="text-base sm:text-lg font-semibold text-white group-hover:text-orange-200 transition-colors leading-snug">
-              {room.title}
-            </h2>
-            <p className="text-[11px] font-mono text-zinc-400 mt-0.5">{room.contextLabel}</p>
-          </div>
-        </div>
-
-        {/* Physical Doorway Emblem That Creaks Ajar on Hover */}
-        <div
-          aria-hidden="true"
-          className="shrink-0 w-12 h-16 sm:w-14 sm:h-[4.5rem] rounded-t-xl rounded-b p-[3px] bg-gradient-to-b from-white/20 via-white/10 to-white/5 border border-white/15 shadow-inner"
-          style={{ perspective: 480 }}
-        >
-          <div
-            className="relative w-full h-full rounded-t-lg rounded-b-sm overflow-hidden"
-            style={{
-              background: `radial-gradient(circle at 50% 45%, ${room.accentHex}88 0%, #090612 80%)`,
-            }}
-          >
-            <div
-              className="door-mini-leaf absolute inset-0 rounded-t-lg rounded-b-sm bg-gradient-to-br from-[#1b1525] via-[#110c19] to-[#08050d] border border-white/15 p-1.5 flex flex-col justify-between transition-transform duration-300 ease-out"
-            >
-              <div className="w-full h-5 rounded-t border border-white/10 bg-black/35 flex items-center justify-center">
-                <span
-                  className="text-[8px] font-mono font-bold"
-                  style={{ color: room.accentHex }}
-                >
-                  {room.number}
-                </span>
-              </div>
-              <div className="flex justify-end pr-0.5">
-                <span
-                  className="w-1 h-2.5 rounded-full"
-                  style={{ backgroundColor: room.accentHex }}
-                />
-              </div>
-              <div className="w-full h-4 rounded-sm border border-white/10 bg-black/35" />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <p className="text-xs text-zinc-300/90 leading-relaxed font-normal">{room.subtitle}</p>
-
-      <div className="pt-3 border-t border-white/[0.07] text-[11px] font-mono text-zinc-300">
-        {room.metrics}
-      </div>
-    </motion.button>
-  )
-}
-
 export const RealmHubView: React.FC<RealmHubViewProps> = ({
   onSelectRealm,
+  openingRoomId = null,
   intensity = 'ambient',
   onToggleIntensity,
   onStirShadows,
 }) => {
   return (
-    <div className="space-y-7 sm:space-y-9 py-4 sm:py-6 chamber-shell">
-      {/* Haunted Manor Header */}
+    <div className="space-y-7 sm:space-y-10 py-4 sm:py-6 chamber-shell">
+      {/* Haunted Manor Hall Header */}
       <div className="text-center space-y-3 max-w-2xl mx-auto px-1">
         <motion.p
           initial={{ opacity: 0, y: 10 }}
@@ -252,7 +170,7 @@ export const RealmHubView: React.FC<RealmHubViewProps> = ({
           transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
           className="text-[10px] sm:text-[11px] font-mono tracking-[0.2em] sm:tracking-[0.24em] uppercase text-zinc-400"
         >
-          Inside the Manor Hall · Open a Room Door
+          Inside the Manor Hall · 9 Carved Oak Doors
         </motion.p>
 
         <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight leading-[1.08]">
@@ -270,7 +188,7 @@ export const RealmHubView: React.FC<RealmHubViewProps> = ({
           transition={{ duration: 0.6, delay: 0.1, ease: EDITORIAL_EASE }}
           className="text-xs sm:text-sm text-zinc-300/90 leading-relaxed"
         >
-          Final-year Computer Science undergrad at VIT-AP (&apos;27). Click any room door below to swing it open and step inside.
+          Final-year Computer Science undergrad at VIT-AP (&apos;27). Hover any carved door to creak it ajar or click to swing it open and step inside.
         </motion.p>
 
         {/* Interactive Haunted Atmosphere Controls */}
@@ -307,10 +225,16 @@ export const RealmHubView: React.FC<RealmHubViewProps> = ({
         )}
       </div>
 
-      {/* 9 Clickable Room Doors (01 - 09) */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 2xl:gap-6">
+      {/* Corridor of 9 Standing Arched Manor Doors */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 2xl:gap-7 items-stretch">
         {ROOM_DIRECTORY.map((room, index) => (
-          <RoomDoorCard key={room.id} room={room} index={index} onOpen={onSelectRealm} />
+          <ManorRoomDoor
+            key={room.id}
+            room={room}
+            index={index}
+            isOpening={openingRoomId === room.id}
+            onOpen={(selected) => onSelectRealm(selected.id)}
+          />
         ))}
       </div>
     </div>

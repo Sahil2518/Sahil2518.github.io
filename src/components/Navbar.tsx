@@ -12,9 +12,10 @@ const REALM_NAMES: Record<RealmId, string> = {
   meetmux: '02 · Adaptive Exam Engine (Meetmux)',
   northgate: '03 · Northgate AI Terminal',
   placemux: '04 · PlaceMux Candidate Matcher',
-  skills: '05 · Technical Skills & Stack',
-  citadel: '06 · Education, Certs & LOR',
-  contact: '07 · Contact & Resume',
+  crochet: '05 · Crochet Stories Store & PWA',
+  skills: '06 · Technical Skills & Stack',
+  citadel: '07 · Education, Certs & LOR',
+  contact: '08 · Contact & Resume',
 }
 
 export const Navbar: React.FC<NavbarProps> = ({

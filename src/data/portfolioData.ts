@@ -6,7 +6,7 @@ export interface Project {
   tagline: string
   description: string
   techStack: string[]
-  githubUrl: string
+  githubUrl?: string
   liveUrl?: string
   highlights: string[]
   architectureNotes?: string
@@ -210,6 +210,24 @@ export const PROJECTS: Project[] = [
     architectureNotes: "Raw Resume/JD -> LLM Entity Extraction -> ESCO Taxonomy Graph Alignment -> 7-Layer Vector Scoring -> Explainable Gap Matrix"
   },
   {
+    id: "crochet-stories",
+    title: "Crochet Stories — Handmade E-Commerce Store & PWA",
+    year: "2026",
+    category: "Full-Stack & Web",
+    badge: "Full-Stack Commerce & PWA",
+    tagline: "Full-stack Next.js 16 handmade e-commerce storefront and Progressive Web App with Prisma PostgreSQL, Razorpay checkout, and role-gated Admin CRM.",
+    description: "End-to-end handcrafted crochet storefront supporting global product search, 6 artisan categories, customizable orders, wishlists, 1-5 star verified reviews, multi-address user profiles, Razorpay UPI/COD checkout, and PWA installability.",
+    techStack: ["Next.js 16", "React 19", "Prisma ORM", "PostgreSQL", "Razorpay", "JWT & bcryptjs", "next-pwa"],
+    githubUrl: "",
+    highlights: [
+      "Designed a 10-model Prisma PostgreSQL schema (Admin, User, Address, Category, Product, Order, Review, Wishlist, SiteSettings, ContactMessage)",
+      "Integrated Razorpay payment order creation (/api/payments/create-order) alongside Cash-on-Delivery and dynamic free-shipping thresholds",
+      "Built role-authenticated Admin portal (/admin) with bcryptjs current-password verification, product/category CRUD, and order fulfillment workflows",
+      "Configured next-pwa Web App Manifest, Service Worker offline precaching, and Android Trusted Web Activity (TWA) readiness"
+    ],
+    architectureNotes: "Next.js 16 Storefront -> Prisma PostgreSQL ORM -> Auth/Wishlist/Reviews APIs -> Razorpay Checkout Engine -> Admin Fulfillment Panel"
+  },
+  {
     id: "hybrid-assistant",
     title: "Hybrid Context-Aware AI Conversational Agent",
     year: "2025",
@@ -305,6 +323,9 @@ export const SKILL_CATEGORIES = [
       { name: "SQLAlchemy & Alembic", level: "Proficient", verifiedIn: "Database schema migrations", type: "ORM / Migrations" },
       { name: "SQLite Multi-Tenancy", level: "Proficient", verifiedIn: "Northgate & local caches", type: "Database" },
       { name: "REST APIs & JWT Auth", level: "Advanced", verifiedIn: "Meetmux & Northgate terminals", type: "Architecture" },
+      { name: "Next.js 16 & React 19", level: "Proficient", verifiedIn: "Crochet Stories e-commerce PWA", type: "Full-Stack" },
+      { name: "Prisma ORM", level: "Proficient", verifiedIn: "Crochet Stories 10-model schema", type: "ORM / Database" },
+      { name: "Razorpay Payment Gateway", level: "Proficient", verifiedIn: "Crochet Stories UPI & COD flow", type: "Payments" },
       { name: "Node.js & Express.js", level: "Proficient", verifiedIn: "Travelling destinations backend", type: "Backend" }
     ]
   },

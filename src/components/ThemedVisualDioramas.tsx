@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react'
 import { motion } from 'framer-motion'
-import { Cpu, Activity, Layers, Terminal, Sliders, RefreshCw } from 'lucide-react'
+import { Cpu, Activity, Layers, Terminal, Sliders, RefreshCw, ShoppingBag, Heart, CheckCircle2 } from 'lucide-react'
 
 interface FeedScenario {
   id: string
@@ -615,6 +615,272 @@ export const CursedArchivesVisual: React.FC = () => {
             <span className="text-zinc-400">{missing.length > 0 ? missing.join(', ') : 'Full role parity'}</span>
           </div>
         </div>
+      </div>
+    </div>
+  )
+}
+
+interface CrochetItem {
+  slug: string
+  name: string
+  category: string
+  price: number
+  salePrice?: number
+  material: string
+  customizable?: boolean
+}
+
+const CROCHET_CATALOG: CrochetItem[] = [
+  {
+    slug: 'laddu-gopal-poshak',
+    name: 'Laddu Gopal Poshak Set',
+    category: 'Poshak',
+    price: 499,
+    salePrice: 399,
+    material: 'Premium Cotton Blend',
+    customizable: true,
+  },
+  {
+    slug: 'crochet-tote-bag',
+    name: 'Crochet Tote Bag',
+    category: 'Bags & Pouches',
+    price: 1299,
+    salePrice: 999,
+    material: 'Jute & Cotton Blend',
+  },
+  {
+    slug: 'mandala-wall-hanging',
+    name: 'Mandala Wall Hanging',
+    category: 'Home Decor',
+    price: 1599,
+    salePrice: 1299,
+    material: 'Mercerized Cotton',
+  },
+  {
+    slug: 'chunky-winter-scarf',
+    name: 'Chunky Winter Scarf',
+    category: 'Wearables',
+    price: 999,
+    salePrice: 849,
+    material: 'Wool Blend Yarn',
+  },
+  {
+    slug: 'flower-keychain-set',
+    name: 'Flower Keychain Set',
+    category: 'Keychains & Accessories',
+    price: 299,
+    salePrice: 249,
+    material: 'Cotton Yarn',
+  },
+  {
+    slug: 'mini-cactus-set',
+    name: 'Mini Cactus Set',
+    category: 'Home Decor',
+    price: 699,
+    material: 'Acrylic Yarn',
+    customizable: true,
+  },
+]
+
+const CROCHET_CATEGORIES = ['All', 'Poshak', 'Bags & Pouches', 'Home Decor', 'Wearables', 'Keychains & Accessories']
+
+export const CrochetStoriesVisual: React.FC = () => {
+  const [selectedCategory, setSelectedCategory] = useState('All')
+  const [wishlist, setWishlist] = useState<string[]>(['crochet-tote-bag'])
+  const [cart, setCart] = useState<Record<string, number>>({ 'laddu-gopal-poshak': 1 })
+  const [paymentMethod, setPaymentMethod] = useState<'upi' | 'cod'>('upi')
+  const [orderPlaced, setOrderPlaced] = useState(false)
+
+  const filteredProducts =
+    selectedCategory === 'All'
+      ? CROCHET_CATALOG
+      : CROCHET_CATALOG.filter((item) => item.category === selectedCategory)
+
+  const toggleWishlist = (slug: string) => {
+    setWishlist((prev) =>
+      prev.includes(slug) ? prev.filter((item) => item !== slug) : [...prev, slug],
+    )
+  }
+
+  const addToCart = (slug: string) => {
+    setOrderPlaced(false)
+    setCart((prev) => ({ ...prev, [slug]: (prev[slug] || 0) + 1 }))
+  }
+
+  const subtotal = Object.entries(cart).reduce((sum, [slug, qty]) => {
+    const product = CROCHET_CATALOG.find((item) => item.slug === slug)
+    const unitPrice = product ? product.salePrice ?? product.price : 0
+    return sum + unitPrice * qty
+  }, 0)
+
+  const totalItems = Object.values(cart).reduce((sum, qty) => sum + qty, 0)
+  const shipping = subtotal === 0 || subtotal >= 999 ? 0 : 99
+  const total = subtotal + shipping
+
+  return (
+    <div className="glass-panel-dark rounded-2xl border border-rose-400/25 p-4 sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-rose-300">
+          <ShoppingBag className="w-4 h-4" />
+          <span>Interactive Storefront &amp; Checkout Simulator</span>
+        </div>
+        <div className="text-[11px] font-mono text-zinc-400">
+          Wishlist: <span className="text-rose-300 font-semibold">{wishlist.length}</span> · Cart:{' '}
+          <span className="text-white font-semibold">{totalItems}</span>
+        </div>
+      </div>
+
+      {/* Category Filter Pills */}
+      <div className="flex flex-wrap gap-1.5 mb-4">
+        {CROCHET_CATEGORIES.map((cat) => (
+          <button
+            key={cat}
+            type="button"
+            onClick={() => setSelectedCategory(cat)}
+            className={`px-2.5 sm:px-3 py-1 rounded-lg text-[11px] font-mono border transition-colors cursor-pointer ${
+              selectedCategory === cat
+                ? 'bg-rose-950/60 border-rose-400/50 text-rose-200'
+                : 'bg-zinc-950/70 border-zinc-800 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
+            }`}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+
+      {/* Seeded Product Cards Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3 mb-4">
+        {filteredProducts.map((item) => {
+          const isWished = wishlist.includes(item.slug)
+          const unitPrice = item.salePrice ?? item.price
+          const qty = cart[item.slug] || 0
+
+          return (
+            <div
+              key={item.slug}
+              className="p-3.5 rounded-xl bg-zinc-950/80 border border-zinc-800 flex flex-col justify-between gap-2.5"
+            >
+              <div className="space-y-1">
+                <div className="flex items-start justify-between gap-2">
+                  <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider">
+                    {item.category}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => toggleWishlist(item.slug)}
+                    aria-label={`Toggle wishlist for ${item.name}`}
+                    className={`p-1 rounded-md border transition-colors cursor-pointer ${
+                      isWished
+                        ? 'bg-rose-500/20 border-rose-400/50 text-rose-300'
+                        : 'bg-zinc-900 border-zinc-800 text-zinc-500 hover:text-zinc-200'
+                    }`}
+                  >
+                    <Heart className={`w-3.5 h-3.5 ${isWished ? 'fill-rose-400 text-rose-400' : ''}`} />
+                  </button>
+                </div>
+
+                <div className="text-xs font-semibold text-white leading-snug">{item.name}</div>
+                <div className="text-[10px] font-mono text-zinc-400">{item.material}</div>
+              </div>
+
+              <div className="pt-2 border-t border-zinc-800/80 flex items-center justify-between gap-2">
+                <div className="text-xs font-mono">
+                  <span className="text-white font-bold">INR {unitPrice}</span>
+                  {item.salePrice && (
+                    <span className="text-[10px] text-zinc-500 line-through ml-1.5">
+                      {item.price}
+                    </span>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => addToCart(item.slug)}
+                  className="px-2.5 py-1 rounded-md bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/40 text-rose-200 text-[10px] font-mono transition-colors cursor-pointer"
+                >
+                  {qty > 0 ? `In Cart (${qty})` : 'Add to Cart'}
+                </button>
+              </div>
+            </div>
+          )
+        })}
+      </div>
+
+      {/* Checkout & Shipping Threshold Summary */}
+      <div className="p-3.5 sm:p-4 rounded-xl bg-zinc-950/85 border border-zinc-800 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+          <div className="text-zinc-400">
+            Subtotal <span className="text-white font-semibold">INR {subtotal}</span> · Shipping{' '}
+            <span className={shipping === 0 ? 'text-emerald-400 font-semibold' : 'text-amber-300'}>
+              {shipping === 0 ? 'Free (>= INR 999)' : `INR ${shipping}`}
+            </span>
+          </div>
+          <div className="text-sm font-bold text-white">Total: INR {total}</div>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <div className="flex flex-wrap gap-1.5">
+            <button
+              type="button"
+              onClick={() => {
+                setPaymentMethod('upi')
+                setOrderPlaced(false)
+              }}
+              className={`px-2.5 py-1 rounded text-[11px] font-mono border transition-colors cursor-pointer ${
+                paymentMethod === 'upi'
+                  ? 'bg-orange-500/20 border-orange-500/50 text-orange-200'
+                  : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-zinc-200'
+              }`}
+            >
+              Razorpay UPI / Card
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setPaymentMethod('cod')
+                setOrderPlaced(false)
+              }}
+              className={`px-2.5 py-1 rounded text-[11px] font-mono border transition-colors cursor-pointer ${
+                paymentMethod === 'cod'
+                  ? 'bg-orange-500/20 border-orange-500/50 text-orange-200'
+                  : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-zinc-200'
+              }`}
+            >
+              Cash on Delivery
+            </button>
+          </div>
+
+          <div className="flex items-center gap-2">
+            {totalItems > 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  setCart({})
+                  setOrderPlaced(false)
+                }}
+                className="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white text-[11px] font-mono cursor-pointer"
+              >
+                Clear
+              </button>
+            )}
+            <button
+              type="button"
+              disabled={totalItems === 0}
+              onClick={() => setOrderPlaced(true)}
+              className="px-3.5 py-1.5 rounded-full bg-white disabled:bg-zinc-800 disabled:text-zinc-500 text-zinc-950 hover:bg-orange-400 text-[11px] font-mono font-semibold transition-colors cursor-pointer"
+            >
+              Simulate Order
+            </button>
+          </div>
+        </div>
+
+        {orderPlaced && (
+          <div className="flex items-center gap-2 text-xs font-mono text-emerald-300 pt-1">
+            <CheckCircle2 className="w-4 h-4 shrink-0" />
+            <span>
+              Order summary ready ({totalItems} items · INR {total} via {paymentMethod === 'upi' ? 'Razorpay Paise API' : 'Cash on Delivery'}).
+            </span>
+          </div>
+        )}
       </div>
     </div>
   )

@@ -7,6 +7,7 @@ import { TrebirthRealm } from './realms/TrebirthRealm'
 import { MeetmuxRealm } from './realms/MeetmuxRealm'
 import { NorthgateRealm } from './realms/NorthgateRealm'
 import { PlaceMuxRealm } from './realms/PlaceMuxRealm'
+import { CrochetStoriesRealm } from './realms/CrochetStoriesRealm'
 import { SkillsGrimoireRealm } from './realms/SkillsGrimoireRealm'
 import { CitadelRealm } from './realms/CitadelRealm'
 import { ContactRealm } from './realms/ContactRealm'
@@ -38,6 +39,10 @@ const ROOM_ATMOSPHERE: Record<RealmId, RoomAtmosphere> = {
   placemux: {
     environment: 'forest',
     tintClass: 'from-[#04120c]/65 via-[#040b08]/40 to-[#060409]/85',
+  },
+  crochet: {
+    environment: 'mansion',
+    tintClass: 'from-[#160a08]/65 via-[#0e0504]/40 to-[#060409]/85',
   },
   skills: {
     environment: 'mansion',
@@ -169,6 +174,13 @@ export const App: React.FC = () => {
 
                 {activeRealm === 'placemux' && (
                   <PlaceMuxRealm
+                    onBack={() => navigateToRealm('hub')}
+                    onNext={() => navigateToRealm('crochet')}
+                  />
+                )}
+
+                {activeRealm === 'crochet' && (
+                  <CrochetStoriesRealm
                     onBack={() => navigateToRealm('hub')}
                     onNext={() => navigateToRealm('skills')}
                   />

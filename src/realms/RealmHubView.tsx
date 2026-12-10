@@ -8,6 +8,7 @@ export type RealmId =
   | 'meetmux'
   | 'northgate'
   | 'placemux'
+  | 'crochet'
   | 'skills'
   | 'citadel'
   | 'contact'
@@ -70,24 +71,24 @@ export const RealmHubView: React.FC<RealmHubViewProps> = ({ onSelectRealm }) => 
       roomType: 'Enter Forest Archives',
     },
     {
-      id: 'skills',
+      id: 'crochet',
       number: '05',
-      title: 'Technical Skills & Stack',
-      subtitle: 'Complete production-verified stack across AI, edge runtimes, and backends.',
-      contextLabel: 'Core Engineering Capabilities',
-      metrics: 'PyTorch · YOLOv8s · ONNX · FastAPI · Docker',
-      accentDot: 'bg-amber-400',
-      roomType: 'Enter Stack Codex',
+      title: 'Crochet Stories — E-Commerce Store',
+      subtitle: 'Handmade crochet storefront & PWA with search, wishlists, 1-5 star reviews, and Razorpay checkout.',
+      contextLabel: 'Full-Stack Web · Next.js 16 & Prisma ORM',
+      metrics: 'Next.js 16 · PostgreSQL · Razorpay · next-pwa',
+      accentDot: 'bg-rose-300',
+      roomType: 'Enter Storefront Lab',
     },
     {
-      id: 'citadel',
+      id: 'skills',
       number: '06',
-      title: 'Education, Certs & LOR',
-      subtitle: 'Final-year B.Tech AI/ML standing, Oracle Cloud GenAI cert, and Trebirth LOR.',
-      contextLabel: "VIT-AP '27 · Official Honors",
-      metrics: "VIT-AP '27 · OCI GenAI · Executive LOR",
-      accentDot: 'bg-rose-400',
-      roomType: 'Enter Honors Hall',
+      title: 'Technical Skills & Stack',
+      subtitle: 'Complete production-verified stack across AI, edge runtimes, and full-stack apps.',
+      contextLabel: 'Core Engineering Capabilities',
+      metrics: 'PyTorch · YOLOv8s · Next.js 16 · FastAPI · Docker',
+      accentDot: 'bg-amber-400',
+      roomType: 'Enter Stack Codex',
     },
   ]
 
@@ -174,34 +175,74 @@ export const RealmHubView: React.FC<RealmHubViewProps> = ({ onSelectRealm }) => 
         ))}
       </div>
 
-      {/* Contact & Resume Doorway */}
-      <motion.button
-        type="button"
-        onClick={() => onSelectRealm('contact')}
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: false, amount: 0.12 }}
-        transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
-        whileHover={{ scale: 1.01, y: -2 }}
-        whileTap={{ scale: 0.99 }}
-        className="w-full text-left glass-panel-dark p-5 sm:p-6 rounded-2xl cursor-pointer group flex flex-col md:flex-row md:items-center justify-between gap-4 focus:outline-none focus:ring-1 focus:ring-orange-400/50"
-      >
-        <div className="space-y-1">
-          <div className="text-[10px] font-mono uppercase tracking-[0.22em] text-orange-300">
-            07 · Contact &amp; Resume
+      {/* Honors & Contact Symmetrical Bottom Doorways */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 2xl:gap-6">
+        <motion.button
+          type="button"
+          onClick={() => onSelectRealm('citadel')}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.12 }}
+          transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
+          whileHover={{ scale: 1.012, y: -2 }}
+          whileTap={{ scale: 0.99 }}
+          className="w-full text-left glass-panel-dark p-5 sm:p-6 rounded-2xl cursor-pointer group flex flex-col justify-between gap-4 focus:outline-none focus:ring-1 focus:ring-orange-400/50"
+        >
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400">
+              <span className="flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-rose-400" />
+                <span>07</span>
+              </span>
+              <span className="text-zinc-500 group-hover:text-orange-300 transition-colors">
+                Enter Honors Hall
+              </span>
+            </div>
+            <h3 className="text-base sm:text-lg font-semibold text-white group-hover:text-orange-200 transition-colors">
+              Education, Certs &amp; LOR
+            </h3>
+            <p className="text-xs text-zinc-300/90 leading-relaxed">
+              Final-year B.Tech AI/ML at VIT-AP ('27), Oracle Cloud GenAI certification, and Trebirth Executive LOR.
+            </p>
           </div>
-          <h3 className="text-base sm:text-lg font-semibold text-white group-hover:text-orange-200 transition-colors">
-            Direct Inquiries, Social Links &amp; Verified Resume
-          </h3>
-          <p className="text-xs text-zinc-400 font-mono">
-            Available for Summer / Fall 2026 AI &amp; ML Engineering Roles and Internships
-          </p>
-        </div>
+          <div className="pt-3 border-t border-white/[0.07] text-[11px] font-mono text-zinc-300">
+            VIT-AP '27 · OCI GenAI · Executive LOR
+          </div>
+        </motion.button>
 
-        <span className="px-5 py-2.5 rounded-full bg-white text-zinc-950 group-hover:bg-orange-400 font-mono font-semibold text-xs uppercase tracking-wider transition-colors self-start md:self-center shrink-0">
-          Enter Contact
-        </span>
-      </motion.button>
+        <motion.button
+          type="button"
+          onClick={() => onSelectRealm('contact')}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.12 }}
+          transition={{ duration: 0.55, delay: 0.06, ease: EDITORIAL_EASE }}
+          whileHover={{ scale: 1.012, y: -2 }}
+          whileTap={{ scale: 0.99 }}
+          className="w-full text-left glass-panel-dark p-5 sm:p-6 rounded-2xl cursor-pointer group flex flex-col justify-between gap-4 focus:outline-none focus:ring-1 focus:ring-orange-400/50"
+        >
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400">
+              <span className="flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                <span>08</span>
+              </span>
+              <span className="text-zinc-500 group-hover:text-orange-300 transition-colors">
+                Enter Contact
+              </span>
+            </div>
+            <h3 className="text-base sm:text-lg font-semibold text-white group-hover:text-orange-200 transition-colors">
+              Contact, Social Links &amp; Resume
+            </h3>
+            <p className="text-xs text-zinc-300/90 leading-relaxed">
+              Available for Summer / Fall 2026 AI, ML &amp; Full-Stack Engineering Roles and Internships.
+            </p>
+          </div>
+          <div className="pt-3 border-t border-white/[0.07] text-[11px] font-mono text-orange-300">
+            sahilagarwal1691@gmail.com · Verified Resume PDF
+          </div>
+        </motion.button>
+      </div>
     </div>
   )
 }

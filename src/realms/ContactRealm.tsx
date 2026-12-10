@@ -78,7 +78,7 @@ export const ContactRealm: React.FC<ContactRealmProps> = ({ onBack }) => {
         </button>
 
         <span className="text-xs font-mono text-orange-300 uppercase tracking-widest">
-          07 · Contact &amp; Resume
+          08 · Contact &amp; Resume
         </span>
       </motion.div>
       {copyError && (

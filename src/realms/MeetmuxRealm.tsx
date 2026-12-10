@@ -1,6 +1,7 @@
 import React from 'react'
 import { motion } from 'framer-motion'
-import { Activity, Database, Calendar, MapPin } from 'lucide-react'
+import { Activity, Database, Calendar, MapPin, Globe } from 'lucide-react'
+import { GithubIcon } from '../components/SocialIcons'
 import { PsychometricCryptVisual } from '../components/ThemedVisualDioramas'
 import { MaskedReveal, EDITORIAL_EASE } from '../components/EffectsPrimitives'
 import { CardTilt } from '../components/CardTilt'
@@ -117,6 +118,44 @@ export const MeetmuxRealm: React.FC<MeetmuxRealmProps> = ({ onBack, onNext }) =>
           </CardTilt>
         </motion.div>
       </div>
+
+      {/* Visiting Info Bar */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: false, amount: 0.15 }}
+        transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
+        className="glass-panel-dark p-5 rounded-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
+      >
+        <div className="space-y-1 text-xs font-mono text-zinc-300">
+          <div className="text-white font-semibold">Visiting Info · Live Portal &amp; GitHub Repository</div>
+          <div className="text-zinc-400 break-all">
+            URL: <span className="text-zinc-200">https://student-exam-portal-seven.vercel.app/</span>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0 w-full md:w-auto">
+          <a
+            href="https://student-exam-portal-seven.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="touch-target px-4 py-2 rounded-full bg-white text-zinc-950 hover:bg-orange-400 font-mono font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-colors flex-1 sm:flex-initial whitespace-nowrap"
+          >
+            <Globe className="w-4 h-4 shrink-0" />
+            <span>Visit Portal</span>
+          </a>
+
+          <a
+            href="https://github.com/Sahil2518/StudentExamPortal"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="touch-target px-4 py-2 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-zinc-100 border border-white/15 font-mono font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-colors flex-1 sm:flex-initial whitespace-nowrap"
+          >
+            <GithubIcon className="w-4 h-4 shrink-0" />
+            <span>GitHub Repo</span>
+          </a>
+        </div>
+      </motion.div>
     </div>
   )
 }

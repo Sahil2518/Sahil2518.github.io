@@ -1,6 +1,7 @@
 import React from 'react'
 import { motion } from 'framer-motion'
 import { ShoppingBag, Database, CreditCard, Globe, Calendar } from 'lucide-react'
+import { GithubIcon } from '../components/SocialIcons'
 import { MaskedReveal, EDITORIAL_EASE } from '../components/EffectsPrimitives'
 import { CardTilt } from '../components/CardTilt'
 
@@ -21,7 +22,8 @@ export const CrochetStoriesRealm: React.FC<CrochetStoriesRealmProps> = ({ onBack
     'next-pwa',
   ]
 
-  const deploymentUrl = 'https://app-2bm5rh496-sahil2518s-projects.vercel.app/'
+  const deploymentUrl = 'https://app-iota-navy-88.vercel.app/'
+  const githubUrl = 'https://github.com/Sahil2518/crochet-stories'
 
   return (
     <div className="space-y-8 sm:space-y-12 py-4 sm:py-6 chamber-shell">
@@ -77,7 +79,7 @@ export const CrochetStoriesRealm: React.FC<CrochetStoriesRealmProps> = ({ onBack
           <span>·</span>
           <span className="text-orange-300 flex items-center gap-1">
             <Calendar className="w-3.5 h-3.5" />
-            2026 Build
+            Live on Vercel
           </span>
         </motion.div>
       </div>
@@ -168,24 +170,36 @@ export const CrochetStoriesRealm: React.FC<CrochetStoriesRealmProps> = ({ onBack
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: false, amount: 0.15 }}
         transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
-        className="glass-panel-dark p-5 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+        className="glass-panel-dark p-5 rounded-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
       >
         <div className="space-y-1 text-xs font-mono text-zinc-300">
-          <div className="text-white font-semibold">Visiting Info · Live Vercel Deployment</div>
+          <div className="text-white font-semibold">Visiting Info · Live Site &amp; GitHub Repository</div>
           <div className="text-zinc-400 break-all">
-            URL: <span className="text-zinc-200">{deploymentUrl}</span> (Next.js 16 Storefront · Vercel Access Protected)
+            URL: <span className="text-zinc-200">{deploymentUrl}</span>
           </div>
         </div>
 
-        <a
-          href={deploymentUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="touch-target px-4 py-2 rounded-full bg-white text-zinc-950 hover:bg-orange-400 font-mono font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-colors shrink-0 w-full sm:w-auto"
-        >
-          <Globe className="w-4 h-4" />
-          <span>Visit Website</span>
-        </a>
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0 w-full md:w-auto">
+          <a
+            href={deploymentUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="touch-target px-4 py-2 rounded-full bg-white text-zinc-950 hover:bg-orange-400 font-mono font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-colors flex-1 sm:flex-initial"
+          >
+            <Globe className="w-4 h-4" />
+            <span>Visit Website</span>
+          </a>
+
+          <a
+            href={githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="touch-target px-4 py-2 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-zinc-100 border border-white/15 font-mono font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-colors flex-1 sm:flex-initial"
+          >
+            <GithubIcon className="w-4 h-4" />
+            <span>GitHub Repo</span>
+          </a>
+        </div>
       </motion.div>
     </div>
   )

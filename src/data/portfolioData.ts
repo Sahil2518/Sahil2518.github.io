@@ -218,8 +218,8 @@ export const PROJECTS: Project[] = [
     tagline: "Full-stack Next.js 16 handmade e-commerce storefront and Progressive Web App with Prisma PostgreSQL, Razorpay checkout, and role-gated Admin CRM.",
     description: "End-to-end handcrafted crochet storefront supporting global product search, 6 artisan categories, customizable orders, wishlists, 1-5 star verified reviews, multi-address user profiles, Razorpay UPI/COD checkout, and PWA installability.",
     techStack: ["Next.js 16", "React 19", "Prisma ORM", "PostgreSQL", "Razorpay", "JWT & bcryptjs", "next-pwa"],
-    githubUrl: "",
-    liveUrl: "https://app-2bm5rh496-sahil2518s-projects.vercel.app/",
+    githubUrl: "https://github.com/Sahil2518/crochet-stories",
+    liveUrl: "https://app-iota-navy-88.vercel.app/",
     highlights: [
       "Designed a 10-model Prisma PostgreSQL schema (Admin, User, Address, Category, Product, Order, Review, Wishlist, SiteSettings, ContactMessage)",
       "Integrated Razorpay payment order creation (/api/payments/create-order) alongside Cash-on-Delivery and dynamic free-shipping thresholds",
@@ -272,6 +272,7 @@ export const PROJECTS: Project[] = [
     description: "High-fidelity frontend engineering replica of modern streaming platform layouts, featuring smooth horizontal scroll carousels and dynamic banners.",
     techStack: ["HTML5", "CSS3", "JavaScript", "DOM API"],
     githubUrl: "https://github.com/Sahil2518/netflix-clone",
+    liveUrl: "https://netflix-clone-theta-ten-59.vercel.app",
     highlights: [
       "Responsive hero banner with dynamic backdrop swapping",
       "Touch-friendly and mouse-wheel horizontal carousel mechanics",

@@ -1,8 +1,9 @@
 import React from 'react'
 import { motion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, Activity, Database, Workflow, Bot, Calendar, MapPin, Zap } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Activity, Database, Calendar, MapPin } from 'lucide-react'
 import { PsychometricCryptVisual } from '../components/ThemedVisualDioramas'
-import { sound } from '../utils/audio'
+import { MaskedReveal, EDITORIAL_EASE } from '../components/EffectsPrimitives'
+import { CardTilt } from '../components/CardTilt'
 
 interface MeetmuxRealmProps {
   onBack: () => void
@@ -11,112 +12,109 @@ interface MeetmuxRealmProps {
 
 export const MeetmuxRealm: React.FC<MeetmuxRealmProps> = ({ onBack, onNext }) => {
   return (
-    <div className="space-y-12 py-6 overflow-hidden">
-      {/* Navigation Breadcrumb Bar */}
+    <div className="space-y-12 py-6">
       <motion.div
-        initial={{ opacity: 0, x: -50 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: false, amount: 0.15 }}
-        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className="flex items-center justify-between border-b border-zinc-800 pb-4"
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
+        className="flex items-center justify-between border-b border-white/[0.08] pb-4"
       >
         <button
-          onClick={() => {
-            sound.playClick()
-            onBack()
-          }}
-          className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-orange-400 transition-colors cursor-pointer"
+          onClick={onBack}
+          className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-white transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Return to World Map</span>
         </button>
 
         <button
-          onClick={() => {
-            sound.playEerieChime()
-            onNext()
-          }}
-          className="inline-flex items-center gap-2 text-xs font-mono text-orange-400 hover:text-orange-300 transition-colors cursor-pointer"
+          onClick={onNext}
+          className="inline-flex items-center gap-2 text-xs font-mono text-orange-300 hover:text-orange-200 transition-colors cursor-pointer"
         >
-          <span>Next: Zone III (The Quantitative Sanctum)</span>
+          <span>Next: Zone 03 (Quantitative Sanctum)</span>
           <ArrowRight className="w-4 h-4" />
         </button>
       </motion.div>
 
-      {/* Header — Bidirectional entrance */}
-      <motion.div
-        initial={{ opacity: 0, y: 30, filter: 'blur(8px)' }}
-        whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-        viewport={{ once: false, amount: 0.15 }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className="space-y-3"
-      >
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-purple-950/60 border border-purple-500/40 text-[11px] font-mono text-purple-300 shadow-[0_0_15px_rgba(168,85,247,0.25)]">
+      <div className="space-y-3">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.15 }}
+          transition={{ duration: 0.5, ease: EDITORIAL_EASE }}
+          className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-mono text-purple-300"
+        >
           <Activity className="w-3.5 h-3.5 text-purple-400" />
-          <span>ZONE II • ADAPTIVE ML ENGINES &amp; PSYCHOMETRICS</span>
-        </div>
+          <span>ZONE 02 · ADAPTIVE ML ENGINES &amp; PSYCHOMETRICS</span>
+        </motion.div>
 
-        <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-          The Psychometric Crypt
+        <h1 className="text-3xl sm:text-5xl font-bold text-white tracking-tight">
+          <MaskedReveal>The Psychometric Crypt</MaskedReveal>
         </h1>
 
-        <div className="flex flex-wrap items-center gap-3 text-xs text-zinc-400 font-mono">
-          <span className="text-white font-semibold">Meetmux</span>
-          <span>•</span>
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.15 }}
+          transition={{ duration: 0.5, delay: 0.08, ease: EDITORIAL_EASE }}
+          className="flex flex-wrap items-center gap-3 text-xs text-zinc-400 font-mono"
+        >
+          <span className="text-zinc-100 font-semibold">Meetmux</span>
+          <span>·</span>
           <span className="flex items-center gap-1">
             <MapPin className="w-3.5 h-3.5 text-zinc-500" />
             Remote Microservices
           </span>
-          <span>•</span>
-          <span className="text-purple-400 flex items-center gap-1">
+          <span>·</span>
+          <span className="text-orange-300 flex items-center gap-1">
             <Calendar className="w-3.5 h-3.5" />
             Jun 2025 – Sep 2025
           </span>
-        </div>
-      </motion.div>
+        </motion.div>
+      </div>
 
-      {/* Interactive Probability Chamber Visual */}
       <motion.div
-        initial={{ opacity: 0, scale: 0.95, filter: 'blur(10px)' }}
-        whileInView={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: false, amount: 0.15 }}
-        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.65, ease: EDITORIAL_EASE }}
       >
         <PsychometricCryptVisual />
       </motion.div>
 
-      {/* Technical Breakdown Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <motion.div
-          initial={{ opacity: 0, x: -60 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.15 }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          className="glass-panel-dark p-6 rounded-2xl border border-purple-500/30 space-y-3"
+          transition={{ duration: 0.6, ease: EDITORIAL_EASE }}
         >
-          <div className="flex items-center gap-2">
-            <Activity className="w-5 h-5 text-purple-400" />
-            <h3 className="text-base font-bold text-white">Thompson Sampling &amp; 2PL IRT</h3>
-          </div>
-          <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-            Formulated dynamic difficulty adaptation through Contextual Thompson Sampling Bandits and 2PL Item Response Theory rather than relying on naive heuristics or raw LLM prompting. Benchmarked student estimators across XGBoost, LightGBM, and CatBoost to maximize question discrimination.
-          </p>
+          <CardTilt className="glass-panel-dark p-6 rounded-2xl space-y-3 h-full">
+            <div className="flex items-center gap-2.5">
+              <Activity className="w-5 h-5 text-purple-400" />
+              <h3 className="text-base font-semibold text-white">Thompson Sampling &amp; 2PL IRT</h3>
+            </div>
+            <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+              Formulated dynamic difficulty adaptation through Contextual Thompson Sampling Bandits and 2PL Item Response Theory rather than relying on naive heuristics or raw LLM prompting. Benchmarked student estimators across XGBoost, LightGBM, and CatBoost to maximize question discrimination.
+            </p>
+          </CardTilt>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, x: 60 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.15 }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          className="glass-panel-dark p-6 rounded-2xl border border-cyan-500/30 space-y-3"
+          transition={{ duration: 0.6, delay: 0.08, ease: EDITORIAL_EASE }}
         >
-          <div className="flex items-center gap-2">
-            <Database className="w-5 h-5 text-cyan-400" />
-            <h3 className="text-base font-bold text-white">FastAPI &amp; PostgreSQL (Neon)</h3>
-          </div>
-          <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-            Engineered asynchronous FastAPI microservices backed by Neon PostgreSQL with Alembic schema migrations. Designed idempotent attempt persistence and replay-protected proctoring verification to ensure student test states withstand sudden connection drops.
-          </p>
+          <CardTilt className="glass-panel-dark p-6 rounded-2xl space-y-3 h-full">
+            <div className="flex items-center gap-2.5">
+              <Database className="w-5 h-5 text-cyan-400" />
+              <h3 className="text-base font-semibold text-white">FastAPI &amp; PostgreSQL (Neon)</h3>
+            </div>
+            <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+              Engineered asynchronous FastAPI microservices backed by Neon PostgreSQL with Alembic schema migrations. Designed idempotent attempt persistence and replay-protected proctoring verification to ensure student test states withstand sudden connection drops.
+            </p>
+          </CardTilt>
         </motion.div>
       </div>
     </div>

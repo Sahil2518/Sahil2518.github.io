@@ -2,22 +2,23 @@
 
 @layer base {
   html {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", Helvetica, Arial, sans-serif;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     color-scheme: dark;
     letter-spacing: -0.015em;
     scroll-behavior: smooth;
   }
 
   body {
-    background-color: #060309;
-    color: #d1d5db;
-    line-height: 1.7;
+    background-color: #060409;
+    color: #d4d4d8;
+    line-height: 1.65;
     overflow-x: hidden;
   }
 
   h1, h2, h3, h4 {
-    color: #ffffff;
-    letter-spacing: -0.035em;
+    font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+    color: #fafafa;
+    letter-spacing: -0.03em;
   }
 
   a {
@@ -27,23 +28,20 @@
 
   code, .font-mono {
     font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
   }
 
   ::selection {
-    background: rgba(249, 115, 22, 0.35);
+    background: rgba(249, 115, 22, 0.28);
     color: #ffffff;
   }
 }
 
-/* ── Cyber-Gothic / Halloween Grid Canvas ─────────────── */
-.bg-halloween-grid {
-  background-size: 38px 38px;
-  background-image: 
-    linear-gradient(to right, rgba(249, 115, 22, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(168, 85, 247, 0.04) 1px, transparent 1px);
+.font-serif-editorial {
+  font-family: "Instrument Serif", Georgia, serif;
 }
 
-/* ── Kinetic Shimmering Gradient Typography ────────────── */
+/* ── Subtle Metallic Gradient Text ─────────────────────── */
 @keyframes textShimmer {
   0% {
     background-position: 0% 50%;
@@ -57,97 +55,34 @@
 }
 
 .text-shimmer {
-  background-size: 220% auto;
-  animation: textShimmer 5.5s ease-in-out infinite;
+  background-size: 200% auto;
+  animation: textShimmer 8s ease-in-out infinite;
 }
 
-/* ── Subtle Chromatic Glitch Hover ─────────────────────── */
-@keyframes chromaticPulse {
-  0%, 100% {
-    text-shadow: 0 0 18px rgba(249, 115, 22, 0.35);
-  }
-  50% {
-    text-shadow: -1.5px 0 12px rgba(249, 115, 22, 0.55), 1.5px 0 12px rgba(168, 85, 247, 0.55);
-  }
-}
-
-.glitch-hover:hover {
-  animation: chromaticPulse 0.9s ease-in-out infinite;
-}
-
-/* ── Orbiting Rune Rings ───────────────────────────────── */
-@keyframes spinSlow {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes spinReverseSlow {
-  from {
-    transform: rotate(360deg);
-  }
-  to {
-    transform: rotate(0deg);
-  }
-}
-
-.animate-spin-slow {
-  animation: spinSlow 22s linear infinite;
-}
-
-.animate-spin-reverse-slow {
-  animation: spinReverseSlow 16s linear infinite;
-}
-
-/* ── Glowing Card Panels ───────────────────────────────── */
+/* ── Refined Obsidian Glass Surfaces ───────────────────── */
 .glass-panel-dark {
-  background: rgba(12, 8, 18, 0.72);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  box-shadow: 0 8px 32px -4px rgba(0, 0, 0, 0.75);
-  transition: border-color 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-              background-color 0.28s ease;
+  background: rgba(10, 8, 14, 0.72);
+  backdrop-filter: blur(22px) saturate(130%);
+  -webkit-backdrop-filter: blur(22px) saturate(130%);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 18px 44px -12px rgba(0, 0, 0, 0.78);
+  transition:
+    border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s ease;
 }
 
 .glass-panel-dark:hover {
-  border-color: rgba(249, 115, 22, 0.45);
-  box-shadow: 0 14px 40px -6px rgba(0, 0, 0, 0.85), 0 0 30px -4px rgba(249, 115, 22, 0.22);
+  background: rgba(14, 11, 20, 0.8);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 24px 56px -14px rgba(0, 0, 0, 0.88);
 }
 
-/* ── Neon Glow Accent Classes ─────────────────────────── */
-.neon-orange {
-  border-color: rgba(249, 115, 22, 0.35);
-  box-shadow: 0 0 20px -3px rgba(249, 115, 22, 0.2);
-}
-.neon-orange:hover {
-  border-color: rgba(249, 115, 22, 0.7);
-  box-shadow: 0 0 30px -2px rgba(249, 115, 22, 0.4);
-}
-
-.neon-purple {
-  border-color: rgba(168, 85, 247, 0.35);
-  box-shadow: 0 0 20px -3px rgba(168, 85, 247, 0.2);
-}
-.neon-purple:hover {
-  border-color: rgba(168, 85, 247, 0.7);
-  box-shadow: 0 0 30px -2px rgba(168, 85, 247, 0.4);
-}
-
-.neon-emerald {
-  border-color: rgba(16, 185, 129, 0.35);
-  box-shadow: 0 0 20px -3px rgba(16, 185, 129, 0.2);
-}
-.neon-emerald:hover {
-  border-color: rgba(16, 185, 129, 0.7);
-  box-shadow: 0 0 30px -2px rgba(16, 185, 129, 0.4);
-}
-
-/* ── Fiery Underline Animation ────────────────────────── */
+/* ── Subtle Hairline Underline ─────────────────────────── */
 .underline-link {
   position: relative;
   display: inline-block;
@@ -158,42 +93,38 @@
   bottom: -2px;
   left: 0;
   width: 0%;
-  height: 2px;
-  background: linear-gradient(90deg, #f97316, #a855f7);
-  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  height: 1.5px;
+  background: linear-gradient(90deg, #fb923c, rgba(255, 255, 255, 0.6));
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .group:hover .underline-link::after,
 .group\/link:hover .underline-link::after {
   width: 100%;
 }
 
-/* ── Subtle Cinematic Grain Overlay ───────────────────── */
+/* ── Subtle Atmospheric Film Grain ─────────────────────── */
 .film-grain {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0);
-  background-size: 24px 24px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 0);
+  background-size: 20px 20px;
 }
 
 /* ── Custom Scrollbar ─────────────────────────────────── */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #060309;
+  background: #060409;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2a1538;
+  background: #27272a;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #ea580c;
+  background: #fb923c;
 }
 
-/* ── Reduced Motion Support ───────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
-  .text-shimmer,
-  .animate-spin-slow,
-  .animate-spin-reverse-slow,
-  .glitch-hover:hover {
+  .text-shimmer {
     animation: none !important;
   }
 }

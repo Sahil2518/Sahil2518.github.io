@@ -1,8 +1,21 @@
 import React from 'react'
 import { motion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, Award, GraduationCap, Download, CheckCircle2, MapPin, Calendar, ExternalLink, ShieldCheck, BookOpen } from 'lucide-react'
+import {
+  ArrowLeft,
+  ArrowRight,
+  Award,
+  GraduationCap,
+  Download,
+  CheckCircle2,
+  MapPin,
+  Calendar,
+  ExternalLink,
+  ShieldCheck,
+  BookOpen,
+} from 'lucide-react'
 import { EDUCATION_DATA, HONORS_AND_CERTIFICATIONS } from '../data/portfolioData'
-import { sound } from '../utils/audio'
+import { MaskedReveal, EDITORIAL_EASE } from '../components/EffectsPrimitives'
+import { CardTilt } from '../components/CardTilt'
 
 interface CitadelRealmProps {
   onBack: () => void
@@ -11,114 +24,108 @@ interface CitadelRealmProps {
 
 export const CitadelRealm: React.FC<CitadelRealmProps> = ({ onBack, onNext }) => {
   return (
-    <div className="space-y-12 py-6 overflow-hidden">
-      {/* Navigation Breadcrumb Bar */}
+    <div className="space-y-12 py-6">
       <motion.div
-        initial={{ opacity: 0, x: -50 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: false, amount: 0.15 }}
-        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className="flex items-center justify-between border-b border-zinc-800 pb-4"
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
+        className="flex items-center justify-between border-b border-white/[0.08] pb-4"
       >
         <button
-          onClick={() => {
-            sound.playClick()
-            onBack()
-          }}
-          className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-orange-400 transition-colors cursor-pointer"
+          onClick={onBack}
+          className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-white transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Return to World Map</span>
         </button>
 
         <button
-          onClick={() => {
-            sound.playEerieChime()
-            onNext()
-          }}
-          className="inline-flex items-center gap-2 text-xs font-mono text-orange-400 hover:text-orange-300 transition-colors cursor-pointer"
+          onClick={onNext}
+          className="inline-flex items-center gap-2 text-xs font-mono text-orange-300 hover:text-orange-200 transition-colors cursor-pointer"
         >
-          <span>Next: Zone VII (The Summoning Circle)</span>
+          <span>Next: Zone 07 (The Summoning Circle)</span>
           <ArrowRight className="w-4 h-4" />
         </button>
       </motion.div>
 
-      {/* Header — Bidirectional entrance */}
-      <motion.div
-        initial={{ opacity: 0, y: 30, filter: 'blur(8px)' }}
-        whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-        viewport={{ once: false, amount: 0.15 }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className="space-y-3"
-      >
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-rose-950/60 border border-rose-500/40 text-[11px] font-mono text-rose-300 shadow-[0_0_15px_rgba(244,63,94,0.25)]">
+      <div className="space-y-3">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.15 }}
+          transition={{ duration: 0.5, ease: EDITORIAL_EASE }}
+          className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-mono text-rose-300"
+        >
           <Award className="w-3.5 h-3.5 text-rose-400" />
-          <span>ZONE VI • THE CITADEL OF ACCOLADES &amp; CREDENTIALS</span>
-        </div>
+          <span>ZONE 06 · THE CITADEL OF ACCOLADES &amp; CREDENTIALS</span>
+        </motion.div>
 
-        <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-          Academic Standing &amp; Executive Honors
+        <h1 className="text-3xl sm:text-5xl font-bold text-white tracking-tight">
+          <MaskedReveal>Academic Standing &amp; Executive Honors</MaskedReveal>
         </h1>
 
-        <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed font-light max-w-2xl">
-          Final-year Computer Science undergrad at Vellore Institute of Technology (VIT-AP '27), based in Kolkata, West Bengal. Certified by Oracle Cloud Infrastructure in Generative AI and formally commended by industry leaders.
-        </p>
-      </motion.div>
+        <motion.p
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.15 }}
+          transition={{ duration: 0.55, delay: 0.08, ease: EDITORIAL_EASE }}
+          className="text-xs sm:text-sm text-zinc-300 leading-relaxed font-normal max-w-2xl"
+        >
+          Final-year Computer Science undergrad at Vellore Institute of Technology (VIT-AP '27), based in Kolkata, West Bengal. Certified by Oracle Cloud Infrastructure in Generative AI and formally commended by industry directors.
+        </motion.p>
+      </div>
 
-      {/* VIT-AP Degree Profile Card — Sweeps in from left */}
+      {/* VIT-AP Degree Card */}
       <motion.div
-        initial={{ opacity: 0, x: -70, filter: 'blur(8px)' }}
-        whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
+        initial={{ opacity: 0, y: 22 }}
+        whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: false, amount: 0.15 }}
-        transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-        className="glass-panel-dark rounded-2xl p-6 sm:p-8 border border-rose-500/30 space-y-5 shadow-[0_0_30px_rgba(244,63,94,0.12)]"
+        transition={{ duration: 0.6, ease: EDITORIAL_EASE }}
+        className="glass-panel-dark rounded-2xl p-6 sm:p-8 space-y-5"
       >
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-800 pb-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/[0.08] pb-5">
           <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-xl bg-rose-500/20 border border-rose-500/40 flex items-center justify-center text-rose-300 shrink-0 shadow-[0_0_20px_rgba(244,63,94,0.3)]">
-              <GraduationCap className="w-6 h-6" />
+            <div className="w-11 h-11 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-orange-300 shrink-0">
+              <GraduationCap className="w-5 h-5" />
             </div>
             <div>
-              <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-rose-950/80 border border-rose-500/30 text-[10px] font-mono text-rose-300 font-bold uppercase tracking-wider mb-1">
+              <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-white/[0.04] border border-white/10 text-[10px] font-mono text-orange-300 font-medium uppercase tracking-wider mb-1.5">
                 Final-Year Undergraduate ('27)
               </div>
-              <h2 className="text-lg sm:text-xl font-bold text-white">
+              <h2 className="text-lg sm:text-xl font-semibold text-white">
                 {EDUCATION_DATA.institution}
               </h2>
-              <div className="text-xs text-zinc-400 font-mono">
-                {EDUCATION_DATA.degree}
-              </div>
-              <div className="text-xs text-rose-400 font-mono mt-0.5">
+              <div className="text-xs text-zinc-400 font-mono">{EDUCATION_DATA.degree}</div>
+              <div className="text-xs text-orange-300 font-mono mt-0.5">
                 {EDUCATION_DATA.specialization}
               </div>
             </div>
           </div>
 
           <div className="flex flex-col sm:items-end text-xs font-mono text-zinc-400 space-y-1">
-            <span className="flex items-center gap-1">
+            <span className="flex items-center gap-1.5">
               <Calendar className="w-3.5 h-3.5 text-zinc-500" />
               {EDUCATION_DATA.period}
             </span>
-            <span className="flex items-center gap-1 text-zinc-300">
+            <span className="flex items-center gap-1.5 text-zinc-300">
               <MapPin className="w-3.5 h-3.5 text-orange-400" />
-              Kolkata, West Bengal (Resident)
+              Kolkata, West Bengal
             </span>
           </div>
         </div>
 
-        {/* Rigorous Core Computer Science Coursework */}
-        <div className="space-y-2">
+        <div className="space-y-2.5">
           <div className="text-xs font-mono uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-            <BookOpen className="w-3.5 h-3.5 text-rose-400" />
-            <span>Foundational Computer Science &amp; Mathematical Coursework:</span>
+            <BookOpen className="w-3.5 h-3.5 text-orange-400" />
+            <span>Core Computer Science &amp; Mathematical Coursework</span>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 pt-1">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
             {EDUCATION_DATA.coursework.map((course) => (
               <div
                 key={course}
-                className="p-2.5 rounded-xl bg-black/60 border border-zinc-800 text-xs font-mono text-zinc-300 flex items-center gap-2"
+                className="p-2.5 rounded-xl bg-black/45 border border-white/[0.06] text-xs font-mono text-zinc-300 flex items-center gap-2"
               >
-                <span className="text-rose-400 font-bold">•</span>
+                <span className="text-orange-400 font-bold">·</span>
                 <span className="truncate">{course}</span>
               </div>
             ))}
@@ -126,41 +133,38 @@ export const CitadelRealm: React.FC<CitadelRealmProps> = ({ onBack, onNext }) =>
         </div>
       </motion.div>
 
-      {/* Professional Certifications & LOR Cards — Sweeps in from right */}
+      {/* Certifications & LOR */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        {HONORS_AND_CERTIFICATIONS.map((cert, index) => {
-          const fromLeft = index % 2 === 0
-          const initialX = fromLeft ? -60 : 60
-
-          return (
-            <motion.div
-              key={cert.name}
-              initial={{ opacity: 0, x: initialX, filter: 'blur(8px)' }}
-              whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
-              viewport={{ once: false, amount: 0.15 }}
-              transition={{ duration: 0.65, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="glass-panel-dark rounded-2xl p-6 sm:p-7 border border-amber-500/40 space-y-4 shadow-[0_0_25px_rgba(245,158,11,0.15)] flex flex-col justify-between"
-            >
+        {HONORS_AND_CERTIFICATIONS.map((cert, index) => (
+          <motion.div
+            key={cert.name}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.15 }}
+            transition={{ duration: 0.6, delay: index * 0.08, ease: EDITORIAL_EASE }}
+            className="h-full"
+          >
+            <CardTilt className="glass-panel-dark rounded-2xl p-6 sm:p-7 space-y-4 h-full">
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-400 bg-amber-950/80 px-2.5 py-1 rounded border border-amber-500/30">
+                  <span className="text-[10px] font-mono font-medium uppercase tracking-wider text-orange-300 bg-white/[0.04] px-2.5 py-1 rounded-full border border-white/10">
                     {cert.credentialType}
                   </span>
                   <span className="text-xs font-mono text-zinc-500">{cert.year}</span>
                 </div>
 
                 <div>
-                  <h3 className="text-base sm:text-lg font-bold text-white">{cert.name}</h3>
-                  <div className="text-xs font-mono text-amber-300 mt-0.5">{cert.issuer}</div>
+                  <h3 className="text-base sm:text-lg font-semibold text-white">{cert.name}</h3>
+                  <div className="text-xs font-mono text-zinc-400 mt-0.5">{cert.issuer}</div>
                 </div>
 
-                <p className="text-xs text-zinc-300 leading-relaxed font-light">
+                <p className="text-xs text-zinc-300 leading-relaxed font-normal">
                   {cert.description}
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-zinc-800 flex items-center justify-between">
-                <span className="text-[11px] font-mono text-emerald-400 flex items-center gap-1 font-bold">
+              <div className="pt-4 border-t border-white/[0.07] flex items-center justify-between">
+                <span className="text-[11px] font-mono text-emerald-400 flex items-center gap-1.5 font-medium">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   Verified Credential
                 </span>
@@ -169,42 +173,42 @@ export const CitadelRealm: React.FC<CitadelRealmProps> = ({ onBack, onNext }) =>
                   download={cert.link.endsWith('.pdf')}
                   target={cert.link.startsWith('http') ? '_blank' : '_self'}
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-mono text-amber-400 hover:text-amber-300 font-bold"
+                  className="inline-flex items-center gap-1.5 text-xs font-mono text-orange-300 hover:text-white font-medium transition-colors"
                 >
-                  <span>{cert.link.endsWith('.pdf') ? 'Download PDF' : 'Verify Certificate'}</span>
+                  <span>{cert.link.endsWith('.pdf') ? 'Download PDF' : 'Verify Credential'}</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
-            </motion.div>
-          )
-        })}
+            </CardTilt>
+          </motion.div>
+        ))}
       </div>
 
-      {/* Verified Resume Download Banner */}
+      {/* Resume Dossier Banner */}
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: false, amount: 0.15 }}
-        transition={{ duration: 0.55 }}
-        className="glass-panel-dark p-6 rounded-2xl border border-rose-500/40 shadow-[0_0_35px_rgba(244,63,94,0.15)] flex flex-col sm:flex-row items-center justify-between gap-4"
+        transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
+        className="glass-panel-dark p-6 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4"
       >
         <div className="space-y-1 text-center sm:text-left">
-          <h3 className="text-base font-bold text-white flex items-center gap-2 justify-center sm:justify-start">
+          <h3 className="text-base font-semibold text-white flex items-center gap-2 justify-center sm:justify-start">
             <ShieldCheck className="w-5 h-5 text-emerald-400" />
             <span>Complete Verified Engineering Dossier Available</span>
           </h3>
           <p className="text-xs text-zinc-400 font-mono">
-            Download the official resume containing complete project breakdowns, academic coursework, and verified contact coordinates.
+            Official resume containing complete project benchmarks, coursework, and verified contact coordinates.
           </p>
         </div>
 
         <a
           href="/Sahil_Agarwal_AI_Engineer_Resume.pdf"
           download
-          className="px-6 py-3 rounded-xl bg-gradient-to-r from-rose-500 via-orange-500 to-amber-500 hover:opacity-90 text-zinc-950 font-extrabold text-xs uppercase tracking-wider flex items-center gap-2 shadow-[0_0_25px_rgba(244,63,94,0.4)] cursor-pointer shrink-0 transition-transform active:scale-95"
+          className="px-6 py-2.5 rounded-full bg-white text-zinc-950 hover:bg-orange-400 font-mono font-semibold text-xs uppercase tracking-wider flex items-center gap-2 cursor-pointer shrink-0 transition-colors active:scale-95"
         >
           <Download className="w-4 h-4" />
-          <span>Download Resume PDF</span>
+          <span>Download Resume</span>
         </a>
       </motion.div>
     </div>

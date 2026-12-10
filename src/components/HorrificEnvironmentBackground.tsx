@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
-import { motion, AnimatePresence, useMotionValue, useSpring } from 'framer-motion'
-import { Sparkles } from 'lucide-react'
+import { motion, AnimatePresence, useMotionValue, useSpring, useScroll, useTransform } from 'framer-motion'
+import { Sparkles, Moon, Landmark, Trees } from 'lucide-react'
 import graveyardImg from '../assets/backgrounds/night_graveyard.jpg'
 import mansionImg from '../assets/backgrounds/haunted_mansion_inside.jpg'
 import forestImg from '../assets/backgrounds/horrific_forest.jpg'
@@ -18,9 +18,8 @@ const BACKGROUND_CONFIGS: Record<
   EnvironmentType,
   {
     name: string
-    icon: string
+    shortLabel: string
     image: string
-    badge: string
     flashlightColor: string
     auroraLeft: string
     auroraRight: string
@@ -28,32 +27,35 @@ const BACKGROUND_CONFIGS: Record<
 > = {
   graveyard: {
     name: 'Night Graveyard',
-    icon: '🪦',
+    shortLabel: 'Graveyard',
     image: graveyardImg,
-    badge: 'Ancient Cemetery & Moonlit Tombstones',
-    flashlightColor: 'rgba(249, 115, 22, 0.16)',
-    auroraLeft: 'bg-orange-600/15',
-    auroraRight: 'bg-purple-600/15',
+    flashlightColor: 'rgba(251, 146, 60, 0.11)',
+    auroraLeft: 'bg-orange-600/10',
+    auroraRight: 'bg-stone-500/10',
   },
   mansion: {
-    name: 'Haunted House Inside',
-    icon: '🏚️',
+    name: 'Haunted Mansion',
+    shortLabel: 'Mansion',
     image: mansionImg,
-    badge: 'Decaying Victorian Hall & Peeling Walls',
-    flashlightColor: 'rgba(245, 158, 11, 0.17)',
-    auroraLeft: 'bg-amber-600/15',
-    auroraRight: 'bg-violet-700/15',
+    flashlightColor: 'rgba(245, 158, 11, 0.12)',
+    auroraLeft: 'bg-amber-600/10',
+    auroraRight: 'bg-zinc-600/10',
   },
   forest: {
     name: 'Horrific Forest',
-    icon: '🌲',
+    shortLabel: 'Forest',
     image: forestImg,
-    badge: 'Ancient Twisted Jungle & Creeping Fog',
-    flashlightColor: 'rgba(16, 185, 129, 0.16)',
-    auroraLeft: 'bg-emerald-600/15',
-    auroraRight: 'bg-teal-600/15',
+    flashlightColor: 'rgba(52, 211, 153, 0.1)',
+    auroraLeft: 'bg-emerald-700/10',
+    auroraRight: 'bg-teal-700/10',
   },
 }
+
+const SCENE_OPTIONS: { id: EnvironmentType; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
+  { id: 'graveyard', label: 'Graveyard', icon: Moon },
+  { id: 'mansion', label: 'Mansion', icon: Landmark },
+  { id: 'forest', label: 'Forest', icon: Trees },
+]
 
 export const HorrificEnvironmentBackground: React.FC<HorrificEnvironmentBackgroundProps> = ({
   environment = 'graveyard',
@@ -65,11 +67,13 @@ export const HorrificEnvironmentBackground: React.FC<HorrificEnvironmentBackgrou
   const [mousePos, setMousePos] = useState({ x: -1000, y: -1000 })
   const [lightning, setLightning] = useState(false)
 
-  // Smooth spring parallax values for 3D background depth
+  const { scrollY } = useScroll()
+  const scrollShiftY = useTransform(scrollY, [0, 1200], [0, -36])
+
   const rawParallaxX = useMotionValue(0)
   const rawParallaxY = useMotionValue(0)
-  const parallaxX = useSpring(rawParallaxX, { stiffness: 45, damping: 20 })
-  const parallaxY = useSpring(rawParallaxY, { stiffness: 45, damping: 20 })
+  const parallaxX = useSpring(rawParallaxX, { stiffness: 35, damping: 24 })
+  const parallaxY = useSpring(rawParallaxY, { stiffness: 35, damping: 24 })
 
   useEffect(() => {
     setCurrentEnv(environment)
@@ -79,8 +83,8 @@ export const HorrificEnvironmentBackground: React.FC<HorrificEnvironmentBackgrou
     const handleMouseMove = (e: MouseEvent) => {
       setMousePos({ x: e.clientX, y: e.clientY })
       if (fxEnabled) {
-        const normX = (e.clientX / window.innerWidth - 0.5) * -28
-        const normY = (e.clientY / window.innerHeight - 0.5) * -20
+        const normX = (e.clientX / window.innerWidth - 0.5) * -18
+        const normY = (e.clientY / window.innerHeight - 0.5) * -14
         rawParallaxX.set(normX)
         rawParallaxY.set(normY)
       } else {
@@ -92,7 +96,7 @@ export const HorrificEnvironmentBackground: React.FC<HorrificEnvironmentBackgrou
     return () => window.removeEventListener('mousemove', handleMouseMove)
   }, [fxEnabled, rawParallaxX, rawParallaxY])
 
-  // Occasional dramatic storm lightning
+  // Subtle distant lightning flicker
   useEffect(() => {
     if (!fxEnabled) {
       setLightning(false)
@@ -101,17 +105,17 @@ export const HorrificEnvironmentBackground: React.FC<HorrificEnvironmentBackgrou
     let timeoutId: ReturnType<typeof setTimeout>
     const triggerLightning = () => {
       setLightning(true)
-      setTimeout(() => setLightning(false), 90)
+      setTimeout(() => setLightning(false), 75)
       setTimeout(() => {
         setLightning(true)
-        setTimeout(() => setLightning(false), 140)
-      }, 180)
+        setTimeout(() => setLightning(false), 110)
+      }, 170)
 
-      const nextDelay = 16000 + Math.random() * 12000
+      const nextDelay = 18000 + Math.random() * 14000
       timeoutId = setTimeout(triggerLightning, nextDelay)
     }
 
-    timeoutId = setTimeout(triggerLightning, 11000)
+    timeoutId = setTimeout(triggerLightning, 14000)
     return () => clearTimeout(timeoutId)
   }, [fxEnabled])
 
@@ -124,14 +128,14 @@ export const HorrificEnvironmentBackground: React.FC<HorrificEnvironmentBackgrou
 
   return (
     <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none">
-      {/* ── Real High-Definition Photographic Background Image with 3D Parallax ── */}
+      {/* ── Real Photographic Background with Scroll + Pointer Parallax ── */}
       <AnimatePresence mode="wait">
         <motion.div
           key={currentEnv}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
+          initial={{ opacity: 0, scale: 1.03 }}
+          animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.85, ease: 'easeInOut' }}
+          transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
           className="absolute inset-0 w-full h-full"
         >
           <motion.div
@@ -141,145 +145,110 @@ export const HorrificEnvironmentBackground: React.FC<HorrificEnvironmentBackgrou
             <motion.img
               src={activeConfig.image}
               alt={activeConfig.name}
-              animate={fxEnabled ? { scale: [1.02, 1.06, 1.02] } : { scale: 1.02 }}
-              transition={{ repeat: Infinity, duration: 24, ease: 'easeInOut' }}
-              className="w-full h-full object-cover object-center filter brightness-95 contrast-105"
+              style={fxEnabled ? { y: scrollShiftY } : undefined}
+              animate={fxEnabled ? { scale: [1.03, 1.06, 1.03] } : { scale: 1.03 }}
+              transition={{ repeat: Infinity, duration: 30, ease: 'easeInOut' }}
+              className="w-full h-full object-cover object-center filter brightness-[0.88] contrast-[1.06]"
             />
           </motion.div>
 
-          {/* Gentle cinematic tint so real photo stays vivid and text stays high-contrast */}
-          <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/25 to-black/60 pointer-events-none" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_42%,rgba(6,3,9,0.68)_98%)] pointer-events-none" />
+          {/* Architectural Dark Wash */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#060409]/60 via-[#060409]/35 to-[#060409]/75 pointer-events-none" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_38%,rgba(6,4,9,0.72)_98%)] pointer-events-none" />
         </motion.div>
       </AnimatePresence>
 
-      {/* ── Spectral Aurora Glow Orbs ── */}
+      {/* ── Subtle Ambient Lighting Orbs ── */}
       {fxEnabled && (
         <>
           <motion.div
-            animate={{ opacity: [0.35, 0.7, 0.35], scale: [1, 1.12, 1] }}
-            transition={{ repeat: Infinity, duration: 9, ease: 'easeInOut' }}
-            className={`absolute -top-32 -left-24 w-[480px] h-[480px] ${activeConfig.auroraLeft} blur-[120px] rounded-full pointer-events-none`}
+            animate={{ opacity: [0.35, 0.6, 0.35] }}
+            transition={{ repeat: Infinity, duration: 10, ease: 'easeInOut' }}
+            className={`absolute -top-32 -left-24 w-[480px] h-[480px] ${activeConfig.auroraLeft} blur-[140px] rounded-full pointer-events-none`}
           />
           <motion.div
-            animate={{ opacity: [0.3, 0.65, 0.3], scale: [1.08, 0.96, 1.08] }}
-            transition={{ repeat: Infinity, duration: 11, ease: 'easeInOut' }}
-            className={`absolute -bottom-32 -right-24 w-[500px] h-[500px] ${activeConfig.auroraRight} blur-[130px] rounded-full pointer-events-none`}
+            animate={{ opacity: [0.3, 0.55, 0.3] }}
+            transition={{ repeat: Infinity, duration: 13, ease: 'easeInOut' }}
+            className={`absolute -bottom-32 -right-24 w-[480px] h-[480px] ${activeConfig.auroraRight} blur-[140px] rounded-full pointer-events-none`}
           />
         </>
       )}
 
-      {/* ── Lightning Strike Ambient Sky Illumination ── */}
+      {/* ── Subtle Sky Lightning Wash ── */}
       <div
-        className={`absolute inset-0 bg-white/25 transition-opacity duration-75 pointer-events-none z-10 ${
+        className={`absolute inset-0 bg-white/15 transition-opacity duration-75 pointer-events-none z-10 ${
           lightning ? 'opacity-100' : 'opacity-0'
         }`}
       />
 
-      {/* ── Interactive Lantern / Flashlight Beam Tracking Cursor ── */}
+      {/* ── Soft Cursor Lantern Glow ── */}
       {fxEnabled && (
         <div
-          className="absolute pointer-events-none z-15 transition-transform duration-75 ease-out"
+          className="absolute pointer-events-none z-15 transition-transform duration-100 ease-out"
           style={{
-            width: '800px',
-            height: '800px',
-            left: `${mousePos.x - 400}px`,
-            top: `${mousePos.y - 400}px`,
-            background: `radial-gradient(circle, ${activeConfig.flashlightColor} 0%, rgba(255, 255, 255, 0.04) 40%, transparent 75%)`,
+            width: '720px',
+            height: '720px',
+            left: `${mousePos.x - 360}px`,
+            top: `${mousePos.y - 360}px`,
+            background: `radial-gradient(circle, ${activeConfig.flashlightColor} 0%, rgba(255, 255, 255, 0.025) 38%, transparent 72%)`,
             willChange: 'left, top',
           }}
         />
       )}
 
-      {/* ── Low-Lying Volumetric Ground Fog Layers ── */}
+      {/* ── Subtle Ground Mist ── */}
       {fxEnabled && (
-        <>
-          <motion.div
-            animate={{ x: [-90, 90, -90] }}
-            transition={{ repeat: Infinity, duration: 20, ease: 'easeInOut' }}
-            className="absolute bottom-0 inset-x-0 h-44 bg-gradient-to-t from-black/80 via-purple-950/25 to-transparent blur-2xl z-12 pointer-events-none"
-          />
-          <motion.div
-            animate={{ x: [80, -80, 80] }}
-            transition={{ repeat: Infinity, duration: 15, ease: 'easeInOut' }}
-            className="absolute -bottom-4 inset-x-0 h-32 bg-gradient-to-t from-black/75 via-orange-950/15 to-transparent blur-2xl z-13 pointer-events-none"
-          />
-        </>
+        <motion.div
+          animate={{ x: [-60, 60, -60] }}
+          transition={{ repeat: Infinity, duration: 24, ease: 'easeInOut' }}
+          className="absolute bottom-0 inset-x-0 h-36 bg-gradient-to-t from-[#060409]/85 via-zinc-950/25 to-transparent blur-2xl z-12 pointer-events-none"
+        />
       )}
 
-      {/* ── Subtle Cinematic Grain Texture ── */}
-      <div className="absolute inset-0 film-grain opacity-30 pointer-events-none z-14" />
+      {/* ── Fine Cinematic Film Grain ── */}
+      <div className="absolute inset-0 film-grain opacity-25 pointer-events-none z-14" />
 
-      {/* ── Corner Gothic Spiderwebs ── */}
-      <div className="absolute top-0 left-0 w-44 h-44 opacity-40 pointer-events-none z-20">
-        <svg viewBox="0 0 100 100" className="w-full h-full fill-none stroke-zinc-300 stroke-[0.9]">
-          <path d="M0,0 Q35,5 70,0 M0,0 Q5,35 0,70 M0,0 L70,70 M0,0 L35,80 M0,0 L80,35" />
-          <path d="M0,20 Q15,18 20,0 M0,40 Q28,38 40,0 M0,60 Q42,56 60,0 M0,80 Q56,76 80,0" />
-          <path d="M15,15 Q25,25 35,15 M30,30 Q45,45 60,30 M45,45 Q65,65 85,45" />
-        </svg>
-      </div>
-
-      <div className="absolute top-0 right-0 w-44 h-44 opacity-40 pointer-events-none z-20 scale-x-[-1]">
-        <svg viewBox="0 0 100 100" className="w-full h-full fill-none stroke-zinc-300 stroke-[0.9]">
-          <path d="M0,0 Q35,5 70,0 M0,0 Q5,35 0,70 M0,0 L70,70 M0,0 L35,80 M0,0 L80,35" />
-          <path d="M0,20 Q15,18 20,0 M0,40 Q28,38 40,0 M0,60 Q42,56 60,0 M0,80 Q56,76 80,0" />
-          <path d="M15,15 Q25,25 35,15 M30,30 Q45,45 60,30 M45,45 Q65,65 85,45" />
-        </svg>
-      </div>
-
-      {/* ── Real Scene + FX Dock (Bottom Left) ── */}
-      <div className="fixed bottom-6 left-6 z-40 pointer-events-auto flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-black/85 border border-orange-500/40 backdrop-blur-xl shadow-[0_0_30px_rgba(249,115,22,0.35)]">
-        <span className="text-[10px] font-mono text-zinc-300 uppercase tracking-widest px-2 font-bold hidden md:inline">
-          Scene:
-        </span>
-        <button
-          onClick={() => setEnv('graveyard')}
-          className={`px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-mono transition-all cursor-pointer flex items-center gap-1.5 ${
-            currentEnv === 'graveyard'
-              ? 'bg-gradient-to-r from-orange-500 to-amber-500 text-zinc-950 font-extrabold shadow-[0_0_15px_rgba(249,115,22,0.6)]'
-              : 'text-zinc-300 hover:text-white hover:bg-zinc-900/80'
-          }`}
-          title="Real Night Graveyard with tombstones and moonlit fog"
-        >
-          <span>🪦 Graveyard</span>
-        </button>
-        <button
-          onClick={() => setEnv('mansion')}
-          className={`px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-mono transition-all cursor-pointer flex items-center gap-1.5 ${
-            currentEnv === 'mansion'
-              ? 'bg-gradient-to-r from-purple-500 to-violet-600 text-white font-extrabold shadow-[0_0_15px_rgba(168,85,247,0.6)]'
-              : 'text-zinc-300 hover:text-white hover:bg-zinc-900/80'
-          }`}
-          title="Real Haunted House Inside with decaying staircase and wallpaper"
-        >
-          <span>🏚️ Mansion</span>
-        </button>
-        <button
-          onClick={() => setEnv('forest')}
-          className={`px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-mono transition-all cursor-pointer flex items-center gap-1.5 ${
-            currentEnv === 'forest'
-              ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-zinc-950 font-extrabold shadow-[0_0_15px_rgba(16,185,129,0.6)]'
-              : 'text-zinc-300 hover:text-white hover:bg-zinc-900/80'
-          }`}
-          title="Real Horrific Forest with massive ancient trees and thick fog"
-        >
-          <span>🌲 Forest</span>
-        </button>
+      {/* ── Sleek Scene & FX Switcher Dock (Bottom Left) ── */}
+      <div className="fixed bottom-6 left-6 z-40 pointer-events-auto flex items-center gap-1 p-1 rounded-full bg-[#09070d]/85 border border-white/10 backdrop-blur-xl shadow-2xl">
+        {SCENE_OPTIONS.map((opt) => {
+          const Icon = opt.icon
+          const isActive = currentEnv === opt.id
+          return (
+            <button
+              key={opt.id}
+              onClick={() => setEnv(opt.id)}
+              className={`relative px-3 py-1.5 rounded-full text-[11px] font-mono transition-colors cursor-pointer flex items-center gap-1.5 ${
+                isActive ? 'text-white font-medium' : 'text-zinc-400 hover:text-zinc-200'
+              }`}
+              title={`Switch scene to ${opt.label}`}
+            >
+              {isActive && (
+                <motion.div
+                  layoutId="activeSceneTab"
+                  transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                  className="absolute inset-0 rounded-full bg-white/10 border border-white/15"
+                />
+              )}
+              <Icon className={`w-3.5 h-3.5 relative z-10 ${isActive ? 'text-orange-400' : 'text-zinc-500'}`} />
+              <span className="relative z-10 hidden sm:inline">{opt.label}</span>
+            </button>
+          )
+        })}
 
         {onToggleFx && (
           <>
-            <div className="w-px h-5 bg-zinc-800 mx-0.5" />
+            <div className="w-px h-4 bg-white/10 mx-0.5" />
             <button
               onClick={onToggleFx}
-              className={`px-2.5 py-1.5 rounded-xl text-xs font-mono transition-all cursor-pointer flex items-center gap-1 ${
+              className={`px-2.5 py-1.5 rounded-full text-[11px] font-mono transition-colors cursor-pointer flex items-center gap-1.5 ${
                 fxEnabled
-                  ? 'bg-white/10 text-amber-300 border border-amber-400/40 shadow-[0_0_12px_rgba(251,191,36,0.25)]'
+                  ? 'text-orange-300 bg-orange-500/10'
                   : 'text-zinc-500 hover:text-zinc-300'
               }`}
-              title="Toggle 3D Tilt, Embers, Click Sparks, Parallax & Spectral Cursor"
+              title="Toggle parallax, atmospheric embers, and 3D tilt"
             >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">{fxEnabled ? 'FX ON' : 'FX OFF'}</span>
+              <Sparkles className="w-3 h-3" />
+              <span className="hidden sm:inline">{fxEnabled ? 'Motion' : 'Static'}</span>
             </button>
           </>
         )}

@@ -1,6 +1,8 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react'
 import { motion, useSpring } from 'framer-motion'
 
+export const EDITORIAL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]
+
 interface MagneticWrapperProps {
   children: React.ReactNode
   strength?: number
@@ -8,15 +10,15 @@ interface MagneticWrapperProps {
 }
 
 /**
- * Pulls interactive elements subtly toward the cursor on hover with spring physics.
+ * Refined magnetic pull toward pointer with taut spring tension.
  */
 export const MagneticWrapper: React.FC<MagneticWrapperProps> = ({
   children,
-  strength = 0.28,
+  strength = 0.2,
   className = '',
 }) => {
   const ref = useRef<HTMLDivElement>(null)
-  const springConfig = { stiffness: 320, damping: 20, mass: 0.5 }
+  const springConfig = { stiffness: 360, damping: 24, mass: 0.45 }
   const x = useSpring(0, springConfig)
   const y = useSpring(0, springConfig)
 
@@ -47,21 +49,55 @@ export const MagneticWrapper: React.FC<MagneticWrapperProps> = ({
   )
 }
 
+interface MaskedRevealProps {
+  children: React.ReactNode
+  delay?: number
+  className?: string
+  bidirectional?: boolean
+}
+
+/**
+ * Editorial baseline clip reveal (no blurry pops — sharp typographic rise).
+ */
+export const MaskedReveal: React.FC<MaskedRevealProps> = ({
+  children,
+  delay = 0,
+  className = '',
+  bidirectional = true,
+}) => {
+  return (
+    <div className={`overflow-hidden ${className}`}>
+      <motion.div
+        initial={{ y: '105%', opacity: 0.001 }}
+        whileInView={{ y: '0%', opacity: 1 }}
+        viewport={{ once: !bidirectional, amount: 0.2 }}
+        transition={{
+          duration: 0.72,
+          delay,
+          ease: EDITORIAL_EASE,
+        }}
+      >
+        {children}
+      </motion.div>
+    </div>
+  )
+}
+
 interface ScrambleTextProps {
   text: string
   className?: string
   triggerOnHover?: boolean
 }
 
-const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*@'
+const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
 
 /**
- * Decodes text with a crisp cyber/arcane scramble animation on mount and optional hover.
+ * Crisp technical coordinate decode effect for labels/metadata.
  */
 export const ScrambleText: React.FC<ScrambleTextProps> = ({
   text,
   className = '',
-  triggerOnHover = true,
+  triggerOnHover = false,
 }) => {
   const [display, setDisplay] = useState(text)
   const frameRef = useRef<number | null>(null)
@@ -81,14 +117,14 @@ export const ScrambleText: React.FC<ScrambleTextProps> = ({
         text
           .split('')
           .map((char, idx) => {
-            if (char === ' ') return ' '
+            if (char === ' ' || char === '·' || char === '/') return char
             if (idx < iteration) return text[idx]
             return GLYPHS[Math.floor(Math.random() * GLYPHS.length)]
           })
           .join('')
       )
 
-      iteration += Math.max(0.45, totalLength / 26)
+      iteration += Math.max(0.75, totalLength / 18)
       if (iteration < totalLength) {
         frameRef.current = requestAnimationFrame(animate)
       } else {

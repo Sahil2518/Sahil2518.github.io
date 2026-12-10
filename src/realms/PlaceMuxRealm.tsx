@@ -1,9 +1,10 @@
 import React from 'react'
 import { motion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, Bot, Sparkles, Layers, Network, CheckCircle2, Calendar } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Bot, Layers, Network, CheckCircle2, Calendar } from 'lucide-react'
 import { GithubIcon } from '../components/SocialIcons'
 import { CursedArchivesVisual } from '../components/ThemedVisualDioramas'
-import { sound } from '../utils/audio'
+import { MaskedReveal, EDITORIAL_EASE } from '../components/EffectsPrimitives'
+import { CardTilt } from '../components/CardTilt'
 
 interface PlaceMuxRealmProps {
   onBack: () => void
@@ -12,124 +13,120 @@ interface PlaceMuxRealmProps {
 
 export const PlaceMuxRealm: React.FC<PlaceMuxRealmProps> = ({ onBack, onNext }) => {
   return (
-    <div className="space-y-12 py-6 overflow-hidden">
-      {/* Navigation Breadcrumb Bar */}
+    <div className="space-y-12 py-6">
       <motion.div
-        initial={{ opacity: 0, x: -50 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: false, amount: 0.15 }}
-        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className="flex items-center justify-between border-b border-zinc-800 pb-4"
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
+        className="flex items-center justify-between border-b border-white/[0.08] pb-4"
       >
         <button
-          onClick={() => {
-            sound.playClick()
-            onBack()
-          }}
-          className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-orange-400 transition-colors cursor-pointer"
+          onClick={onBack}
+          className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-white transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Return to World Map</span>
         </button>
 
         <button
-          onClick={() => {
-            sound.playEerieChime()
-            onNext()
-          }}
-          className="inline-flex items-center gap-2 text-xs font-mono text-amber-400 hover:text-amber-300 transition-colors cursor-pointer"
+          onClick={onNext}
+          className="inline-flex items-center gap-2 text-xs font-mono text-orange-300 hover:text-orange-200 transition-colors cursor-pointer"
         >
-          <span>Next: Zone V (The Alchemist's Grimoire)</span>
+          <span>Next: Zone 05 (Alchemist's Grimoire)</span>
           <ArrowRight className="w-4 h-4" />
         </button>
       </motion.div>
 
-      {/* Header — Bidirectional Entrance */}
-      <motion.div
-        initial={{ opacity: 0, y: 30, filter: 'blur(8px)' }}
-        whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-        viewport={{ once: false, amount: 0.15 }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className="space-y-3"
-      >
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-950/60 border border-cyan-500/40 text-[11px] font-mono text-cyan-300 shadow-[0_0_15px_rgba(6,182,212,0.25)]">
+      <div className="space-y-3">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.15 }}
+          transition={{ duration: 0.5, ease: EDITORIAL_EASE }}
+          className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-mono text-cyan-300"
+        >
           <Bot className="w-3.5 h-3.5 text-cyan-400" />
-          <span>ZONE IV • SEMANTIC ONTOLOGY &amp; KNOWLEDGE GRAPHS</span>
-        </div>
+          <span>ZONE 04 · SEMANTIC ONTOLOGY &amp; KNOWLEDGE GRAPHS</span>
+        </motion.div>
 
-        <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-          The Cursed Archives
+        <h1 className="text-3xl sm:text-5xl font-bold text-white tracking-tight">
+          <MaskedReveal>The Cursed Archives</MaskedReveal>
         </h1>
 
-        <div className="flex flex-wrap items-center gap-3 text-xs text-zinc-400 font-mono">
-          <span className="text-white font-semibold">PlaceMux 7-Layer Matching Engine</span>
-          <span>•</span>
-          <span className="text-cyan-400 font-bold">ESCO Skill Taxonomy</span>
-          <span>•</span>
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.15 }}
+          transition={{ duration: 0.5, delay: 0.08, ease: EDITORIAL_EASE }}
+          className="flex flex-wrap items-center gap-3 text-xs text-zinc-400 font-mono"
+        >
+          <span className="text-zinc-100 font-semibold">PlaceMux 7-Layer Matching Engine</span>
+          <span>·</span>
+          <span className="text-cyan-300 font-medium">ESCO Skill Taxonomy</span>
+          <span>·</span>
           <span className="text-emerald-400 flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" />
             Zero Regex Rejections
           </span>
-          <span>•</span>
-          <span className="text-orange-400 flex items-center gap-1">
+          <span>·</span>
+          <span className="text-orange-300 flex items-center gap-1">
             <Calendar className="w-3.5 h-3.5" />
             2026 Core Release
           </span>
-        </div>
-      </motion.div>
+        </motion.div>
+      </div>
 
-      {/* Interactive Diorama */}
       <motion.div
-        initial={{ opacity: 0, scale: 0.95, filter: 'blur(10px)' }}
-        whileInView={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: false, amount: 0.15 }}
-        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.65, ease: EDITORIAL_EASE }}
       >
         <CursedArchivesVisual />
       </motion.div>
 
-      {/* Architectural Breakdown */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <motion.div
-          initial={{ opacity: 0, x: -60 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.15 }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          className="glass-panel-dark p-6 rounded-2xl border border-cyan-500/30 space-y-3"
+          transition={{ duration: 0.6, ease: EDITORIAL_EASE }}
         >
-          <div className="flex items-center gap-2">
-            <Network className="w-5 h-5 text-cyan-400" />
-            <h3 className="text-base font-bold text-white">ESCO Taxonomy Normalization</h3>
-          </div>
-          <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-            Eliminated fragile regex keyword filters that reject qualified candidates simply due to varying job nomenclature. By anchoring skills to the European Standard Classification of Occupations (ESCO) multilingual taxonomy graph, terms like "CV Engineer" and "Vision Model Developer" align to the identical ontological node.
-          </p>
+          <CardTilt className="glass-panel-dark p-6 rounded-2xl space-y-3 h-full">
+            <div className="flex items-center gap-2.5">
+              <Network className="w-5 h-5 text-cyan-400" />
+              <h3 className="text-base font-semibold text-white">ESCO Taxonomy Normalization</h3>
+            </div>
+            <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+              Eliminated fragile regex keyword filters that reject qualified candidates simply due to varying job nomenclature. By anchoring skills to the European Standard Classification of Occupations (ESCO) multilingual taxonomy graph, terms like "CV Engineer" and "Vision Model Developer" align to the identical ontological node.
+            </p>
+          </CardTilt>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, x: 60 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.15 }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          className="glass-panel-dark p-6 rounded-2xl border border-purple-500/30 space-y-3"
+          transition={{ duration: 0.6, delay: 0.08, ease: EDITORIAL_EASE }}
         >
-          <div className="flex items-center gap-2">
-            <Layers className="w-5 h-5 text-purple-400" />
-            <h3 className="text-base font-bold text-white">7-Layer Multimodal Alignment</h3>
-          </div>
-          <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-            Architected a 7-layer scoring pipeline evaluating hard technical proficiencies, project evidence, tenure trajectory, and vector cosine similarities. Integrated Gemini API for structured entity extraction with automated semantic fallback to scikit-learn embeddings.
-          </p>
+          <CardTilt className="glass-panel-dark p-6 rounded-2xl space-y-3 h-full">
+            <div className="flex items-center gap-2.5">
+              <Layers className="w-5 h-5 text-purple-400" />
+              <h3 className="text-base font-semibold text-white">7-Layer Multimodal Alignment</h3>
+            </div>
+            <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+              Architected a 7-layer scoring pipeline evaluating hard technical proficiencies, project evidence, tenure trajectory, and vector cosine similarities. Integrated Gemini API for structured entity extraction with automated semantic fallback to scikit-learn embeddings.
+            </p>
+          </CardTilt>
         </motion.div>
       </div>
 
-      {/* Repository Action */}
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: false, amount: 0.15 }}
-        transition={{ duration: 0.55 }}
-        className="glass-panel-dark p-5 rounded-xl border border-cyan-500/30 flex items-center justify-between"
+        transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
+        className="glass-panel-dark p-5 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
       >
         <div className="text-xs font-mono text-zinc-300">
           Explore the ResumeMatcher engine and taxonomy graph code on GitHub.
@@ -138,9 +135,9 @@ export const PlaceMuxRealm: React.FC<PlaceMuxRealmProps> = ({ onBack, onNext }) 
           href="https://github.com/Sahil2518/ResumeMatcher_FULL_TRANSFER"
           target="_blank"
           rel="noopener noreferrer"
-          className="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 text-zinc-950 font-bold text-xs uppercase tracking-wider flex items-center gap-2 shadow-[0_0_20px_rgba(6,182,212,0.4)] cursor-pointer"
+          className="px-4 py-2 rounded-full bg-white text-zinc-950 hover:bg-orange-400 font-mono font-semibold text-xs uppercase tracking-wider flex items-center gap-2 cursor-pointer transition-colors shrink-0"
         >
-          <GithubIcon className="w-4 h-4 text-zinc-950" />
+          <GithubIcon className="w-4 h-4" />
           <span>View Source Code</span>
         </a>
       </motion.div>

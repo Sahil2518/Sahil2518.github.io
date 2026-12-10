@@ -105,8 +105,8 @@ export const ScrollHUD: React.FC<ScrollHUDProps> = ({
               {isActive && (
                 <motion.div
                   layoutId="activeHUDIndicator"
-                  className="absolute inset-0 rounded-full bg-orange-500/35 border border-orange-500 animate-ping"
-                  transition={{ duration: 1.5, repeat: Infinity }}
+                  className="absolute inset-0 rounded-full border border-orange-400/60"
+                  transition={{ type: 'spring', stiffness: 360, damping: 28 }}
                 />
               )}
               <div

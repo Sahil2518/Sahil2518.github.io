@@ -12,9 +12,9 @@ interface CardTiltProps extends React.HTMLAttributes<HTMLDivElement> {
 export const CardTilt: React.FC<CardTiltProps> = ({
   children,
   className = '',
-  glareColor = 'rgba(249, 115, 22, 0.16)',
-  borderGlowColor = 'rgba(249, 115, 22, 0.45)',
-  maxTilt = 8,
+  glareColor = 'rgba(255, 255, 255, 0.06)',
+  borderGlowColor = 'rgba(251, 146, 60, 0.35)',
+  maxTilt = 3.5,
   disabled = false,
   style,
   ...rest
@@ -60,34 +60,34 @@ export const CardTilt: React.FC<CardTiltProps> = ({
       onMouseMove={handleMouseMove}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className={`relative overflow-hidden transition-transform duration-200 ease-out ${className}`}
+      className={`relative overflow-hidden transition-transform duration-300 ease-out ${className}`}
       style={{
         transform:
           !disabled && isHovered
-            ? `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.018, 1.018, 1.018)`
-            : 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)',
+            ? `perspective(1200px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-2px)`
+            : 'perspective(1200px) rotateX(0deg) rotateY(0deg) translateY(0px)',
         transformStyle: 'preserve-3d',
         willChange: 'transform',
         ...style,
       }}
       {...rest}
     >
-      {/* Dynamic Specular Mouse Spotlight Sheen */}
+      {/* Subtle Specular Glass Sheen */}
       <div
         className="pointer-events-none absolute -inset-px transition-opacity duration-300 z-10"
         style={{
           opacity: isHovered && !disabled ? 1 : 0,
-          background: `radial-gradient(420px circle at ${spotlightPos.x}px ${spotlightPos.y}px, ${glareColor}, transparent 68%)`,
+          background: `radial-gradient(380px circle at ${spotlightPos.x}px ${spotlightPos.y}px, ${glareColor}, transparent 65%)`,
         }}
       />
 
-      {/* Mouse-Following Border Edge Illumination */}
+      {/* Razor-Thin Border Illumination */}
       <div
         className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-300 z-10"
         style={{
           opacity: isHovered && !disabled ? 1 : 0,
           padding: '1px',
-          background: `radial-gradient(280px circle at ${spotlightPos.x}px ${spotlightPos.y}px, ${borderGlowColor}, transparent 65%)`,
+          background: `radial-gradient(240px circle at ${spotlightPos.x}px ${spotlightPos.y}px, ${borderGlowColor}, transparent 62%)`,
           WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
           WebkitMaskComposite: 'xor',
           maskComposite: 'exclude',

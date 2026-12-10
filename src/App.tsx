@@ -167,10 +167,10 @@ export const App: React.FC = () => {
             // 2. Interactive Activity-Based World Expedition
             <motion.div
               key={`realm-${activeRealm}`}
-              initial={{ opacity: 0, y: 18, filter: 'blur(8px)' }}
-              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              exit={{ opacity: 0, y: -14, filter: 'blur(6px)' }}
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
               className="min-h-[80vh]"
             >
               {activeRealm === 'hub' && (
@@ -227,10 +227,10 @@ export const App: React.FC = () => {
             // 3. Classic Linear Dossier Scroll View
             <motion.div
               key="classic-dossier"
-              initial={{ opacity: 0, y: 18, filter: 'blur(8px)' }}
-              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              exit={{ opacity: 0, y: -14, filter: 'blur(6px)' }}
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
               className="space-y-24"
             >
               <HeroSection onCopyEmail={copyEmailWithConfetti} copiedEmail={copiedEmail} />

@@ -131,9 +131,9 @@ export const RealmHubView: React.FC<RealmHubViewProps> = ({
         </motion.div>
 
         <h1 className="text-4xl sm:text-6xl font-bold text-white tracking-tight leading-[1.06]">
-          <MaskedReveal>
+          <MaskedReveal immediate>
             <span>The World of </span>
-            <span className="font-serif-editorial italic font-normal text-5xl sm:text-7xl bg-gradient-to-r from-orange-300 via-amber-200 to-orange-400 bg-clip-text text-transparent text-shimmer pr-1">
+            <span className="font-serif-editorial italic font-normal text-5xl sm:text-7xl bg-gradient-to-r from-orange-300 via-amber-200 to-orange-400 bg-clip-text text-transparent text-shimmer pr-1 pb-1 inline-block">
               Sahil Agarwal
             </span>
           </MaskedReveal>
@@ -204,7 +204,7 @@ export const RealmHubView: React.FC<RealmHubViewProps> = ({
 
                   {/* Key Stat Line */}
                   <div className="px-3 py-2 rounded-lg bg-black/45 border border-white/[0.06] text-[11px] font-mono text-zinc-300 flex items-center justify-between">
-                    <span className="truncate">{realm.stats}</span>
+                    <span className="leading-snug">{realm.stats}</span>
                   </div>
 
                   {/* Clean Metadata Tags */}

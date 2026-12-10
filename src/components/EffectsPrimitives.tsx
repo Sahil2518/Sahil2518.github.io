@@ -1,5 +1,5 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react'
-import { motion, useSpring } from 'framer-motion'
+import { motion, useSpring, useInView } from 'framer-motion'
 
 export const EDITORIAL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]
 
@@ -54,26 +54,36 @@ interface MaskedRevealProps {
   delay?: number
   className?: string
   bidirectional?: boolean
+  immediate?: boolean
 }
 
 /**
- * Editorial baseline clip reveal (no blurry pops — sharp typographic rise).
+ * Editorial baseline clip reveal.
+ * Observes the stationary outer wrapper so IntersectionObserver never gets
+ * trapped by the translated child inside `overflow-hidden`.
  */
 export const MaskedReveal: React.FC<MaskedRevealProps> = ({
   children,
   delay = 0,
   className = '',
   bidirectional = true,
+  immediate = false,
 }) => {
+  const outerRef = useRef<HTMLDivElement>(null)
+  const isInView = useInView(outerRef, {
+    once: !bidirectional,
+    amount: 0.05,
+  })
+  const shouldShow = immediate || isInView
+
   return (
-    <div className={`overflow-hidden ${className}`}>
+    <div ref={outerRef} className={`overflow-hidden ${className}`}>
       <motion.div
-        initial={{ y: '105%', opacity: 0.001 }}
-        whileInView={{ y: '0%', opacity: 1 }}
-        viewport={{ once: !bidirectional, amount: 0.2 }}
+        initial={{ y: '100%', opacity: 0.001 }}
+        animate={shouldShow ? { y: '0%', opacity: 1 } : { y: '100%', opacity: 0.001 }}
         transition={{
           duration: 0.72,
-          delay,
+          delay: shouldShow ? delay : 0,
           ease: EDITORIAL_EASE,
         }}
       >

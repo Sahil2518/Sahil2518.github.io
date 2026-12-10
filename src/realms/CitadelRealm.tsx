@@ -61,7 +61,7 @@ export const CitadelRealm: React.FC<CitadelRealmProps> = ({ onBack, onNext }) =>
         </motion.div>
 
         <h1 className="text-3xl sm:text-5xl font-bold text-white tracking-tight">
-          <MaskedReveal>Academic Standing &amp; Executive Honors</MaskedReveal>
+          <MaskedReveal immediate>Academic Standing &amp; Executive Honors</MaskedReveal>
         </h1>
 
         <motion.p

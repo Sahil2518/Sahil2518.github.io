@@ -66,7 +66,6 @@ export const CardTilt: React.FC<CardTiltProps> = ({
           !disabled && isHovered
             ? `perspective(1200px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-2px)`
             : 'perspective(1200px) rotateX(0deg) rotateY(0deg) translateY(0px)',
-        transformStyle: 'preserve-3d',
         willChange: 'transform',
         ...style,
       }}

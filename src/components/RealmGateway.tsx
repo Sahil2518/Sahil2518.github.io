@@ -41,12 +41,12 @@ export const RealmGateway: React.FC<RealmGatewayProps> = ({ onEnter }) => {
       animate={{ opacity: 1 }}
       exit={{
         opacity: 0,
-        scale: 1.04,
+        scale: 1.03,
         clipPath: 'inset(0% 0% 100% 0%)',
       }}
-      transition={{ duration: 0.85, ease: EDITORIAL_EASE }}
+      transition={{ duration: 0.8, ease: EDITORIAL_EASE }}
       onMouseMove={handleMouseMove}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#060409] text-white overflow-y-auto overflow-x-hidden p-6 select-none"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#060409] text-white overflow-y-auto overflow-x-hidden px-4 py-4 sm:p-6 select-none"
     >
       {/* Real High-Resolution Photographic Night Graveyard Background with Mouse Parallax */}
       <motion.div
@@ -56,75 +56,75 @@ export const RealmGateway: React.FC<RealmGatewayProps> = ({ onEnter }) => {
         <motion.img
           src={graveyardImg}
           alt="Night Graveyard"
-          initial={{ scale: 1.1 }}
+          initial={{ scale: 1.08 }}
           animate={{ scale: 1.03 }}
-          transition={{ duration: 2.2, ease: EDITORIAL_EASE }}
-          className="w-full h-full object-cover object-center filter brightness-[0.85] contrast-[1.06]"
+          transition={{ duration: 2.0, ease: EDITORIAL_EASE }}
+          className="w-full h-full object-cover object-center filter brightness-[0.88] contrast-[1.06]"
         />
       </motion.div>
 
-      {/* Deep Cinematic Wash */}
+      {/* Balanced Cinematic Wash with Soft Center Readability Scrim */}
       <div className="fixed inset-0 bg-gradient-to-b from-[#060409]/70 via-[#060409]/45 to-[#060409]/85 pointer-events-none" />
-      <div className="fixed inset-0 bg-[radial-gradient(ellipse_at_center,transparent_32%,rgba(6,4,9,0.82)_96%)] pointer-events-none" />
-      <div className="fixed inset-0 film-grain opacity-25 pointer-events-none" />
+      <div className="fixed inset-0 bg-[radial-gradient(ellipse_at_center,rgba(6,4,9,0.52)_0%,rgba(6,4,9,0.82)_96%)] pointer-events-none" />
+      <div className="fixed inset-0 film-grain opacity-20 pointer-events-none" />
 
-      <div className="relative z-10 max-w-2xl w-full text-center space-y-8 my-auto py-8">
-        {/* Monogram Crest */}
+      <div className="relative z-10 max-w-2xl w-full text-center space-y-4 sm:space-y-6 my-auto py-3 sm:py-5">
+        {/* Compact Non-Breaking Monogram Badge */}
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.08, ease: EDITORIAL_EASE }}
-          className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-black/55 border border-white/15 backdrop-blur-md text-[11px] font-mono tracking-[0.22em] uppercase text-zinc-300"
+          transition={{ duration: 0.6, delay: 0.05, ease: EDITORIAL_EASE }}
+          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/60 border border-white/15 backdrop-blur-md text-[10px] sm:text-[11px] font-mono tracking-[0.12em] sm:tracking-[0.2em] uppercase text-zinc-200 whitespace-nowrap"
         >
-          <Compass className="w-3.5 h-3.5 text-orange-400" />
-          <span>Interactive Expedition · Kolkata · VIT-AP '27</span>
+          <Compass className="w-3.5 h-3.5 text-orange-400 shrink-0" />
+          <span>Kolkata · VIT-AP '27 · Portfolio</span>
         </motion.div>
 
-        {/* Editorial Display Typography */}
-        <div className="space-y-4">
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight leading-[1.05]">
-            <MaskedReveal delay={0.16} bidirectional={false}>
+        {/* Editorial Display Typography — Guaranteed Immediate Reveal */}
+        <div className="space-y-2.5 sm:space-y-3.5">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.05]">
+            <MaskedReveal delay={0.12} immediate>
               <span className="block text-zinc-100">Enter the World of</span>
             </MaskedReveal>
-            <MaskedReveal delay={0.28} bidirectional={false}>
-              <span className="font-serif-editorial italic font-normal text-5xl sm:text-7xl md:text-8xl bg-gradient-to-r from-orange-300 via-amber-200 to-orange-400 bg-clip-text text-transparent text-shimmer inline-block pr-2">
+            <MaskedReveal delay={0.22} immediate>
+              <span className="font-serif-editorial italic font-normal text-4xl sm:text-6xl md:text-7xl bg-gradient-to-r from-orange-300 via-amber-200 to-orange-400 bg-clip-text text-transparent text-shimmer inline-block pr-2 pb-1">
                 Sahil Agarwal
               </span>
             </MaskedReveal>
           </h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.42, ease: EDITORIAL_EASE }}
-            className="text-xs sm:text-sm text-zinc-300/90 max-w-lg mx-auto leading-relaxed font-normal"
+            transition={{ duration: 0.65, delay: 0.34, ease: EDITORIAL_EASE }}
+            className="text-xs sm:text-sm text-zinc-200 max-w-lg mx-auto leading-relaxed font-normal drop-shadow-[0_1px_12px_rgba(0,0,0,0.9)]"
           >
-            An atmospheric architectural portfolio spanning edge computer vision watchtowers, adaptive psychometric crypts, and sub-45ms quantitative terminals.
+            An interactive engineering expedition spanning edge computer vision watchtowers, adaptive psychometric crypts, and sub-45ms quantitative terminals.
           </motion.p>
         </div>
 
-        {/* Restrained Obsidian Quick-Jump Zone Grid */}
+        {/* Obsidian Quick-Jump Zone Grid */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, delay: 0.52, ease: EDITORIAL_EASE }}
-          className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 max-w-xl mx-auto text-left"
+          transition={{ duration: 0.7, delay: 0.42, ease: EDITORIAL_EASE }}
+          className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-2.5 max-w-xl mx-auto text-left"
         >
           {PREVIEW_ZONES.map((z) => (
             <CardTilt
               key={z.zone}
               onClick={() => onEnter(z.id)}
-              maxTilt={3.5}
+              maxTilt={3}
               glareColor="rgba(255, 255, 255, 0.06)"
-              borderGlowColor="rgba(251, 146, 60, 0.4)"
-              className="p-3.5 rounded-xl bg-[#09070d]/70 border border-white/10 backdrop-blur-xl cursor-pointer group hover:bg-[#0e0b14]/85 transition-colors"
+              borderGlowColor="rgba(251, 146, 60, 0.45)"
+              className="p-2.5 sm:p-3.5 rounded-xl bg-[#09070d]/78 border border-white/12 backdrop-blur-md cursor-pointer group hover:bg-[#0e0b14]/90 transition-colors"
             >
-              <div className="space-y-1">
-                <div className="flex items-center justify-between text-[10px] font-mono text-zinc-500">
+              <div className="space-y-0.5 sm:space-y-1">
+                <div className="flex items-center justify-between text-[10px] font-mono text-zinc-400">
                   <span>ZONE {z.zone}</span>
-                  <ArrowRight className="w-3 h-3 text-zinc-600 group-hover:text-orange-400 group-hover:translate-x-0.5 transition-all" />
+                  <ArrowRight className="w-3 h-3 text-zinc-400 group-hover:text-orange-400 group-hover:translate-x-0.5 transition-all" />
                 </div>
-                <div className="text-xs font-semibold text-zinc-100 group-hover:text-white transition-colors">
+                <div className="text-xs font-semibold text-zinc-100 group-hover:text-white transition-colors truncate">
                   {z.title}
                 </div>
                 <div className="text-[10px] text-zinc-400 font-mono truncate">{z.detail}</div>
@@ -135,15 +135,15 @@ export const RealmGateway: React.FC<RealmGatewayProps> = ({ onEnter }) => {
 
         {/* Primary CTA */}
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, delay: 0.66, ease: EDITORIAL_EASE }}
+          transition={{ duration: 0.6, delay: 0.54, ease: EDITORIAL_EASE }}
           className="pt-1"
         >
-          <MagneticWrapper strength={0.22}>
+          <MagneticWrapper strength={0.2}>
             <button
               onClick={() => onEnter('hub')}
-              className="group inline-flex items-center gap-3 px-8 py-3.5 rounded-full bg-white text-zinc-950 hover:bg-orange-400 font-semibold text-xs font-mono tracking-[0.16em] uppercase transition-colors shadow-[0_12px_40px_rgba(0,0,0,0.6)] active:scale-[0.98] cursor-pointer"
+              className="group inline-flex items-center gap-3 px-7 sm:px-8 py-3 sm:py-3.5 rounded-full bg-white text-zinc-950 hover:bg-orange-400 font-semibold text-xs font-mono tracking-[0.16em] uppercase transition-colors shadow-[0_12px_40px_rgba(0,0,0,0.65)] active:scale-[0.98] cursor-pointer"
             >
               <span>Enter The Realm</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />

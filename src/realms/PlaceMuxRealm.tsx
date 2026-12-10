@@ -50,7 +50,7 @@ export const PlaceMuxRealm: React.FC<PlaceMuxRealmProps> = ({ onBack, onNext }) 
         </motion.div>
 
         <h1 className="text-3xl sm:text-5xl font-bold text-white tracking-tight">
-          <MaskedReveal>The Cursed Archives</MaskedReveal>
+          <MaskedReveal immediate>The Cursed Archives</MaskedReveal>
         </h1>
 
         <motion.div

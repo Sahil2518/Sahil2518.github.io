@@ -67,9 +67,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onCopyEmail, copiedEma
       {/* Main Title */}
       <div className="space-y-4">
         <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold text-white tracking-tight leading-[1.04]">
-          <MaskedReveal delay={0.08} bidirectional={false}>
+          <MaskedReveal delay={0.08} immediate>
             <span>Sahil </span>
-            <span className="font-serif-editorial italic font-normal text-5xl sm:text-7xl md:text-8xl bg-gradient-to-r from-orange-300 via-amber-200 to-orange-400 bg-clip-text text-transparent text-shimmer pr-1">
+            <span className="font-serif-editorial italic font-normal text-5xl sm:text-7xl md:text-8xl bg-gradient-to-r from-orange-300 via-amber-200 to-orange-400 bg-clip-text text-transparent text-shimmer pr-1 pb-1 inline-block">
               Agarwal
             </span>
           </MaskedReveal>

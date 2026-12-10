@@ -49,7 +49,7 @@ export const MeetmuxRealm: React.FC<MeetmuxRealmProps> = ({ onBack, onNext }) =>
         </motion.div>
 
         <h1 className="text-3xl sm:text-5xl font-bold text-white tracking-tight">
-          <MaskedReveal>The Psychometric Crypt</MaskedReveal>
+          <MaskedReveal immediate>The Psychometric Crypt</MaskedReveal>
         </h1>
 
         <motion.div

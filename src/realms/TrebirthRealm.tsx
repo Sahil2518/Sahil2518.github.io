@@ -52,7 +52,7 @@ export const TrebirthRealm: React.FC<TrebirthRealmProps> = ({ onBack, onNext }) 
         </motion.div>
 
         <h1 className="text-3xl sm:text-5xl font-bold text-white tracking-tight">
-          <MaskedReveal>The Abandoned Poultry Shed</MaskedReveal>
+          <MaskedReveal immediate>The Abandoned Poultry Shed</MaskedReveal>
         </h1>
 
         <motion.div

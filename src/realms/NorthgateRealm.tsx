@@ -50,7 +50,7 @@ export const NorthgateRealm: React.FC<NorthgateRealmProps> = ({ onBack, onNext }
         </motion.div>
 
         <h1 className="text-3xl sm:text-5xl font-bold text-white tracking-tight">
-          <MaskedReveal>The Quantitative Sanctum</MaskedReveal>
+          <MaskedReveal immediate>The Quantitative Sanctum</MaskedReveal>
         </h1>
 
         <motion.div

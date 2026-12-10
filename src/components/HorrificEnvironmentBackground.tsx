@@ -127,7 +127,8 @@ export const HorrificEnvironmentBackground: React.FC<HorrificEnvironmentBackgrou
   const activeConfig = BACKGROUND_CONFIGS[currentEnv]
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none">
+    <>
+      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none">
       {/* ── Real Photographic Background with Scroll + Pointer Parallax ── */}
       <AnimatePresence mode="wait">
         <motion.div
@@ -207,9 +208,10 @@ export const HorrificEnvironmentBackground: React.FC<HorrificEnvironmentBackgrou
 
       {/* ── Fine Cinematic Film Grain ── */}
       <div className="absolute inset-0 film-grain opacity-25 pointer-events-none z-14" />
+      </div>
 
-      {/* ── Sleek Scene & FX Switcher Dock (Bottom Left) ── */}
-      <div className="fixed bottom-6 left-6 z-40 pointer-events-auto flex items-center gap-1 p-1 rounded-full bg-[#09070d]/85 border border-white/10 backdrop-blur-xl shadow-2xl">
+      {/* ── Sleek Scene & FX Switcher Dock (Top-Level z-40 Stacking Context) ── */}
+      <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 pointer-events-auto flex items-center gap-1 p-1 rounded-full bg-[#09070d]/90 border border-white/12 backdrop-blur-xl shadow-[0_12px_40px_rgba(0,0,0,0.75)] select-none">
         {SCENE_OPTIONS.map((opt) => {
           const Icon = opt.icon
           const isActive = currentEnv === opt.id
@@ -253,6 +255,6 @@ export const HorrificEnvironmentBackground: React.FC<HorrificEnvironmentBackgrou
           </>
         )}
       </div>
-    </div>
+    </>
   )
 }

@@ -73,7 +73,7 @@ export const SkillsGrimoireRealm: React.FC<SkillsGrimoireRealmProps> = ({ onBack
         </motion.div>
 
         <h1 className="text-3xl sm:text-5xl font-bold text-white tracking-tight">
-          <MaskedReveal>Elemental Competence &amp; Proof-of-Work</MaskedReveal>
+          <MaskedReveal immediate>Elemental Competence &amp; Proof-of-Work</MaskedReveal>
         </h1>
 
         <motion.p

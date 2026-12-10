@@ -92,7 +92,7 @@ export const ContactRealm: React.FC<ContactRealmProps> = ({ onBack }) => {
         </motion.div>
 
         <h1 className="text-3xl sm:text-5xl font-bold text-white tracking-tight">
-          <MaskedReveal>The Summoning Circle</MaskedReveal>
+          <MaskedReveal immediate>The Summoning Circle</MaskedReveal>
         </h1>
 
         <motion.p

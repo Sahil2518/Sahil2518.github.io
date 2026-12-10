@@ -97,7 +97,11 @@ export const App: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#060309] text-[#d1d5db] selection:bg-orange-500/30 selection:text-white relative overflow-x-hidden">
+    <div
+      className={`bg-[#060309] text-[#d1d5db] selection:bg-orange-500/30 selection:text-white relative ${
+        hasEntered ? 'min-h-screen overflow-x-hidden' : 'h-screen overflow-hidden'
+      }`}
+    >
       {/* Real Atmospheric Horrific Environment (Night Graveyard / Haunted House / Horrific Forest) */}
       <HorrificEnvironmentBackground
         environment={environment}
@@ -161,7 +165,7 @@ export const App: React.FC = () => {
       />
 
       {/* Main Container — Generously Spread Across Viewport */}
-      <main className="max-w-6xl mx-auto px-6 sm:px-10 pt-24 pb-24 relative z-10">
+      <main className="max-w-6xl mx-auto px-6 sm:px-10 pt-24 pb-28 relative z-10">
         <AnimatePresence mode="wait">
           {viewMode === 'realm' ? (
             // 2. Interactive Activity-Based World Expedition

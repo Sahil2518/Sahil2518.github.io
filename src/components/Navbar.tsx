@@ -43,7 +43,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       }`}
     >
       <div
-        className={`w-full max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 md:px-10 flex items-center justify-between gap-2 sm:gap-4 transition-all duration-300 ${
+        className={`w-full max-w-6xl 2xl:max-w-7xl mx-auto px-3 sm:px-6 md:px-10 flex items-center justify-between gap-2 sm:gap-4 transition-all duration-300 ${
           scrolled ? 'py-3 sm:py-3.5' : 'py-3.5 sm:py-5'
         }`}
       >
@@ -63,11 +63,11 @@ export const Navbar: React.FC<NavbarProps> = ({
         )}
 
         {/* Right: Clean Simple Actions (Zero Emojis, Zero Arrows) */}
-        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <div className="flex items-center gap-1 sm:gap-2.5 shrink-0">
           {currentRealm !== 'hub' && (
             <button
               onClick={() => onSelectRealm('hub')}
-              className="px-2.5 sm:px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-zinc-200 hover:text-white text-[11px] sm:text-xs font-mono transition-colors cursor-pointer whitespace-nowrap"
+              className="nav-compact-btn px-2.5 sm:px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-zinc-200 hover:text-white text-[11px] sm:text-xs font-mono transition-colors cursor-pointer whitespace-nowrap"
             >
               World Hub
             </button>
@@ -76,7 +76,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {currentRealm !== 'contact' && (
             <button
               onClick={() => onSelectRealm('contact')}
-              className="px-2.5 sm:px-3.5 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-zinc-300 hover:text-white text-[11px] sm:text-xs font-mono transition-colors cursor-pointer whitespace-nowrap"
+              className="nav-compact-btn px-2.5 sm:px-3.5 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-zinc-300 hover:text-white text-[11px] sm:text-xs font-mono transition-colors cursor-pointer whitespace-nowrap"
             >
               Contact
             </button>
@@ -85,7 +85,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <a
             href="/Sahil_Agarwal_AI_Engineer_Resume.pdf"
             download="Sahil_Agarwal_AI_Engineer_Resume.pdf"
-            className="px-3 sm:px-4 py-1.5 rounded-full bg-white text-zinc-950 hover:bg-orange-400 font-mono font-semibold text-[11px] sm:text-xs tracking-tight transition-colors active:scale-95 whitespace-nowrap"
+            className="nav-compact-btn px-3 sm:px-4 py-1.5 rounded-full bg-white text-zinc-950 hover:bg-orange-400 font-mono font-semibold text-[11px] sm:text-xs tracking-tight transition-colors active:scale-95 whitespace-nowrap"
           >
             Resume
           </a>

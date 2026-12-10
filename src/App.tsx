@@ -141,7 +141,7 @@ export const App: React.FC = () => {
         <>
           <Navbar currentRealm={activeRealm} onSelectRealm={navigateToRealm} />
 
-          <main className="w-full max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 md:px-10 pt-20 sm:pt-24 pb-20 sm:pb-28 relative z-10">
+          <main className="w-full max-w-6xl 2xl:max-w-7xl mx-auto px-3 sm:px-6 md:px-10 pt-20 sm:pt-24 pb-20 sm:pb-28 relative z-10">
             <AnimatePresence mode="wait" custom={transitionDir}>
               <motion.div
                 key={activeRealm}
@@ -150,7 +150,7 @@ export const App: React.FC = () => {
                 initial="initial"
                 animate="animate"
                 exit="exit"
-                className="min-h-[78vh] origin-center"
+                className="min-h-[78dvh] origin-center"
               >
                 {activeRealm === 'hub' && (
                   <RealmHubView onSelectRealm={navigateToRealm} />

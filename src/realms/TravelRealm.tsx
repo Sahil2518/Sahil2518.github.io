@@ -26,7 +26,7 @@ export const TravelRealm: React.FC<TravelRealmProps> = ({ onBack, onNext }) => {
   const githubUrl = 'https://github.com/Sahil2518/Travelling-destinations-website'
 
   return (
-    <div className="space-y-8 sm:space-y-12 py-4 sm:py-6">
+    <div className="space-y-8 sm:space-y-12 py-4 sm:py-6 chamber-shell">
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
@@ -62,7 +62,7 @@ export const TravelRealm: React.FC<TravelRealmProps> = ({ onBack, onNext }) => {
           <span>06 · FULL-STACK MVC TRAVEL &amp; STAYS PLATFORM</span>
         </motion.div>
 
-        <h1 className="text-3xl sm:text-5xl font-bold text-white tracking-tight">
+        <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight">
           <MaskedReveal immediate>WanderLust · Travel Destinations</MaskedReveal>
         </h1>
 
@@ -175,12 +175,12 @@ export const TravelRealm: React.FC<TravelRealmProps> = ({ onBack, onNext }) => {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0 w-full md:w-auto">
           <a
             href={liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-4 py-2 rounded-full bg-white text-zinc-950 hover:bg-orange-400 font-mono font-semibold text-xs uppercase tracking-wider flex items-center gap-2 cursor-pointer transition-colors"
+            className="touch-target px-4 py-2 rounded-full bg-white text-zinc-950 hover:bg-orange-400 font-mono font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-colors flex-1 sm:flex-initial"
           >
             <Globe className="w-4 h-4" />
             <span>Visit Website</span>
@@ -190,7 +190,7 @@ export const TravelRealm: React.FC<TravelRealmProps> = ({ onBack, onNext }) => {
             href={githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-4 py-2 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-zinc-100 border border-white/15 font-mono font-semibold text-xs uppercase tracking-wider flex items-center gap-2 cursor-pointer transition-colors"
+            className="touch-target px-4 py-2 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-zinc-100 border border-white/15 font-mono font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-colors flex-1 sm:flex-initial"
           >
             <GithubIcon className="w-4 h-4" />
             <span>GitHub Repo</span>

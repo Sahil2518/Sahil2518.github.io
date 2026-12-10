@@ -12,7 +12,7 @@ interface MeetmuxRealmProps {
 
 export const MeetmuxRealm: React.FC<MeetmuxRealmProps> = ({ onBack, onNext }) => {
   return (
-    <div className="space-y-8 sm:space-y-12 py-4 sm:py-6">
+    <div className="space-y-8 sm:space-y-12 py-4 sm:py-6 chamber-shell">
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
@@ -48,7 +48,7 @@ export const MeetmuxRealm: React.FC<MeetmuxRealmProps> = ({ onBack, onNext }) =>
           <span>02 · MEETMUX · ADAPTIVE ML &amp; PSYCHOMETRICS</span>
         </motion.div>
 
-        <h1 className="text-3xl sm:text-5xl font-bold text-white tracking-tight">
+        <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight">
           <MaskedReveal immediate>Adaptive Exam Engine — Meetmux</MaskedReveal>
         </h1>
 

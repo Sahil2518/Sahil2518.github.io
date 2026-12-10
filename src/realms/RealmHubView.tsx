@@ -94,7 +94,7 @@ export const RealmHubView: React.FC<RealmHubViewProps> = ({ onSelectRealm }) => 
   ]
 
   return (
-    <div className="space-y-8 sm:space-y-10 py-4 sm:py-6">
+    <div className="space-y-8 sm:space-y-10 py-4 sm:py-6 chamber-shell">
       {/* Clean Hub Header */}
       <div className="text-center space-y-3 max-w-xl mx-auto px-1">
         <motion.p
@@ -106,10 +106,10 @@ export const RealmHubView: React.FC<RealmHubViewProps> = ({ onSelectRealm }) => 
           Inside the World · Choose a Chamber
         </motion.p>
 
-        <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold text-white tracking-tight leading-[1.08]">
+        <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight leading-[1.08]">
           <MaskedReveal immediate>
             <span>The World of </span>
-            <span className="font-serif-editorial italic font-normal text-4xl sm:text-6xl md:text-7xl bg-gradient-to-r from-orange-300 via-amber-200 to-orange-400 bg-clip-text text-transparent text-shimmer pr-1 pb-1 inline-block">
+            <span className="font-serif-editorial italic font-normal text-3xl sm:text-5xl md:text-6xl bg-gradient-to-r from-orange-300 via-amber-200 to-orange-400 bg-clip-text text-transparent text-shimmer pr-1 pb-1 inline-block">
               Sahil Agarwal
             </span>
           </MaskedReveal>

@@ -13,7 +13,7 @@ interface TrebirthRealmProps {
 
 export const TrebirthRealm: React.FC<TrebirthRealmProps> = ({ onBack, onNext }) => {
   return (
-    <div className="space-y-8 sm:space-y-12 py-4 sm:py-6">
+    <div className="space-y-8 sm:space-y-12 py-4 sm:py-6 chamber-shell">
       {/* Breadcrumb Bar */}
       <motion.div
         initial={{ opacity: 0, y: -10 }}
@@ -51,7 +51,7 @@ export const TrebirthRealm: React.FC<TrebirthRealmProps> = ({ onBack, onNext }) 
           <span>01 · TREBIRTH PVT. LTD · EDGE COMPUTER VISION</span>
         </motion.div>
 
-        <h1 className="text-3xl sm:text-5xl font-bold text-white tracking-tight">
+        <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight">
           <MaskedReveal immediate>DeadChickDetector — Edge CV Pipeline</MaskedReveal>
         </h1>
 

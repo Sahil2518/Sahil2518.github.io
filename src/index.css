@@ -125,21 +125,43 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
   .text-shimmer {
     animation: none !important;
   }
 }
 
-/* ── Device & Viewport Media Queries ───────────────────── */
-@media (max-width: 374px) {
-  html {
-    font-size: 14px;
+@media (prefers-reduced-transparency: reduce) {
+  .glass-panel-dark {
+    background: rgba(10, 8, 14, 0.94);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 }
 
-@media (min-width: 375px) and (max-width: 639px) {
+/* ── Flexible Multi-Device Media Queries ───────────────── */
+@media (max-width: 359px) {
+  html {
+    font-size: 13.5px;
+  }
+  .nav-compact-btn {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    font-size: 10px;
+  }
+}
+
+@media (min-width: 360px) and (max-width: 479px) {
   html {
     font-size: 15px;
+  }
+}
+
+@media (min-width: 480px) and (max-width: 639px) {
+  html {
+    font-size: 15.5px;
   }
 }
 
@@ -149,9 +171,15 @@
   }
 }
 
-@media (min-width: 1600px) {
+@media (min-width: 1024px) and (max-width: 1535px) {
   html {
-    font-size: 17px;
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1536px) {
+  html {
+    font-size: clamp(16.5px, 0.4vw + 10.5px, 18.5px);
   }
 }
 
@@ -175,6 +203,10 @@
     font-size: 2.5rem;
     line-height: 1.05;
   }
+  .chamber-shell {
+    padding-top: 0.5rem;
+    padding-bottom: 1rem;
+  }
 }
 
 @media (hover: none), (pointer: coarse) {
@@ -187,5 +219,8 @@
   }
   .cursor-lantern {
     display: none !important;
+  }
+  .touch-target {
+    min-height: 40px;
   }
 }

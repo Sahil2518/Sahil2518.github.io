@@ -62,7 +62,7 @@ export const ContactRealm: React.FC<ContactRealmProps> = ({ onBack }) => {
   }
 
   return (
-    <div className="space-y-8 sm:space-y-12 py-4 sm:py-6">
+    <div className="space-y-8 sm:space-y-12 py-4 sm:py-6 chamber-shell">
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
@@ -99,7 +99,7 @@ export const ContactRealm: React.FC<ContactRealmProps> = ({ onBack }) => {
           <span>DIRECT INQUIRIES &amp; DISPATCH</span>
         </motion.div>
 
-        <h1 className="text-3xl sm:text-5xl font-bold text-white tracking-tight">
+        <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight">
           <MaskedReveal immediate>Get in Touch &amp; Resume</MaskedReveal>
         </h1>
 

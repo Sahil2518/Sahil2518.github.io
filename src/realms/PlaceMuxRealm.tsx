@@ -13,7 +13,7 @@ interface PlaceMuxRealmProps {
 
 export const PlaceMuxRealm: React.FC<PlaceMuxRealmProps> = ({ onBack, onNext }) => {
   return (
-    <div className="space-y-8 sm:space-y-12 py-4 sm:py-6">
+    <div className="space-y-8 sm:space-y-12 py-4 sm:py-6 chamber-shell">
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
@@ -49,7 +49,7 @@ export const PlaceMuxRealm: React.FC<PlaceMuxRealmProps> = ({ onBack, onNext }) 
           <span>04 · SEMANTIC ONTOLOGY &amp; KNOWLEDGE GRAPHS</span>
         </motion.div>
 
-        <h1 className="text-3xl sm:text-5xl font-bold text-white tracking-tight">
+        <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight">
           <MaskedReveal immediate>PlaceMux 7-Layer Candidate Matcher</MaskedReveal>
         </h1>
 

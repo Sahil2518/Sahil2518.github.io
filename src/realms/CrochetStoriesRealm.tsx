@@ -24,7 +24,7 @@ export const CrochetStoriesRealm: React.FC<CrochetStoriesRealmProps> = ({ onBack
   const deploymentUrl = 'https://app-2bm5rh496-sahil2518s-projects.vercel.app/'
 
   return (
-    <div className="space-y-8 sm:space-y-12 py-4 sm:py-6">
+    <div className="space-y-8 sm:space-y-12 py-4 sm:py-6 chamber-shell">
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
@@ -60,7 +60,7 @@ export const CrochetStoriesRealm: React.FC<CrochetStoriesRealmProps> = ({ onBack
           <span>05 · FULL-STACK E-COMMERCE &amp; PWA PLATFORM</span>
         </motion.div>
 
-        <h1 className="text-3xl sm:text-5xl font-bold text-white tracking-tight">
+        <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight">
           <MaskedReveal immediate>Crochet Stories</MaskedReveal>
         </h1>
 
@@ -181,7 +181,7 @@ export const CrochetStoriesRealm: React.FC<CrochetStoriesRealmProps> = ({ onBack
           href={deploymentUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="px-4 py-2 rounded-full bg-white text-zinc-950 hover:bg-orange-400 font-mono font-semibold text-xs uppercase tracking-wider flex items-center gap-2 cursor-pointer transition-colors shrink-0"
+          className="touch-target px-4 py-2 rounded-full bg-white text-zinc-950 hover:bg-orange-400 font-mono font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-colors shrink-0 w-full sm:w-auto"
         >
           <Globe className="w-4 h-4" />
           <span>Visit Website</span>

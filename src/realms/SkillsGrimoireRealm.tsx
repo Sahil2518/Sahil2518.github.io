@@ -36,7 +36,7 @@ export const SkillsGrimoireRealm: React.FC<SkillsGrimoireRealmProps> = ({ onBack
   }).filter(Boolean) as typeof SKILL_CATEGORIES
 
   return (
-    <div className="space-y-8 sm:space-y-12 py-4 sm:py-6">
+    <div className="space-y-8 sm:space-y-12 py-4 sm:py-6 chamber-shell">
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
@@ -72,7 +72,7 @@ export const SkillsGrimoireRealm: React.FC<SkillsGrimoireRealmProps> = ({ onBack
           <span>07 · VERIFIED TECHNICAL MATRIX &amp; STACK</span>
         </motion.div>
 
-        <h1 className="text-3xl sm:text-5xl font-bold text-white tracking-tight">
+        <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight">
           <MaskedReveal immediate>Technical Skills &amp; Proof-of-Work</MaskedReveal>
         </h1>
 
